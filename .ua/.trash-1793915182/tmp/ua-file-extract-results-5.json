@@ -1,0 +1,356 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 6,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 6,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 6,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "scripts/lib/deployment.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 131,
+      "nonEmptyLines": 126,
+      "functions": [
+        {
+          "name": "provisioningEnabled",
+          "startLine": 15,
+          "endLine": 20,
+          "params": [
+            "environment",
+            "flags"
+          ]
+        },
+        {
+          "name": "deploymentConfig",
+          "startLine": 22,
+          "endLine": 117,
+          "params": [
+            "target",
+            "vars",
+            "base",
+            "fulfilment"
+          ]
+        },
+        {
+          "name": "hasRequiredReviewers",
+          "startLine": 119,
+          "endLine": 131,
+          "params": [
+            "environment"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "FULFILMENT_ENABLED",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "provisioningEnabled",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "deploymentConfig",
+          "line": 22,
+          "isDefault": false
+        },
+        {
+          "name": "hasRequiredReviewers",
+          "line": 119,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "deploymentConfig",
+          "callee": "environment.toUpperCase",
+          "lineNumber": 32
+        },
+        {
+          "caller": "deploymentConfig",
+          "callee": "new RegExp(`^[a-z0-9-]+-${environment}$`).test",
+          "lineNumber": 37
+        },
+        {
+          "caller": "deploymentConfig",
+          "callee": "new RegExp(`^[a-z0-9-]+-${environment}$`).test",
+          "lineNumber": 38
+        },
+        {
+          "caller": "deploymentConfig",
+          "callee": "/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test",
+          "lineNumber": 42
+        },
+        {
+          "caller": "deploymentConfig",
+          "callee": "id.startsWith",
+          "lineNumber": 42
+        },
+        {
+          "caller": "deploymentConfig",
+          "callee": "vars[`${prefix}_HOSTNAME`]?.trim",
+          "lineNumber": 49
+        },
+        {
+          "caller": "deploymentConfig",
+          "callee": "/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/i.test",
+          "lineNumber": 52
+        },
+        {
+          "caller": "deploymentConfig",
+          "callee": "vars[`${prefix}_PUBLIC_BASE_URL`]?.trim",
+          "lineNumber": 56
+        },
+        {
+          "caller": "deploymentConfig",
+          "callee": "resolve",
+          "lineNumber": 73
+        },
+        {
+          "caller": "deploymentConfig",
+          "callee": "resolve",
+          "lineNumber": 74
+        },
+        {
+          "caller": "deploymentConfig",
+          "callee": "resolve",
+          "lineNumber": 80
+        },
+        {
+          "caller": "deploymentConfig",
+          "callee": "provisioningEnabled",
+          "lineNumber": 103
+        },
+        {
+          "caller": "deploymentConfig",
+          "callee": "vars.TURNSTILE_SITE_KEY?.trim",
+          "lineNumber": 106
+        },
+        {
+          "caller": "deploymentConfig",
+          "callee": "vars.EMAIL_FROM?.trim",
+          "lineNumber": 108
+        },
+        {
+          "caller": "hasRequiredReviewers",
+          "callee": "Array.isArray",
+          "lineNumber": 123
+        },
+        {
+          "caller": "hasRequiredReviewers",
+          "callee": "rules.some",
+          "lineNumber": 124
+        },
+        {
+          "caller": "hasRequiredReviewers",
+          "callee": "Array.isArray",
+          "lineNumber": 127
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/lib/production-policy.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 44,
+      "nonEmptyLines": 42,
+      "functions": [
+        {
+          "name": "verifyProductionPolicy",
+          "startLine": 15,
+          "endLine": 44,
+          "params": [
+            "access",
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "verifyProductionPolicy",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "verifyProductionPolicy",
+          "callee": "/^[a-zA-Z0-9][a-zA-Z0-9-]*\\/[\\w.-]+$/.test",
+          "lineNumber": 24
+        },
+        {
+          "caller": "verifyProductionPolicy",
+          "callee": "[\".\", \"..\"].includes",
+          "lineNumber": 25
+        },
+        {
+          "caller": "verifyProductionPolicy",
+          "callee": "access.repository.split",
+          "lineNumber": 25
+        },
+        {
+          "caller": "verifyProductionPolicy",
+          "callee": "request",
+          "lineNumber": 30
+        },
+        {
+          "caller": "verifyProductionPolicy",
+          "callee": "AbortSignal.timeout",
+          "lineNumber": 38
+        },
+        {
+          "caller": "verifyProductionPolicy",
+          "callee": "hasRequiredReviewers",
+          "lineNumber": 41
+        },
+        {
+          "caller": "verifyProductionPolicy",
+          "callee": "response.json",
+          "lineNumber": 41
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/prepare-deployment.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 24,
+      "nonEmptyLines": 23,
+      "functions": [
+        {
+          "name": "main",
+          "startLine": 5,
+          "endLine": 18,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "parse",
+          "lineNumber": 7
+        },
+        {
+          "caller": "main",
+          "callee": "readFile",
+          "lineNumber": 7
+        },
+        {
+          "caller": "main",
+          "callee": "deploymentConfig",
+          "lineNumber": 11
+        },
+        {
+          "caller": "main",
+          "callee": "mkdir",
+          "lineNumber": 12
+        },
+        {
+          "caller": "main",
+          "callee": "writeFile",
+          "lineNumber": 13
+        },
+        {
+          "caller": "main",
+          "callee": "JSON.stringify",
+          "lineNumber": 15
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 17
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/verify-production-policy.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 17,
+      "nonEmptyLines": 16,
+      "functions": [
+        {
+          "name": "main",
+          "startLine": 3,
+          "endLine": 11,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "verifyProductionPolicy",
+          "lineNumber": 4
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 10
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/deployment.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 238,
+      "nonEmptyLines": 220,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/production-policy.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 65,
+      "nonEmptyLines": 61,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "projectRoot": "/home/runner/workspace",
+  "batchFiles": [
+    {
+      "path": "src/app/api/checkout/route.ts",
+      "language": "typescript",
+      "sizeLines": 88,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/abuse.ts",
+      "language": "typescript",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/checkout-config.ts",
+      "language": "typescript",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/checkout-policy.ts",
+      "language": "typescript",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/abuse.test.ts",
+      "language": "typescript",
+      "sizeLines": 36,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/checkout-policy.test.ts",
+      "language": "typescript",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/app/api/checkout/route.ts": [
+      "src/lib/abuse.ts",
+      "src/lib/alerts.ts",
+      "src/lib/checkout-config.ts",
+      "src/lib/checkout-policy.ts",
+      "src/lib/checkout.ts"
+    ],
+    "src/lib/abuse.ts": [],
+    "src/lib/checkout-config.ts": [],
+    "src/lib/checkout-policy.ts": [
+      "src/lib/checkout-config.ts"
+    ],
+    "tests/unit/abuse.test.ts": [
+      "src/lib/abuse.ts"
+    ],
+    "tests/unit/checkout-policy.test.ts": [
+      "src/lib/checkout-config.ts",
+      "src/lib/checkout-policy.ts"
+    ]
+  }
+}

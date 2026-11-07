@@ -1,0 +1,982 @@
+{
+  "nodes": [
+    {
+      "id": "file:cloudflare-env.d.ts",
+      "type": "file",
+      "name": "cloudflare-env.d.ts",
+      "filePath": "cloudflare-env.d.ts",
+      "summary": "Hand-maintained Cloudflare Workers binding declarations: the global interfaces for the D1 database, provisioning Workflow, checkout rate limiter, Email Service, alert webhook and provider/secret environment variables.",
+      "tags": ["type-definition", "configuration", "cloudflare", "bindings"],
+      "complexity": "simple",
+      "languageNotes": "Ambient `declare global` interfaces replace committed `wrangler types` output so CI typechecks stay stable; binding drift is guarded by the deployment test."
+    },
+    {
+      "id": "file:src/lib/crypto.ts",
+      "type": "file",
+      "name": "crypto.ts",
+      "filePath": "src/lib/crypto.ts",
+      "summary": "AES-256-GCM helpers that encrypt and decrypt customer credentials with a key derived from APP_SECRET via scrypt.",
+      "tags": ["utility", "security", "encryption", "cryptography"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/crypto.ts:encryptSecret",
+      "type": "function",
+      "name": "encryptSecret",
+      "filePath": "src/lib/crypto.ts",
+      "lineRange": [12, 18],
+      "summary": "Encrypts a plaintext secret with AES-256-GCM and returns the iv, auth tag and ciphertext joined as base64 parts.",
+      "tags": ["security", "encryption", "utility", "serialization"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/crypto.ts:decryptSecret",
+      "type": "function",
+      "name": "decryptSecret",
+      "filePath": "src/lib/crypto.ts",
+      "lineRange": [20, 31],
+      "summary": "Decrypts an iv.tag.ciphertext payload back to UTF-8 text, throwing when the payload is malformed or fails authentication.",
+      "tags": ["security", "decryption", "validation", "utility"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/database.cloudflare.ts",
+      "type": "file",
+      "name": "database.cloudflare.ts",
+      "filePath": "src/lib/database.cloudflare.ts",
+      "summary": "Cloudflare D1 driver that resolves the request-scoped DB binding through getCloudflareContext and returns it as a SqlDatabase.",
+      "tags": ["database", "cloudflare", "driver", "adapter"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/database.cloudflare.ts:getDatabase",
+      "type": "function",
+      "name": "getDatabase",
+      "filePath": "src/lib/database.cloudflare.ts",
+      "lineRange": [4, 8],
+      "summary": "Returns the D1 binding as a SqlDatabase, throwing when the DB binding is not configured.",
+      "tags": ["database", "driver", "adapter", "validation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/database.ts",
+      "type": "file",
+      "name": "database.ts",
+      "filePath": "src/lib/database.ts",
+      "summary": "Node-only SQLite driver that opens and bootstraps the local storefront database and exposes it through the SqlDatabase interface; the Cloudflare build aliases this module to database.cloudflare.ts.",
+      "tags": ["database", "sqlite", "driver", "adapter"],
+      "complexity": "moderate",
+      "languageNotes": "Wraps node:sqlite DatabaseSync in the same prepare/bind/first/all shape as the D1 binding and deliberately refuses to auto-convert legacy data."
+    },
+    {
+      "id": "function:src/lib/database.ts:getDatabase",
+      "type": "function",
+      "name": "getDatabase",
+      "filePath": "src/lib/database.ts",
+      "lineRange": [10, 59],
+      "summary": "Memoizes a node:sqlite connection, creates the schema when needed and rejects databases missing expected columns so no automatic migration happens.",
+      "tags": ["database", "sqlite", "singleton", "validation"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/lib/email.ts",
+      "type": "file",
+      "name": "email.ts",
+      "filePath": "src/lib/email.ts",
+      "summary": "Credential-delivery email module: renders the WHATRDP server-ready message in text and HTML and sends it at most once per successful claim with bounded retries and alerting.",
+      "tags": ["email", "service", "notification", "delivery"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/email.ts:renderCredentialsEmail",
+      "type": "function",
+      "name": "renderCredentialsEmail",
+      "filePath": "src/lib/email.ts",
+      "lineRange": [46, 122],
+      "summary": "Builds the subject plus plain-text and HTML bodies of the server-ready email, escaping interpolated values and optionally linking the order page and policy pages.",
+      "tags": ["email", "template", "formatting", "serialization"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/email.ts:deliverCredentialsEmail",
+      "type": "function",
+      "name": "deliverCredentialsEmail",
+      "filePath": "src/lib/email.ts",
+      "lineRange": [128, 181],
+      "summary": "Claims a credential-email attempt, decrypts the stored password, sends the message and marks it sent; never throws, raising alerts for unconfigured email or exhausted retries instead.",
+      "tags": ["email", "delivery", "retry", "error-handling"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/lib/order-status.ts",
+      "type": "file",
+      "name": "order-status.ts",
+      "filePath": "src/lib/order-status.ts",
+      "summary": "Maps supplier server statuses onto the storefront OrderStatus enum, kept apart from orders.ts so the Workflow bundle never reaches request-context modules.",
+      "tags": ["utility", "mapping", "status", "workflow"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/order-status.ts:mapServerStatus",
+      "type": "function",
+      "name": "mapServerStatus",
+      "filePath": "src/lib/order-status.ts",
+      "lineRange": [15, 20],
+      "summary": "Translates a provider status string such as TERMINATED, EXPIRED or SUSPENDED into the corresponding storefront OrderStatus.",
+      "tags": ["utility", "mapping", "status"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/provision-flow.ts",
+      "type": "file",
+      "name": "provision-flow.ts",
+      "filePath": "src/lib/provision-flow.ts",
+      "summary": "Durable provisioning sequence shared by the Cloudflare Workflow and unit tests: claims intent, creates the supplier server, polls for IP and status, stores encrypted credentials and delivers the email, all through workflow steps.",
+      "tags": ["workflow", "orchestration", "provisioning", "service"],
+      "complexity": "moderate",
+      "languageNotes": "Every side effect is wrapped in step.do with conservative retry configs so the billable supplier create call is never retried by the platform."
+    },
+    {
+      "id": "function:src/lib/provision-flow.ts:runProvisionFlow",
+      "type": "function",
+      "name": "runProvisionFlow",
+      "filePath": "src/lib/provision-flow.ts",
+      "lineRange": [49, 172],
+      "summary": "Runs the ordered, idempotent provisioning steps for one order, returning early when provisioning is disabled and raising alerts on unrecoverable failures.",
+      "tags": ["workflow", "orchestration", "provisioning", "error-handling"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/lib/provisioning.ts",
+      "type": "file",
+      "name": "provisioning.ts",
+      "filePath": "src/lib/provisioning.ts",
+      "summary": "Inline (non-workflow) provisioning path: claims an order, creates the supplier server and classifies creation failures as certain rejections or review-required outcomes.",
+      "tags": ["service", "provisioning", "error-handling", "classification"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/provisioning.ts:classifyCreateFailure",
+      "type": "function",
+      "name": "classifyCreateFailure",
+      "filePath": "src/lib/provisioning.ts",
+      "lineRange": [15, 47],
+      "summary": "Classifies a server-creation error, treating only a definite non-408 4xx response as a rejection and producing both operator and customer messages.",
+      "tags": ["error-handling", "classification", "validation"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/provisioning.ts:runProvisioning",
+      "type": "function",
+      "name": "runProvisioning",
+      "filePath": "src/lib/provisioning.ts",
+      "lineRange": [49, 83],
+      "summary": "Claims provisioning for an order, invokes the supplier create callback and records the returned service id or the classified failure state.",
+      "tags": ["provisioning", "service", "orchestration"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/lib/rdpmonster.ts",
+      "type": "file",
+      "name": "rdpmonster.ts",
+      "filePath": "src/lib/rdpmonster.ts",
+      "summary": "Typed client for the RDP Monster reseller API covering catalog, account, server lookup and creation, capacity quotes, credentials, power actions and deletion, with retries, timeouts, alerting and ApiError mapping.",
+      "tags": ["api-client", "service", "integration", "resilience"],
+      "complexity": "complex",
+      "languageNotes": "A single generic api() helper centralizes auth headers, AbortSignal timeouts, retry/backoff and ApiError construction for every endpoint wrapper."
+    },
+    {
+      "id": "class:src/lib/rdpmonster.ts:ApiError",
+      "type": "class",
+      "name": "ApiError",
+      "filePath": "src/lib/rdpmonster.ts",
+      "lineRange": [74, 92],
+      "summary": "Error subclass carrying HTTP status and supplier code, with helpers to detect authentication failures and insufficient platform balance.",
+      "tags": ["error-handling", "api-client", "type-definition"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/rdpmonster.ts:isMissingServerError",
+      "type": "function",
+      "name": "isMissingServerError",
+      "filePath": "src/lib/rdpmonster.ts",
+      "lineRange": [100, 102],
+      "summary": "Reports whether an error means the supplier no longer knows about the server.",
+      "tags": ["utility", "error-handling", "validation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/rdpmonster.ts:token",
+      "type": "function",
+      "name": "token",
+      "filePath": "src/lib/rdpmonster.ts",
+      "lineRange": [113, 124],
+      "summary": "Resolves the supplier API token from explicit auth or the environment and raises a critical alert when it is missing.",
+      "tags": ["utility", "security", "configuration"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/rdpmonster.ts:api",
+      "type": "function",
+      "name": "api",
+      "filePath": "src/lib/rdpmonster.ts",
+      "lineRange": [128, 220],
+      "summary": "Shared request helper that builds the URL, attaches auth, enforces timeouts, retries transient and rate-limited responses with backoff and normalizes failures into ApiError with alerts.",
+      "tags": ["api-client", "resilience", "retry", "error-handling"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/lib/rdpmonster.ts:getCatalog",
+      "type": "function",
+      "name": "getCatalog",
+      "filePath": "src/lib/rdpmonster.ts",
+      "lineRange": [222, 225],
+      "summary": "Fetches the supplier catalog of products, regions, plans and operating systems.",
+      "tags": ["api-client", "catalog", "service", "integration"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/rdpmonster.ts:getAccount",
+      "type": "function",
+      "name": "getAccount",
+      "filePath": "src/lib/rdpmonster.ts",
+      "lineRange": [237, 240],
+      "summary": "Fetches the reseller account summary, including balance and tier information.",
+      "tags": ["api-client", "account", "service", "integration"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/rdpmonster.ts:getServer",
+      "type": "function",
+      "name": "getServer",
+      "filePath": "src/lib/rdpmonster.ts",
+      "lineRange": [242, 245],
+      "summary": "Fetches a single supplier server by its id.",
+      "tags": ["api-client", "server", "service", "integration"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/rdpmonster.ts:findServerByLabel",
+      "type": "function",
+      "name": "findServerByLabel",
+      "filePath": "src/lib/rdpmonster.ts",
+      "lineRange": [247, 274],
+      "summary": "Polls the supplier server list until a server carrying the expected label appears or the wait budget expires, returning null when it never does.",
+      "tags": ["api-client", "polling", "server"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/rdpmonster.ts:quoteServerCapacity",
+      "type": "function",
+      "name": "quoteServerCapacity",
+      "filePath": "src/lib/rdpmonster.ts",
+      "lineRange": [288, 307],
+      "summary": "Requests a capacity and price quote from the supplier before a server is created.",
+      "tags": ["api-client", "quotation", "capacity"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/rdpmonster.ts:createServer",
+      "type": "function",
+      "name": "createServer",
+      "filePath": "src/lib/rdpmonster.ts",
+      "lineRange": [309, 360],
+      "summary": "Creates a supplier server with retries disabled and an extended timeout, then resolves the concrete server instance by label.",
+      "tags": ["api-client", "provisioning", "server"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/rdpmonster.ts:getCredentials",
+      "type": "function",
+      "name": "getCredentials",
+      "filePath": "src/lib/rdpmonster.ts",
+      "lineRange": [362, 372],
+      "summary": "Retrieves the generated username and password for a supplier server.",
+      "tags": ["api-client", "credentials", "security"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/rdpmonster.ts:powerAction",
+      "type": "function",
+      "name": "powerAction",
+      "filePath": "src/lib/rdpmonster.ts",
+      "lineRange": [374, 387],
+      "summary": "Sends a power action such as start, reboot, shutdown or stop for a supplier server.",
+      "tags": ["api-client", "power-action", "service", "integration"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/rdpmonster.ts:deleteServer",
+      "type": "function",
+      "name": "deleteServer",
+      "filePath": "src/lib/rdpmonster.ts",
+      "lineRange": [389, 391],
+      "summary": "Deletes a supplier server by id.",
+      "tags": ["api-client", "server", "cleanup"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/reconcile.ts",
+      "type": "file",
+      "name": "reconcile.ts",
+      "filePath": "src/lib/reconcile.ts",
+      "summary": "Bounded reconciliation job that re-dispatches paid orders to the provisioning Workflow, syncs PROVISIONING orders with the supplier, cancels missing servers and sweeps pending credential emails.",
+      "tags": ["scheduler", "reconciliation", "workflow", "service"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/reconcile.ts:reconcileOrders",
+      "type": "function",
+      "name": "reconcileOrders",
+      "filePath": "src/lib/reconcile.ts",
+      "lineRange": [65, 193],
+      "summary": "Scans stale orders up to a per-run limit, dispatches or re-syncs each one, marks interrupted claims for review and delivers pending credential emails, returning run counters.",
+      "tags": ["orchestration", "reconciliation", "scheduler", "error-handling"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/lib/storage/repository.ts",
+      "type": "file",
+      "name": "repository.ts",
+      "filePath": "src/lib/storage/repository.ts",
+      "summary": "Order repository over the SqlDatabase abstraction, providing order CRUD plus atomic single-winner claims for payments, provisioning, power actions, credentials and credential emails.",
+      "tags": ["data-model", "repository", "database", "persistence"],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/lib/storage/repository.ts:OrderRepository",
+      "type": "class",
+      "name": "OrderRepository",
+      "filePath": "src/lib/storage/repository.ts",
+      "lineRange": [27, 254],
+      "summary": "Encapsulates all order, webhook-event and power-action SQL, using conditional UPDATE/INSERT statements so concurrent callers cannot double-claim the same work.",
+      "tags": ["repository", "database", "persistence", "concurrency"],
+      "complexity": "complex"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:cloudflare-env.d.ts",
+      "target": "file:src/lib/storage/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/database.cloudflare.ts",
+      "target": "file:src/lib/storage/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/database.ts",
+      "target": "file:src/lib/storage/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/database.ts",
+      "target": "file:src/lib/storage/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/email.ts",
+      "target": "file:src/lib/alerts.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/email.ts",
+      "target": "file:src/lib/crypto.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/email.ts",
+      "target": "file:src/lib/storage/repository.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/email.ts",
+      "target": "file:src/lib/storage/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/order-status.ts",
+      "target": "file:src/lib/storage/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/provision-flow.ts",
+      "target": "file:src/lib/alerts.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/provision-flow.ts",
+      "target": "file:src/lib/email.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/provision-flow.ts",
+      "target": "file:src/lib/order-status.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/provision-flow.ts",
+      "target": "file:src/lib/provisioning.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/provision-flow.ts",
+      "target": "file:src/lib/rdpmonster.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/provision-flow.ts",
+      "target": "file:src/lib/storage/repository.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/provision-flow.ts",
+      "target": "file:src/lib/storage/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/provisioning.ts",
+      "target": "file:src/lib/alerts.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/provisioning.ts",
+      "target": "file:src/lib/rdpmonster.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/provisioning.ts",
+      "target": "file:src/lib/storage/repository.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "file:src/lib/alerts.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "file:src/lib/power-actions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/reconcile.ts",
+      "target": "file:src/lib/alerts.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/reconcile.ts",
+      "target": "file:src/lib/crypto.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/reconcile.ts",
+      "target": "file:src/lib/email.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/reconcile.ts",
+      "target": "file:src/lib/order-status.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/reconcile.ts",
+      "target": "file:src/lib/rdpmonster.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/reconcile.ts",
+      "target": "file:src/lib/storage/repository.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/reconcile.ts",
+      "target": "file:src/lib/storage/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/storage/repository.ts",
+      "target": "file:src/lib/storage/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/crypto.ts",
+      "target": "function:src/lib/crypto.ts:encryptSecret",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/crypto.ts",
+      "target": "function:src/lib/crypto.ts:decryptSecret",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/database.cloudflare.ts",
+      "target": "function:src/lib/database.cloudflare.ts:getDatabase",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/database.ts",
+      "target": "function:src/lib/database.ts:getDatabase",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/email.ts",
+      "target": "function:src/lib/email.ts:renderCredentialsEmail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/email.ts",
+      "target": "function:src/lib/email.ts:deliverCredentialsEmail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/order-status.ts",
+      "target": "function:src/lib/order-status.ts:mapServerStatus",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/provision-flow.ts",
+      "target": "function:src/lib/provision-flow.ts:runProvisionFlow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/provisioning.ts",
+      "target": "function:src/lib/provisioning.ts:classifyCreateFailure",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/provisioning.ts",
+      "target": "function:src/lib/provisioning.ts:runProvisioning",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "class:src/lib/rdpmonster.ts:ApiError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "function:src/lib/rdpmonster.ts:isMissingServerError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "function:src/lib/rdpmonster.ts:token",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "function:src/lib/rdpmonster.ts:api",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "function:src/lib/rdpmonster.ts:getCatalog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "function:src/lib/rdpmonster.ts:getAccount",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "function:src/lib/rdpmonster.ts:getServer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "function:src/lib/rdpmonster.ts:findServerByLabel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "function:src/lib/rdpmonster.ts:quoteServerCapacity",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "function:src/lib/rdpmonster.ts:createServer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "function:src/lib/rdpmonster.ts:getCredentials",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "function:src/lib/rdpmonster.ts:powerAction",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "function:src/lib/rdpmonster.ts:deleteServer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/reconcile.ts",
+      "target": "function:src/lib/reconcile.ts:reconcileOrders",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/storage/repository.ts",
+      "target": "class:src/lib/storage/repository.ts:OrderRepository",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/crypto.ts",
+      "target": "function:src/lib/crypto.ts:encryptSecret",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/crypto.ts",
+      "target": "function:src/lib/crypto.ts:decryptSecret",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/database.cloudflare.ts",
+      "target": "function:src/lib/database.cloudflare.ts:getDatabase",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/database.ts",
+      "target": "function:src/lib/database.ts:getDatabase",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/email.ts",
+      "target": "function:src/lib/email.ts:renderCredentialsEmail",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/email.ts",
+      "target": "function:src/lib/email.ts:deliverCredentialsEmail",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/order-status.ts",
+      "target": "function:src/lib/order-status.ts:mapServerStatus",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/provision-flow.ts",
+      "target": "function:src/lib/provision-flow.ts:runProvisionFlow",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/provisioning.ts",
+      "target": "function:src/lib/provisioning.ts:classifyCreateFailure",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/provisioning.ts",
+      "target": "function:src/lib/provisioning.ts:runProvisioning",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "class:src/lib/rdpmonster.ts:ApiError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "function:src/lib/rdpmonster.ts:isMissingServerError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "function:src/lib/rdpmonster.ts:api",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "function:src/lib/rdpmonster.ts:getCatalog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "function:src/lib/rdpmonster.ts:getAccount",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "function:src/lib/rdpmonster.ts:getServer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "function:src/lib/rdpmonster.ts:findServerByLabel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "function:src/lib/rdpmonster.ts:quoteServerCapacity",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "function:src/lib/rdpmonster.ts:createServer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "function:src/lib/rdpmonster.ts:getCredentials",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "function:src/lib/rdpmonster.ts:powerAction",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/rdpmonster.ts",
+      "target": "function:src/lib/rdpmonster.ts:deleteServer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/reconcile.ts",
+      "target": "function:src/lib/reconcile.ts:reconcileOrders",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/storage/repository.ts",
+      "target": "class:src/lib/storage/repository.ts:OrderRepository",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/email.ts:deliverCredentialsEmail",
+      "target": "function:src/lib/crypto.ts:decryptSecret",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/email.ts:deliverCredentialsEmail",
+      "target": "function:src/lib/alerts.ts:raiseAlert",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/provision-flow.ts:runProvisionFlow",
+      "target": "function:src/lib/provisioning.ts:classifyCreateFailure",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/provision-flow.ts:runProvisionFlow",
+      "target": "function:src/lib/email.ts:deliverCredentialsEmail",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/provision-flow.ts:runProvisionFlow",
+      "target": "function:src/lib/order-status.ts:mapServerStatus",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/provision-flow.ts:runProvisionFlow",
+      "target": "function:src/lib/alerts.ts:raiseAlert",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/provisioning.ts:runProvisioning",
+      "target": "function:src/lib/alerts.ts:raiseAlert",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/rdpmonster.ts:api",
+      "target": "function:src/lib/alerts.ts:raiseAlert",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/reconcile.ts:reconcileOrders",
+      "target": "function:src/lib/email.ts:deliverCredentialsEmail",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/reconcile.ts:reconcileOrders",
+      "target": "function:src/lib/order-status.ts:mapServerStatus",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/reconcile.ts:reconcileOrders",
+      "target": "function:src/lib/alerts.ts:raiseAlert",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

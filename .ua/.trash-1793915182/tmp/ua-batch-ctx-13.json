@@ -1,0 +1,86 @@
+{
+  "batchIndex": 13,
+  "totalBatches": 14,
+  "files": [
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "language": "markdown",
+      "sizeLines": 95,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/BACKUPS.md",
+      "language": "markdown",
+      "sizeLines": 172,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/DEPLOYMENT.md",
+      "language": "markdown",
+      "sizeLines": 283,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/DEVELOPMENT.md",
+      "language": "markdown",
+      "sizeLines": 45,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/LEGAL.md",
+      "language": "markdown",
+      "sizeLines": 85,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/MONITORING.md",
+      "language": "markdown",
+      "sizeLines": 148,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/PRODUCT.md",
+      "language": "markdown",
+      "sizeLines": 61,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/REPOSITORY-CLEANUP.md",
+      "language": "markdown",
+      "sizeLines": 26,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "language": "markdown",
+      "sizeLines": 83,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/TEST_PLAN.md",
+      "language": "markdown",
+      "sizeLines": 50,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/cloudflare-migration-validation.md",
+      "language": "markdown",
+      "sizeLines": 38,
+      "fileCategory": "docs"
+    }
+  ],
+  "batchImportData": {
+    "docs/ARCHITECTURE.md": [],
+    "docs/BACKUPS.md": [],
+    "docs/DEPLOYMENT.md": [],
+    "docs/DEVELOPMENT.md": [],
+    "docs/LEGAL.md": [],
+    "docs/MONITORING.md": [],
+    "docs/PRODUCT.md": [],
+    "docs/REPOSITORY-CLEANUP.md": [],
+    "docs/SECURITY.md": [],
+    "docs/TEST_PLAN.md": [],
+    "docs/cloudflare-migration-validation.md": []
+  },
+  "neighborMap": {}
+}

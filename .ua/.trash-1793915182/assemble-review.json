@@ -1,0 +1,19 @@
+{
+  "fixedSectionOk": true,
+  "nodesRecovered": 0,
+  "edgesRestored": 0,
+  "crossBatchEdgesAdded": 0,
+  "typesRemapped": 0,
+  "complexityRemapped": 0,
+  "notes": [
+    "Fixed section is sane: the only correction class was 34 tested_by edges flipped (production -> test). This is 4.5% of 760 edges, not a systemic ID problem. Zero node-ID corrections were required, so the >30% ID-correction upstream warning does not apply.",
+    "merge-stderr.txt contains no 'Could not fix' section and no unresolved items: no nodes missing an id, no unknown node types, no unknown complexity values, no dropped dangling edges. All 300 nodes carry valid ids (prefixes match type for every node) and all complexity values are one of simple/moderate/complex.",
+    "Node/edge conservation verified against the per-batch stderr counts: 17 batch files produced exactly 300 nodes / 760 edges in and 300 / 760 out, so nothing was silently dropped by the merge.",
+    "Import-map coverage is exact: of 147 importMap entries, 75 are non-empty (72 are empty, e.g. docs/config/asset files with no first-party imports). All 75 non-empty keys and all 213 referenced targets resolve to existing file nodes, and all 213 import edges are already present (weight 0.7). 0 import edges were genuinely missing, so 0 were added.",
+    "Reverse check: all 213 'imports' edges in the assembled graph are backed by importMap entries (0 unbacked/speculative imports edges).",
+    "tested_by sanity: 51 tested_by edges exist; all are oriented production -> test (0 reversed), and the 29 nodes tagged 'tested' are all production nodes (no test file is tagged 'tested'). The path-convention linker legitimately produced 0 extra edges because the import batch data already emitted the correct production->test relations.",
+    "Structure is clean: 0 duplicate node ids, 0 dangling edges, 0 orphan nodes (every node has degree >= 1), all edges direction 'forward'.",
+    "Constraint honored: no node has an id beginning 'config:.ua/' and no node filePath is under '.ua/'. Nothing to delete.",
+    "assembled-graph.json was left byte-for-byte unchanged because no defect required an in-place fix."
+  ]
+}

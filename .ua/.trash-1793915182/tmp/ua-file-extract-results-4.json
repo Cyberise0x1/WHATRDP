@@ -1,0 +1,1479 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 12,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 12,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 12,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/app/api/orders/[token]/actions/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 38,
+      "nonEmptyLines": 32,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 10,
+          "endLine": 38,
+          "params": [
+            "request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "runtime",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "dynamic",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "POST",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "request.json",
+          "lineNumber": 15
+        },
+        {
+          "caller": "POST",
+          "callee": "NextResponse.json",
+          "lineNumber": 17
+        },
+        {
+          "caller": "POST",
+          "callee": "performPowerAction",
+          "lineNumber": 23
+        },
+        {
+          "caller": "POST",
+          "callee": "String",
+          "lineNumber": 26
+        },
+        {
+          "caller": "POST",
+          "callee": "NextResponse.json",
+          "lineNumber": 28
+        },
+        {
+          "caller": "POST",
+          "callee": "NextResponse.json",
+          "lineNumber": 34
+        },
+        {
+          "caller": "POST",
+          "callee": "publicOrder",
+          "lineNumber": 35
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/orders/[token]/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 38,
+      "nonEmptyLines": 33,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 10,
+          "endLine": 38,
+          "params": [
+            "_request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "runtime",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "dynamic",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "GET",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "getOrderByToken",
+          "lineNumber": 12
+        },
+        {
+          "caller": "GET",
+          "callee": "NextResponse.json",
+          "lineNumber": 14
+        },
+        {
+          "caller": "GET",
+          "callee": "new URL(_request.url).searchParams.get",
+          "lineNumber": 17
+        },
+        {
+          "caller": "GET",
+          "callee": "powerStateIsFresh",
+          "lineNumber": 24
+        },
+        {
+          "caller": "GET",
+          "callee": "refreshOrderState",
+          "lineNumber": 26
+        },
+        {
+          "caller": "GET",
+          "callee": "NextResponse.json",
+          "lineNumber": 34
+        },
+        {
+          "caller": "GET",
+          "callee": "publicOrder",
+          "lineNumber": 35
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/webhooks/rdpmonster/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 103,
+      "nonEmptyLines": 92,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 17,
+          "endLine": 103,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "runtime",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "dynamic",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "POST",
+          "line": 17,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "process.env.RDPM_WEBHOOK_SECRET?.trim",
+          "lineNumber": 18
+        },
+        {
+          "caller": "POST",
+          "callee": "raiseAlert",
+          "lineNumber": 20
+        },
+        {
+          "caller": "POST",
+          "callee": "NextResponse.json",
+          "lineNumber": 26
+        },
+        {
+          "caller": "POST",
+          "callee": "request.text",
+          "lineNumber": 29
+        },
+        {
+          "caller": "POST",
+          "callee": "verifyWebhook",
+          "lineNumber": 30
+        },
+        {
+          "caller": "POST",
+          "callee": "NextResponse.json",
+          "lineNumber": 31
+        },
+        {
+          "caller": "POST",
+          "callee": "JSON.parse",
+          "lineNumber": 36
+        },
+        {
+          "caller": "POST",
+          "callee": "raiseAlert",
+          "lineNumber": 38
+        },
+        {
+          "caller": "POST",
+          "callee": "NextResponse.json",
+          "lineNumber": 44
+        },
+        {
+          "caller": "POST",
+          "callee": "classifySupplierEvent",
+          "lineNumber": 47
+        },
+        {
+          "caller": "POST",
+          "callee": "NextResponse.json",
+          "lineNumber": 52
+        },
+        {
+          "caller": "POST",
+          "callee": "raiseAlert",
+          "lineNumber": 55
+        },
+        {
+          "caller": "POST",
+          "callee": "NextResponse.json",
+          "lineNumber": 61
+        },
+        {
+          "caller": "POST",
+          "callee": "NextResponse.json",
+          "lineNumber": 64
+        },
+        {
+          "caller": "POST",
+          "callee": "NextResponse.json",
+          "lineNumber": 69
+        },
+        {
+          "caller": "POST",
+          "callee": "getOrderByServiceId",
+          "lineNumber": 73
+        },
+        {
+          "caller": "POST",
+          "callee": "raiseAlert",
+          "lineNumber": 77
+        },
+        {
+          "caller": "POST",
+          "callee": "NextResponse.json",
+          "lineNumber": 83
+        },
+        {
+          "caller": "POST",
+          "callee": "syncOrder",
+          "lineNumber": 88
+        },
+        {
+          "caller": "POST",
+          "callee": "updateOrder",
+          "lineNumber": 90
+        },
+        {
+          "caller": "POST",
+          "callee": "raiseAlert",
+          "lineNumber": 93
+        },
+        {
+          "caller": "POST",
+          "callee": "NextResponse.json",
+          "lineNumber": 99
+        },
+        {
+          "caller": "POST",
+          "callee": "NextResponse.json",
+          "lineNumber": 102
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 3,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/order-actions.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 133,
+      "nonEmptyLines": 125,
+      "functions": [
+        {
+          "name": "performPowerAction",
+          "startLine": 12,
+          "endLine": 133,
+          "params": [
+            "token",
+            "payload"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "performPowerAction",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "performPowerAction",
+          "callee": "getOrderByToken",
+          "lineNumber": 16
+        },
+        {
+          "caller": "performPowerAction",
+          "callee": "isPowerAction",
+          "lineNumber": 30
+        },
+        {
+          "caller": "performPowerAction",
+          "callee": "claimPowerAction",
+          "lineNumber": 39
+        },
+        {
+          "caller": "performPowerAction",
+          "callee": "Math.ceil",
+          "lineNumber": 46
+        },
+        {
+          "caller": "record",
+          "callee": "finishPowerAction",
+          "lineNumber": 52
+        },
+        {
+          "caller": "alertFailure",
+          "callee": "raiseAlert",
+          "lineNumber": 67
+        },
+        {
+          "caller": "performPowerAction",
+          "callee": "powerAction",
+          "lineNumber": 75
+        },
+        {
+          "caller": "performPowerAction",
+          "callee": "isMissingServerError",
+          "lineNumber": 77
+        },
+        {
+          "caller": "performPowerAction",
+          "callee": "cancelMissingOrder",
+          "lineNumber": 78
+        },
+        {
+          "caller": "performPowerAction",
+          "callee": "record",
+          "lineNumber": 79
+        },
+        {
+          "caller": "performPowerAction",
+          "callee": "alertFailure",
+          "lineNumber": 80
+        },
+        {
+          "caller": "performPowerAction",
+          "callee": "record",
+          "lineNumber": 89
+        },
+        {
+          "caller": "performPowerAction",
+          "callee": "alertFailure",
+          "lineNumber": 90
+        },
+        {
+          "caller": "performPowerAction",
+          "callee": "record",
+          "lineNumber": 99
+        },
+        {
+          "caller": "performPowerAction",
+          "callee": "alertFailure",
+          "lineNumber": 100
+        },
+        {
+          "caller": "performPowerAction",
+          "callee": "record",
+          "lineNumber": 109
+        },
+        {
+          "caller": "performPowerAction",
+          "callee": "alertFailure",
+          "lineNumber": 110
+        },
+        {
+          "caller": "performPowerAction",
+          "callee": "record",
+          "lineNumber": 124
+        },
+        {
+          "caller": "performPowerAction",
+          "callee": "refreshOrderState",
+          "lineNumber": 126
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/orders.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 121,
+      "nonEmptyLines": 107,
+      "functions": [
+        {
+          "name": "orderLabel",
+          "startLine": 7,
+          "endLine": 9,
+          "params": [
+            "order"
+          ]
+        },
+        {
+          "name": "cancelMissingOrder",
+          "startLine": 19,
+          "endLine": 29,
+          "params": [
+            "orderId"
+          ]
+        },
+        {
+          "name": "powerStateIsFresh",
+          "startLine": 31,
+          "endLine": 35,
+          "params": [
+            "order",
+            "now"
+          ]
+        },
+        {
+          "name": "refreshOrderState",
+          "startLine": 37,
+          "endLine": 86,
+          "params": [
+            "order",
+            "force",
+            "options"
+          ]
+        },
+        {
+          "name": "syncOrder",
+          "startLine": 88,
+          "endLine": 90,
+          "params": [
+            "order",
+            "force"
+          ]
+        },
+        {
+          "name": "publicOrder",
+          "startLine": 92,
+          "endLine": 115,
+          "params": [
+            "order",
+            "power"
+          ]
+        },
+        {
+          "name": "refreshByToken",
+          "startLine": 117,
+          "endLine": 121,
+          "params": [
+            "token"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "orderLabel",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "SERVER_GONE_MESSAGE",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "cancelMissingOrder",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "powerStateIsFresh",
+          "line": 31,
+          "isDefault": false
+        },
+        {
+          "name": "refreshOrderState",
+          "line": 37,
+          "isDefault": false
+        },
+        {
+          "name": "syncOrder",
+          "line": 88,
+          "isDefault": false
+        },
+        {
+          "name": "publicOrder",
+          "line": 92,
+          "isDefault": false
+        },
+        {
+          "name": "refreshByToken",
+          "line": 117,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "cancelMissingOrder",
+          "callee": "updateOrder",
+          "lineNumber": 20
+        },
+        {
+          "caller": "powerStateIsFresh",
+          "callee": "Date.now",
+          "lineNumber": 31
+        },
+        {
+          "caller": "powerStateIsFresh",
+          "callee": "Date.parse",
+          "lineNumber": 33
+        },
+        {
+          "caller": "powerStateIsFresh",
+          "callee": "Number.isFinite",
+          "lineNumber": 34
+        },
+        {
+          "caller": "refreshOrderState",
+          "callee": "getServer",
+          "lineNumber": 53
+        },
+        {
+          "caller": "refreshOrderState",
+          "callee": "server.ips?.find",
+          "lineNumber": 55
+        },
+        {
+          "caller": "refreshOrderState",
+          "callee": "updateOrder",
+          "lineNumber": 57
+        },
+        {
+          "caller": "refreshOrderState",
+          "callee": "mapServerStatus",
+          "lineNumber": 58
+        },
+        {
+          "caller": "refreshOrderState",
+          "callee": "new Date().toISOString",
+          "lineNumber": 61
+        },
+        {
+          "caller": "refreshOrderState",
+          "callee": "getCredentials",
+          "lineNumber": 65
+        },
+        {
+          "caller": "refreshOrderState",
+          "callee": "claimCredentials",
+          "lineNumber": 67
+        },
+        {
+          "caller": "refreshOrderState",
+          "callee": "encryptSecret",
+          "lineNumber": 67
+        },
+        {
+          "caller": "refreshOrderState",
+          "callee": "getOrderById",
+          "lineNumber": 68
+        },
+        {
+          "caller": "refreshOrderState",
+          "callee": "isMissingServerError",
+          "lineNumber": 74
+        },
+        {
+          "caller": "refreshOrderState",
+          "callee": "cancelMissingOrder",
+          "lineNumber": 75
+        },
+        {
+          "caller": "refreshOrderState",
+          "callee": "updateOrder",
+          "lineNumber": 83
+        },
+        {
+          "caller": "syncOrder",
+          "callee": "refreshOrderState",
+          "lineNumber": 89
+        },
+        {
+          "caller": "publicOrder",
+          "callee": "decryptSecret",
+          "lineNumber": 111
+        },
+        {
+          "caller": "refreshByToken",
+          "callee": "getOrderByToken",
+          "lineNumber": 118
+        },
+        {
+          "caller": "refreshByToken",
+          "callee": "syncOrder",
+          "lineNumber": 120
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 8,
+        "functionCount": 7,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/power-actions.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 7,
+      "functions": [
+        {
+          "name": "isPowerAction",
+          "startLine": 8,
+          "endLine": 10,
+          "params": [
+            "value"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POWER_ACTIONS",
+          "line": 1,
+          "isDefault": false
+        },
+        {
+          "name": "POWER_ACTION_COOLDOWN_MS",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "POWER_REFRESH_INTERVAL_MS",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "isPowerAction",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "isPowerAction",
+          "callee": "(POWER_ACTIONS as readonly string[]).includes",
+          "lineNumber": 9
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/signature.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 46,
+      "nonEmptyLines": 38,
+      "functions": [
+        {
+          "name": "matches",
+          "startLine": 3,
+          "endLine": 7,
+          "params": [
+            "expected",
+            "provided"
+          ]
+        },
+        {
+          "name": "sign",
+          "startLine": 9,
+          "endLine": 11,
+          "params": [
+            "secret",
+            "timestamp",
+            "rawBody"
+          ]
+        },
+        {
+          "name": "verifyWebhook",
+          "startLine": 22,
+          "endLine": 46,
+          "params": [
+            "rawBody",
+            "headers",
+            "secret"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "verifyWebhook",
+          "line": 22,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "matches",
+          "callee": "Buffer.from",
+          "lineNumber": 4
+        },
+        {
+          "caller": "matches",
+          "callee": "Buffer.from",
+          "lineNumber": 5
+        },
+        {
+          "caller": "matches",
+          "callee": "timingSafeEqual",
+          "lineNumber": 6
+        },
+        {
+          "caller": "sign",
+          "callee": "createHmac(\"sha256\", secret).update(`${timestamp}.${rawBody}`).digest",
+          "lineNumber": 10
+        },
+        {
+          "caller": "sign",
+          "callee": "createHmac(\"sha256\", secret).update",
+          "lineNumber": 10
+        },
+        {
+          "caller": "sign",
+          "callee": "createHmac",
+          "lineNumber": 10
+        },
+        {
+          "caller": "verifyWebhook",
+          "callee": "headers.get",
+          "lineNumber": 23
+        },
+        {
+          "caller": "verifyWebhook",
+          "callee": "headers.get",
+          "lineNumber": 24
+        },
+        {
+          "caller": "verifyWebhook",
+          "callee": "Math.abs",
+          "lineNumber": 28
+        },
+        {
+          "caller": "verifyWebhook",
+          "callee": "Date.now",
+          "lineNumber": 28
+        },
+        {
+          "caller": "verifyWebhook",
+          "callee": "Number",
+          "lineNumber": 28
+        },
+        {
+          "caller": "verifyWebhook",
+          "callee": "Number.isFinite",
+          "lineNumber": 29
+        },
+        {
+          "caller": "verifyWebhook",
+          "callee": "sign",
+          "lineNumber": 32
+        },
+        {
+          "caller": "verifyWebhook",
+          "callee": "candidates.add",
+          "lineNumber": 33
+        },
+        {
+          "caller": "verifyWebhook",
+          "callee": "candidates.add",
+          "lineNumber": 34
+        },
+        {
+          "caller": "verifyWebhook",
+          "callee": "secret.startsWith",
+          "lineNumber": 36
+        },
+        {
+          "caller": "verifyWebhook",
+          "callee": "Buffer.from",
+          "lineNumber": 37
+        },
+        {
+          "caller": "verifyWebhook",
+          "callee": "secret.slice",
+          "lineNumber": 37
+        },
+        {
+          "caller": "verifyWebhook",
+          "callee": "sign",
+          "lineNumber": 39
+        },
+        {
+          "caller": "verifyWebhook",
+          "callee": "candidates.add",
+          "lineNumber": 40
+        },
+        {
+          "caller": "verifyWebhook",
+          "callee": "candidates.add",
+          "lineNumber": 41
+        },
+        {
+          "caller": "verifyWebhook",
+          "callee": "[...candidates].some",
+          "lineNumber": 45
+        },
+        {
+          "caller": "verifyWebhook",
+          "callee": "matches",
+          "lineNumber": 45
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/store.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 50,
+      "nonEmptyLines": 48,
+      "functions": [
+        {
+          "name": "store",
+          "startLine": 5,
+          "endLine": 7,
+          "params": []
+        },
+        {
+          "name": "createOrder",
+          "startLine": 10,
+          "endLine": 12,
+          "params": [
+            "input"
+          ]
+        },
+        {
+          "name": "getOrderById",
+          "startLine": 13,
+          "endLine": 15,
+          "params": [
+            "id"
+          ]
+        },
+        {
+          "name": "getOrderByToken",
+          "startLine": 16,
+          "endLine": 18,
+          "params": [
+            "token"
+          ]
+        },
+        {
+          "name": "getOrderByServiceId",
+          "startLine": 19,
+          "endLine": 21,
+          "params": [
+            "id"
+          ]
+        },
+        {
+          "name": "getOrderByPaymentReference",
+          "startLine": 22,
+          "endLine": 24,
+          "params": [
+            "id"
+          ]
+        },
+        {
+          "name": "updateOrder",
+          "startLine": 25,
+          "endLine": 27,
+          "params": [
+            "id",
+            "patch"
+          ]
+        },
+        {
+          "name": "recentOrders",
+          "startLine": 28,
+          "endLine": 30,
+          "params": [
+            "limit"
+          ]
+        },
+        {
+          "name": "claimProvision",
+          "startLine": 31,
+          "endLine": 33,
+          "params": [
+            "id"
+          ]
+        },
+        {
+          "name": "claimPowerAction",
+          "startLine": 34,
+          "endLine": 36,
+          "params": [
+            "orderId",
+            "action",
+            "cooldownMs"
+          ]
+        },
+        {
+          "name": "finishPowerAction",
+          "startLine": 37,
+          "endLine": 39,
+          "params": [
+            "id",
+            "outcome"
+          ]
+        },
+        {
+          "name": "claimCredentials",
+          "startLine": 40,
+          "endLine": 42,
+          "params": [
+            "id",
+            "username",
+            "passwordEnc"
+          ]
+        },
+        {
+          "name": "claimPayment",
+          "startLine": 43,
+          "endLine": 50,
+          "params": [
+            "id",
+            "reference",
+            "amount",
+            "currency"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Order",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "OrderStatus",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "orderRepository",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "createOrder",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "getOrderById",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "getOrderByToken",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "getOrderByServiceId",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "getOrderByPaymentReference",
+          "line": 22,
+          "isDefault": false
+        },
+        {
+          "name": "updateOrder",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "recentOrders",
+          "line": 28,
+          "isDefault": false
+        },
+        {
+          "name": "claimProvision",
+          "line": 31,
+          "isDefault": false
+        },
+        {
+          "name": "claimPowerAction",
+          "line": 34,
+          "isDefault": false
+        },
+        {
+          "name": "finishPowerAction",
+          "line": 37,
+          "isDefault": false
+        },
+        {
+          "name": "claimCredentials",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "claimPayment",
+          "line": 43,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "store",
+          "callee": "getDatabase",
+          "lineNumber": 6
+        },
+        {
+          "caller": "createOrder",
+          "callee": "(await store()).create",
+          "lineNumber": 11
+        },
+        {
+          "caller": "createOrder",
+          "callee": "store",
+          "lineNumber": 11
+        },
+        {
+          "caller": "getOrderById",
+          "callee": "(await store()).byId",
+          "lineNumber": 14
+        },
+        {
+          "caller": "getOrderById",
+          "callee": "store",
+          "lineNumber": 14
+        },
+        {
+          "caller": "getOrderByToken",
+          "callee": "(await store()).byToken",
+          "lineNumber": 17
+        },
+        {
+          "caller": "getOrderByToken",
+          "callee": "store",
+          "lineNumber": 17
+        },
+        {
+          "caller": "getOrderByServiceId",
+          "callee": "(await store()).byService",
+          "lineNumber": 20
+        },
+        {
+          "caller": "getOrderByServiceId",
+          "callee": "store",
+          "lineNumber": 20
+        },
+        {
+          "caller": "getOrderByPaymentReference",
+          "callee": "(await store()).byPaymentReference",
+          "lineNumber": 23
+        },
+        {
+          "caller": "getOrderByPaymentReference",
+          "callee": "store",
+          "lineNumber": 23
+        },
+        {
+          "caller": "updateOrder",
+          "callee": "(await store()).update",
+          "lineNumber": 26
+        },
+        {
+          "caller": "updateOrder",
+          "callee": "store",
+          "lineNumber": 26
+        },
+        {
+          "caller": "recentOrders",
+          "callee": "(await store()).recent",
+          "lineNumber": 29
+        },
+        {
+          "caller": "recentOrders",
+          "callee": "store",
+          "lineNumber": 29
+        },
+        {
+          "caller": "claimProvision",
+          "callee": "(await store()).claimProvision",
+          "lineNumber": 32
+        },
+        {
+          "caller": "claimProvision",
+          "callee": "store",
+          "lineNumber": 32
+        },
+        {
+          "caller": "claimPowerAction",
+          "callee": "(await store()).claimPowerAction",
+          "lineNumber": 35
+        },
+        {
+          "caller": "claimPowerAction",
+          "callee": "store",
+          "lineNumber": 35
+        },
+        {
+          "caller": "finishPowerAction",
+          "callee": "(await store()).finishPowerAction",
+          "lineNumber": 38
+        },
+        {
+          "caller": "finishPowerAction",
+          "callee": "store",
+          "lineNumber": 38
+        },
+        {
+          "caller": "claimCredentials",
+          "callee": "(await store()).claimCredentials",
+          "lineNumber": 41
+        },
+        {
+          "caller": "claimCredentials",
+          "callee": "store",
+          "lineNumber": 41
+        },
+        {
+          "caller": "claimPayment",
+          "callee": "(await store()).claimPayment",
+          "lineNumber": 49
+        },
+        {
+          "caller": "claimPayment",
+          "callee": "store",
+          "lineNumber": 49
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 15,
+        "functionCount": 13,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/supplier-events.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 26,
+      "nonEmptyLines": 25,
+      "functions": [
+        {
+          "name": "classifySupplierEvent",
+          "startLine": 8,
+          "endLine": 26,
+          "params": [
+            "event"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "classifySupplierEvent",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/power-actions.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 324,
+      "nonEmptyLines": 288,
+      "functions": [
+        {
+          "name": "server",
+          "startLine": 23,
+          "endLine": 42,
+          "params": [
+            "power"
+          ]
+        },
+        {
+          "name": "stubSupplier",
+          "startLine": 44,
+          "endLine": 75,
+          "params": [
+            "options"
+          ]
+        },
+        {
+          "name": "makeActiveOrder",
+          "startLine": 77,
+          "endLine": 92,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "stubSupplier",
+          "callee": "String",
+          "lineNumber": 53
+        },
+        {
+          "caller": "stubSupplier",
+          "callee": "(init?.method ?? \"GET\").toUpperCase",
+          "lineNumber": 54
+        },
+        {
+          "caller": "stubSupplier",
+          "callee": "calls.push",
+          "lineNumber": 55
+        },
+        {
+          "caller": "stubSupplier",
+          "callee": "String",
+          "lineNumber": 55
+        },
+        {
+          "caller": "stubSupplier",
+          "callee": "url.endsWith",
+          "lineNumber": 57
+        },
+        {
+          "caller": "stubSupplier",
+          "callee": "Response.json",
+          "lineNumber": 59
+        },
+        {
+          "caller": "stubSupplier",
+          "callee": "Response.json",
+          "lineNumber": 63
+        },
+        {
+          "caller": "stubSupplier",
+          "callee": "JSON.parse",
+          "lineNumber": 64
+        },
+        {
+          "caller": "stubSupplier",
+          "callee": "String",
+          "lineNumber": 64
+        },
+        {
+          "caller": "stubSupplier",
+          "callee": "url.endsWith",
+          "lineNumber": 67
+        },
+        {
+          "caller": "stubSupplier",
+          "callee": "Response.json",
+          "lineNumber": 69
+        },
+        {
+          "caller": "stubSupplier",
+          "callee": "Response.json",
+          "lineNumber": 71
+        },
+        {
+          "caller": "stubSupplier",
+          "callee": "server",
+          "lineNumber": 71
+        },
+        {
+          "caller": "makeActiveOrder",
+          "callee": "repo.create",
+          "lineNumber": 78
+        },
+        {
+          "caller": "makeActiveOrder",
+          "callee": "repo.update",
+          "lineNumber": 84
+        },
+        {
+          "caller": "makeActiveOrder",
+          "callee": "repo.claimCredentials",
+          "lineNumber": 85
+        },
+        {
+          "caller": "makeActiveOrder",
+          "callee": "encryptSecret",
+          "lineNumber": 88
+        },
+        {
+          "caller": "makeActiveOrder",
+          "callee": "assert.ok",
+          "lineNumber": 90
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/signature.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 58,
+      "nonEmptyLines": 50,
+      "functions": [
+        {
+          "name": "now",
+          "startLine": 7,
+          "endLine": 7,
+          "params": []
+        },
+        {
+          "name": "signature",
+          "startLine": 9,
+          "endLine": 11,
+          "params": [
+            "secret",
+            "timestamp",
+            "body"
+          ]
+        },
+        {
+          "name": "headers",
+          "startLine": 13,
+          "endLine": 15,
+          "params": [
+            "value",
+            "timestamp"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "now",
+          "callee": "String",
+          "lineNumber": 7
+        },
+        {
+          "caller": "now",
+          "callee": "Math.floor",
+          "lineNumber": 7
+        },
+        {
+          "caller": "now",
+          "callee": "Date.now",
+          "lineNumber": 7
+        },
+        {
+          "caller": "signature",
+          "callee": "createHmac(\"sha256\", secret).update(`${timestamp}.${body}`).digest",
+          "lineNumber": 10
+        },
+        {
+          "caller": "signature",
+          "callee": "createHmac(\"sha256\", secret).update",
+          "lineNumber": 10
+        },
+        {
+          "caller": "signature",
+          "callee": "createHmac",
+          "lineNumber": 10
+        },
+        {
+          "caller": "headers",
+          "callee": "now",
+          "lineNumber": 13
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/supplier-events.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 22,
+      "nonEmptyLines": 21,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "nodes": [
+    {
+      "id": "config:.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": ".env.example",
+      "summary": "Template documenting the non-secret environment variable names the storefront runtime expects, covering supplier RDP API access, retail price markup, credential encryption, Turnstile, Zeno gateway and optional alerting.",
+      "tags": ["configuration", "environment-variables", "secrets", "security", "deployment"],
+      "complexity": "simple",
+      "languageNotes": "dotenv-style key=value file with 15 documented variables; the extracted env definitions are intentionally left as context rather than promoted to sub-file graph nodes."
+    },
+    {
+      "id": "config:.prettierrc.json",
+      "type": "config",
+      "name": ".prettierrc.json",
+      "filePath": ".prettierrc.json",
+      "summary": "Repository-wide Prettier rules (100-character print width, trailing commas everywhere) applied to the TypeScript, JSON/JSONC, Markdown, YAML and CSS sources matched by the format scripts in package.json.",
+      "tags": ["configuration", "code-formatting", "build-system", "tooling"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:AGENTS.md",
+      "type": "document",
+      "name": "AGENTS.md",
+      "filePath": "AGENTS.md",
+      "summary": "Agent-facing repository instructions that fix the project scope, the cross-agent working agreements for payments, storage and migrations, and the safety/verification rules any delivered change must satisfy.",
+      "tags": ["documentation", "development", "conventions", "governance", "security"],
+      "complexity": "simple",
+      "languageNotes": "Markdown policy document whose sections reference append-only decision IDs (D-017, D-018, D-032) as the authoritative governance log."
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Primary project overview for the controlled RDP.monster reseller pilot: local development prerequisites and command list, repository layout, GitHub/Cloudflare release gates, and links to the docs/ set.",
+      "tags": ["documentation", "entry-point", "overview", "next-js", "cloudflare"],
+      "complexity": "moderate",
+      "languageNotes": "Markdown hub that enumerates the repository tree and links every page under docs/; it also states explicitly which features remain disabled or unfinished."
+    },
+    {
+      "id": "config:package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "package.json",
+      "summary": "Single npm manifest for the storefront pinning Node 22.23.4 / npm 10.9.9, declaring the Next.js 15 and React 19 dependency set, and defining the script pipeline from `dev` through OpenNext bundle checks and the aggregate `ci` target.",
+      "tags": ["configuration", "build-system", "dependencies", "ci-cd", "next-js"],
+      "complexity": "moderate",
+      "languageNotes": "The `ci` script chains lint, format check, typecheck, unit tests, Node build, OpenNext build, integration tests and a dry-run bundle check in one mandatory order."
+    },
+    {
+      "id": "config:tsconfig.json",
+      "type": "config",
+      "name": "tsconfig.json",
+      "filePath": "tsconfig.json",
+      "summary": "TypeScript compiler configuration for the whole repository: strict ES2022 output with bundler module resolution and noEmit, JSON module support, the Next.js language plugin and the `@/*` -> `./src/*` path alias.",
+      "tags": ["configuration", "typescript", "build-system", "path-aliases"],
+      "complexity": "simple",
+      "languageNotes": "Excludes build and state directories (.open-next, .wrangler, generated-artifacts, storefront) so generated Workers output is never type-checked."
+    },
+    {
+      "id": "config:wrangler.jsonc",
+      "type": "config",
+      "name": "wrangler.jsonc",
+      "filePath": "wrangler.jsonc",
+      "summary": "Cloudflare Workers deployment manifest for the local/staging validation worker: points `main` at custom-worker.ts and binds the D1 database, static asset directory, rate limits, cron triggers, email binding, provisioning workflow, vars and observability.",
+      "tags": ["configuration", "deployment", "cloudflare", "infrastructure", "database"],
+      "complexity": "simple",
+      "languageNotes": "JSONC with comments and trailing commas; the declared worker name and database identify a validation target rather than the production deployment."
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:README.md",
+      "target": "config:.env.example",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "config:package.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:docs/ARCHITECTURE.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:docs/DEPLOYMENT.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:docs/SECURITY.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:docs/TEST_PLAN.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:docs/MONITORING.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:docs/PRODUCT.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "config:tests/fixtures/wrangler.jsonc",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "document:README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "document:.agents/memory/decisions.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "config:package.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:tsconfig.json",
+      "target": "file:custom-worker.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tsconfig.json",
+      "target": "file:next.config.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tsconfig.json",
+      "target": "file:open-next.config.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:wrangler.jsonc",
+      "target": "file:custom-worker.ts",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "config:wrangler.jsonc",
+      "target": "config:package.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:package.json",
+      "target": "file:custom-worker.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.env.example",
+      "target": "file:custom-worker.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.env.example",
+      "target": "file:scripts/lib/deployment.ts",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:.prettierrc.json",
+      "target": "config:package.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

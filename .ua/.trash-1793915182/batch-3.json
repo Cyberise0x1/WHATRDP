@@ -1,0 +1,495 @@
+{
+  "nodes": [
+    {
+      "id": "file:custom-worker.ts",
+      "type": "file",
+      "name": "custom-worker.ts",
+      "filePath": "custom-worker.ts",
+      "summary": "Cloudflare Workers entry point that wraps the OpenNext handler, installs the alert background scheduler, and on scheduled events runs order reconciliation and backup-freshness checks.",
+      "tags": ["entry-point", "cloudflare-workers", "scheduler", "opennext"],
+      "complexity": "simple",
+      "languageNotes": "Uses the OpenNext custom-worker pattern: default export wrapping the generated handler with additional fetch/scheduled hooks."
+    },
+    {
+      "id": "file:src/app/api/webhooks/zenobank/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/webhooks/zenobank/route.ts",
+      "summary": "Next.js route handler that receives Zeno Bank payment webhooks, verifies the HMAC signature, deduplicates events, matches the order, and dispatches the provisioning workflow on accepted payment.",
+      "tags": ["api-handler", "webhook", "payment", "security"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/lib/alerts.ts",
+      "type": "file",
+      "name": "alerts.ts",
+      "filePath": "src/lib/alerts.ts",
+      "summary": "Operational alerting utility that normalizes, redacts sensitive data, throttles, and delivers alerts to an external webhook, with a pluggable background scheduler.",
+      "tags": ["utility", "alerting", "monitoring", "security"],
+      "complexity": "complex",
+      "languageNotes": "Uses a DI-style optional fetchImpl and background scheduler hook so it runs unchanged across Node and Cloudflare Workers runtimes."
+    },
+    {
+      "id": "file:src/lib/backup-freshness.ts",
+      "type": "file",
+      "name": "backup-freshness.ts",
+      "filePath": "src/lib/backup-freshness.ts",
+      "summary": "Checks the newest backup heartbeat timestamp in D1 and raises alerts when backups are missing, unparsable, or older than the maximum allowed age.",
+      "tags": ["monitoring", "database", "alerting", "health-check"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/lib/checkout.ts",
+      "type": "file",
+      "name": "checkout.ts",
+      "filePath": "src/lib/checkout.ts",
+      "summary": "Checkout orchestration that validates input, verifies Turnstile, prices plans, quotes provider capacity, creates the order, and opens a Zeno Bank payment session.",
+      "tags": ["service", "checkout", "payment", "validation"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/lib/payments.ts",
+      "type": "file",
+      "name": "payments.ts",
+      "filePath": "src/lib/payments.ts",
+      "summary": "Accepts a verified payment by resolving the matching order and atomically claiming it so provisioning can proceed exactly once.",
+      "tags": ["service", "payment", "idempotency"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/turnstile.ts",
+      "type": "file",
+      "name": "turnstile.ts",
+      "filePath": "src/lib/turnstile.ts",
+      "summary": "Verifies Cloudflare Turnstile tokens against the siteverify endpoint to protect the checkout flow from bots.",
+      "tags": ["security", "validation", "captcha", "integration"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/workflow-dispatch.ts",
+      "type": "file",
+      "name": "workflow-dispatch.ts",
+      "filePath": "src/lib/workflow-dispatch.ts",
+      "summary": "Dispatches the Cloudflare provisioning workflow for an order, tolerating already-exists/duplicate instance errors.",
+      "tags": ["service", "workflow", "cloudflare-workers"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/zenobank.ts",
+      "type": "file",
+      "name": "zenobank.ts",
+      "filePath": "src/lib/zenobank.ts",
+      "summary": "Zeno Bank payment gateway client that creates checkout sessions and verifies inbound webhook signatures with HMAC-SHA256 in constant time.",
+      "tags": ["service", "payment", "integration", "security"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/alerts.test.ts",
+      "type": "file",
+      "name": "alerts.test.ts",
+      "filePath": "tests/unit/alerts.test.ts",
+      "summary": "Unit tests for the alerting utility covering redaction, throttling, payload formatting, and webhook delivery behavior.",
+      "tags": ["test", "unit-test", "alerting", "monitoring"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/backup-freshness.test.ts",
+      "type": "file",
+      "name": "backup-freshness.test.ts",
+      "filePath": "tests/unit/backup-freshness.test.ts",
+      "summary": "Unit tests verifying backup-freshness checks emit the correct alerts for missing, stale, and malformed heartbeat rows.",
+      "tags": ["test", "unit-test", "monitoring", "database"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/turnstile.test.ts",
+      "type": "file",
+      "name": "turnstile.test.ts",
+      "filePath": "tests/unit/turnstile.test.ts",
+      "summary": "Unit tests for Turnstile token verification covering successful and failed siteverify responses.",
+      "tags": ["test", "unit-test", "security", "captcha"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/zenobank.test.ts",
+      "type": "file",
+      "name": "zenobank.test.ts",
+      "filePath": "tests/unit/zenobank.test.ts",
+      "summary": "Unit tests for Zeno Bank webhook signature verification, including valid, tampered, and replayed requests.",
+      "tags": ["test", "unit-test", "payment", "security"],
+      "complexity": "moderate"
+    },
+
+    {
+      "id": "function:src/app/api/webhooks/zenobank/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/webhooks/zenobank/route.ts",
+      "lineRange": [14, 147],
+      "summary": "Handles inbound Zeno Bank webhook POSTs: validates the shared secret, verifies the HMAC signature, deduplicates events, matches the order, and starts provisioning.",
+      "tags": ["api-handler", "webhook", "payment", "security"],
+      "complexity": "complex"
+    },
+
+    {
+      "id": "function:src/lib/alerts.ts:setAlertBackgroundScheduler",
+      "type": "function",
+      "name": "setAlertBackgroundScheduler",
+      "filePath": "src/lib/alerts.ts",
+      "lineRange": [54, 56],
+      "summary": "Registers an optional background scheduler so alert delivery can be deferred on serverless platforms like Cloudflare Workers.",
+      "tags": ["hook", "alerting", "configuration"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/alerts.ts:resetAlertThrottle",
+      "type": "function",
+      "name": "resetAlertThrottle",
+      "filePath": "src/lib/alerts.ts",
+      "lineRange": [59, 61],
+      "summary": "Clears the in-memory throttle cache so subsequent alerts are delivered without cooldown suppression.",
+      "tags": ["utility", "alerting", "test-support"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/alerts.ts:sanitizeContext",
+      "type": "function",
+      "name": "sanitizeContext",
+      "filePath": "src/lib/alerts.ts",
+      "lineRange": [70, 83],
+      "summary": "Redacts sensitive keys, emails, and prefixed secrets from an alert's context object before it is logged or transmitted.",
+      "tags": ["security", "redaction", "utility"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/alerts.ts:normalizeAlert",
+      "type": "function",
+      "name": "normalizeAlert",
+      "filePath": "src/lib/alerts.ts",
+      "lineRange": [85, 94],
+      "summary": "Builds a normalized alert object, scrubbing the message and context and stamping it with an ISO timestamp and severity.",
+      "tags": ["utility", "alerting", "validation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/alerts.ts:buildAlertPayload",
+      "type": "function",
+      "name": "buildAlertPayload",
+      "filePath": "src/lib/alerts.ts",
+      "lineRange": [134, 156],
+      "summary": "Selects the outbound payload format (Slack, Discord, or plain JSON) based on the webhook host and truncates the message to provider limits.",
+      "tags": ["utility", "alerting", "integration"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/alerts.ts:deliverAlert",
+      "type": "function",
+      "name": "deliverAlert",
+      "filePath": "src/lib/alerts.ts",
+      "lineRange": [158, 180],
+      "summary": "Posts a normalized alert to the configured webhook with an abort timeout and reports delivery failures without throwing.",
+      "tags": ["integration", "alerting", "error-handling"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/alerts.ts:raiseAlert",
+      "type": "function",
+      "name": "raiseAlert",
+      "filePath": "src/lib/alerts.ts",
+      "lineRange": [196, 221],
+      "summary": "Public entry point that normalizes, logs, throttles, and delivers an alert, delegating to the background scheduler when one is installed.",
+      "tags": ["entry-point", "alerting", "monitoring"],
+      "complexity": "moderate"
+    },
+
+    {
+      "id": "function:src/lib/backup-freshness.ts:backupEnvironment",
+      "type": "function",
+      "name": "backupEnvironment",
+      "filePath": "src/lib/backup-freshness.ts",
+      "lineRange": [15, 19],
+      "summary": "Resolves the logical backup environment (production, preview, or development) from the runtime Cloudflare target.",
+      "tags": ["utility", "monitoring", "environment"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/backup-freshness.ts:checkBackupFreshness",
+      "type": "function",
+      "name": "checkBackupFreshness",
+      "filePath": "src/lib/backup-freshness.ts",
+      "lineRange": [28, 98],
+      "summary": "Queries the backup heartbeat table and raises alerts when the newest export is absent, malformed, or older than the allowed age.",
+      "tags": ["monitoring", "database", "alerting", "health-check"],
+      "complexity": "moderate"
+    },
+
+    {
+      "id": "class:src/lib/checkout.ts:CheckoutError",
+      "type": "class",
+      "name": "CheckoutError",
+      "filePath": "src/lib/checkout.ts",
+      "lineRange": [25, 34],
+      "summary": "Error subclass that carries an HTTP status code for checkout validation failures surfaced to the API layer.",
+      "tags": ["error-handling", "data-model", "checkout"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/checkout.ts:renewalReserveCents",
+      "type": "function",
+      "name": "renewalReserveCents",
+      "filePath": "src/lib/checkout.ts",
+      "lineRange": [41, 44],
+      "summary": "Validates and coerces the renewal reserve amount to a non-negative integer number of cents.",
+      "tags": ["utility", "validation", "pricing"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/checkout.ts:parseCheckoutInput",
+      "type": "function",
+      "name": "parseCheckoutInput",
+      "filePath": "src/lib/checkout.ts",
+      "lineRange": [49, 94],
+      "summary": "Parses and validates raw checkout payload fields (SKU, OS, cycle, email, quantities, Turnstile token), throwing CheckoutError on invalid input.",
+      "tags": ["validation", "utility", "checkout"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/checkout.ts:formatAmount",
+      "type": "function",
+      "name": "formatAmount",
+      "filePath": "src/lib/checkout.ts",
+      "lineRange": [97, 102],
+      "summary": "Formats an integer cent amount as a two-decimal currency string for the payment gateway.",
+      "tags": ["utility", "formatting", "pricing"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/checkout.ts:createOrderCheckout",
+      "type": "function",
+      "name": "createOrderCheckout",
+      "filePath": "src/lib/checkout.ts",
+      "lineRange": [111, 250],
+      "summary": "Orchestrates a full checkout: verifies Turnstile, prices the plan, checks provider capacity, creates the order, and opens a Zeno Bank payment session.",
+      "tags": ["service", "checkout", "payment", "orchestration"],
+      "complexity": "complex"
+    },
+
+    {
+      "id": "function:src/lib/payments.ts:acceptVerifiedPayment",
+      "type": "function",
+      "name": "acceptVerifiedPayment",
+      "filePath": "src/lib/payments.ts",
+      "lineRange": [15, 38],
+      "summary": "Looks up the order for a verified payment reference and atomically claims it, returning the claimed order or null when it was already handled.",
+      "tags": ["service", "payment", "idempotency"],
+      "complexity": "moderate"
+    },
+
+    {
+      "id": "function:src/lib/turnstile.ts:verifyTurnstile",
+      "type": "function",
+      "name": "verifyTurnstile",
+      "filePath": "src/lib/turnstile.ts",
+      "lineRange": [12, 35],
+      "summary": "Posts a Turnstile token to the siteverify endpoint and returns whether verification succeeded along with any reported error codes.",
+      "tags": ["security", "validation", "captcha", "integration"],
+      "complexity": "moderate"
+    },
+
+    {
+      "id": "function:src/lib/workflow-dispatch.ts:startProvisionWorkflow",
+      "type": "function",
+      "name": "startProvisionWorkflow",
+      "filePath": "src/lib/workflow-dispatch.ts",
+      "lineRange": [14, 33],
+      "summary": "Creates a Cloudflare provisioning workflow instance for an order, ignoring already-exists/duplicate errors.",
+      "tags": ["service", "workflow", "cloudflare-workers"],
+      "complexity": "simple"
+    },
+
+    {
+      "id": "function:src/lib/zenobank.ts:apiKey",
+      "type": "function",
+      "name": "apiKey",
+      "filePath": "src/lib/zenobank.ts",
+      "lineRange": [50, 61],
+      "summary": "Reads and validates the Zeno Bank API key, raising an alert and throwing when it is missing or a placeholder value.",
+      "tags": ["utility", "configuration", "security"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/zenobank.ts:createCheckout",
+      "type": "function",
+      "name": "createCheckout",
+      "filePath": "src/lib/zenobank.ts",
+      "lineRange": [63, 93],
+      "summary": "Calls the Zeno Bank checkout API with the amount, currency, and reference, returning the hosted payment session URL.",
+      "tags": ["api-client", "payment", "integration"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/zenobank.ts:toMinorUnits",
+      "type": "function",
+      "name": "toMinorUnits",
+      "filePath": "src/lib/zenobank.ts",
+      "lineRange": [96, 100],
+      "summary": "Converts a decimal amount string to integer minor units (cents), rejecting malformed values.",
+      "tags": ["utility", "formatting", "payment"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/zenobank.ts:verifyZenoWebhook",
+      "type": "function",
+      "name": "verifyZenoWebhook",
+      "filePath": "src/lib/zenobank.ts",
+      "lineRange": [128, 163],
+      "summary": "Verifies a Zeno Bank webhook's HMAC-SHA256 signature over the timestamped body in constant time and rejects stale replays.",
+      "tags": ["security", "validation", "payment", "webhook"],
+      "complexity": "moderate"
+    },
+
+    {
+      "id": "function:tests/unit/alerts.test.ts:sample",
+      "type": "function",
+      "name": "sample",
+      "filePath": "tests/unit/alerts.test.ts",
+      "lineRange": [13, 23],
+      "summary": "Test helper that builds a normalized alert fixture with overridable fields.",
+      "tags": ["test", "fixture", "test-support"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/unit/alerts.test.ts:captureConsole",
+      "type": "function",
+      "name": "captureConsole",
+      "filePath": "tests/unit/alerts.test.ts",
+      "lineRange": [25, 42],
+      "summary": "Test helper that temporarily captures console output and restores the original methods afterward.",
+      "tags": ["test", "test-support", "mocking"],
+      "complexity": "simple"
+    },
+
+    {
+      "id": "function:tests/unit/backup-freshness.test.ts:database",
+      "type": "function",
+      "name": "database",
+      "filePath": "tests/unit/backup-freshness.test.ts",
+      "lineRange": [13, 27],
+      "summary": "Test helper that stubs a D1-like database returning a configurable heartbeat row or throwing an error.",
+      "tags": ["test", "fixture", "database", "test-support"],
+      "complexity": "simple"
+    },
+
+    {
+      "id": "function:tests/unit/zenobank.test.ts:headers",
+      "type": "function",
+      "name": "headers",
+      "filePath": "tests/unit/zenobank.test.ts",
+      "lineRange": [16, 27],
+      "summary": "Test helper that builds signed Zeno Bank webhook headers for a given raw body and signing options.",
+      "tags": ["test", "fixture", "security", "test-support"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    { "source": "file:custom-worker.ts", "target": "file:src/lib/alerts.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:custom-worker.ts", "target": "file:src/lib/backup-freshness.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:custom-worker.ts", "target": "file:src/lib/reconcile.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/app/api/webhooks/zenobank/route.ts", "target": "file:src/lib/alerts.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/app/api/webhooks/zenobank/route.ts", "target": "file:src/lib/payments.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/app/api/webhooks/zenobank/route.ts", "target": "file:src/lib/store.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/app/api/webhooks/zenobank/route.ts", "target": "file:src/lib/workflow-dispatch.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/app/api/webhooks/zenobank/route.ts", "target": "file:src/lib/zenobank.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/lib/backup-freshness.ts", "target": "file:src/lib/alerts.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/lib/backup-freshness.ts", "target": "file:src/lib/storage/types.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/lib/checkout.ts", "target": "file:src/lib/alerts.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/lib/checkout.ts", "target": "file:src/lib/catalog.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/lib/checkout.ts", "target": "file:src/lib/pricing.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/lib/checkout.ts", "target": "file:src/lib/rdpmonster.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/lib/checkout.ts", "target": "file:src/lib/store.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/lib/checkout.ts", "target": "file:src/lib/turnstile.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/lib/checkout.ts", "target": "file:src/lib/zenobank.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/lib/payments.ts", "target": "file:src/lib/storage/repository.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/lib/zenobank.ts", "target": "file:src/lib/alerts.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:tests/unit/alerts.test.ts", "target": "file:src/lib/alerts.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:tests/unit/backup-freshness.test.ts", "target": "file:src/lib/alerts.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:tests/unit/backup-freshness.test.ts", "target": "file:src/lib/backup-freshness.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:tests/unit/backup-freshness.test.ts", "target": "file:src/lib/storage/types.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:tests/unit/turnstile.test.ts", "target": "file:src/lib/turnstile.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:tests/unit/zenobank.test.ts", "target": "file:src/lib/zenobank.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/app/api/webhooks/zenobank/route.ts", "target": "function:src/app/api/webhooks/zenobank/route.ts:POST", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/alerts.ts", "target": "function:src/lib/alerts.ts:setAlertBackgroundScheduler", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/alerts.ts", "target": "function:src/lib/alerts.ts:resetAlertThrottle", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/alerts.ts", "target": "function:src/lib/alerts.ts:sanitizeContext", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/alerts.ts", "target": "function:src/lib/alerts.ts:normalizeAlert", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/alerts.ts", "target": "function:src/lib/alerts.ts:buildAlertPayload", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/alerts.ts", "target": "function:src/lib/alerts.ts:deliverAlert", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/alerts.ts", "target": "function:src/lib/alerts.ts:raiseAlert", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/backup-freshness.ts", "target": "function:src/lib/backup-freshness.ts:backupEnvironment", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/backup-freshness.ts", "target": "function:src/lib/backup-freshness.ts:checkBackupFreshness", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/checkout.ts", "target": "class:src/lib/checkout.ts:CheckoutError", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/checkout.ts", "target": "function:src/lib/checkout.ts:renewalReserveCents", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/checkout.ts", "target": "function:src/lib/checkout.ts:parseCheckoutInput", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/checkout.ts", "target": "function:src/lib/checkout.ts:formatAmount", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/checkout.ts", "target": "function:src/lib/checkout.ts:createOrderCheckout", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/payments.ts", "target": "function:src/lib/payments.ts:acceptVerifiedPayment", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/turnstile.ts", "target": "function:src/lib/turnstile.ts:verifyTurnstile", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/workflow-dispatch.ts", "target": "function:src/lib/workflow-dispatch.ts:startProvisionWorkflow", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/zenobank.ts", "target": "function:src/lib/zenobank.ts:apiKey", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/zenobank.ts", "target": "function:src/lib/zenobank.ts:createCheckout", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/zenobank.ts", "target": "function:src/lib/zenobank.ts:toMinorUnits", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/zenobank.ts", "target": "function:src/lib/zenobank.ts:verifyZenoWebhook", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:tests/unit/alerts.test.ts", "target": "function:tests/unit/alerts.test.ts:sample", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:tests/unit/alerts.test.ts", "target": "function:tests/unit/alerts.test.ts:captureConsole", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:tests/unit/backup-freshness.test.ts", "target": "function:tests/unit/backup-freshness.test.ts:database", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:tests/unit/zenobank.test.ts", "target": "function:tests/unit/zenobank.test.ts:headers", "type": "contains", "direction": "forward", "weight": 1.0 },
+
+    { "source": "file:src/app/api/webhooks/zenobank/route.ts", "target": "function:src/app/api/webhooks/zenobank/route.ts:POST", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/lib/alerts.ts", "target": "function:src/lib/alerts.ts:setAlertBackgroundScheduler", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/lib/alerts.ts", "target": "function:src/lib/alerts.ts:resetAlertThrottle", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/lib/alerts.ts", "target": "function:src/lib/alerts.ts:normalizeAlert", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/lib/alerts.ts", "target": "function:src/lib/alerts.ts:buildAlertPayload", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/lib/alerts.ts", "target": "function:src/lib/alerts.ts:deliverAlert", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/lib/alerts.ts", "target": "function:src/lib/alerts.ts:raiseAlert", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/lib/backup-freshness.ts", "target": "function:src/lib/backup-freshness.ts:backupEnvironment", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/lib/backup-freshness.ts", "target": "function:src/lib/backup-freshness.ts:checkBackupFreshness", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/lib/checkout.ts", "target": "class:src/lib/checkout.ts:CheckoutError", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/lib/checkout.ts", "target": "function:src/lib/checkout.ts:renewalReserveCents", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/lib/checkout.ts", "target": "function:src/lib/checkout.ts:parseCheckoutInput", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/lib/checkout.ts", "target": "function:src/lib/checkout.ts:formatAmount", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/lib/checkout.ts", "target": "function:src/lib/checkout.ts:createOrderCheckout", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/lib/payments.ts", "target": "function:src/lib/payments.ts:acceptVerifiedPayment", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/lib/turnstile.ts", "target": "function:src/lib/turnstile.ts:verifyTurnstile", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/lib/workflow-dispatch.ts", "target": "function:src/lib/workflow-dispatch.ts:startProvisionWorkflow", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/lib/zenobank.ts", "target": "function:src/lib/zenobank.ts:createCheckout", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/lib/zenobank.ts", "target": "function:src/lib/zenobank.ts:toMinorUnits", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/lib/zenobank.ts", "target": "function:src/lib/zenobank.ts:verifyZenoWebhook", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/lib/alerts.ts", "target": "file:tests/unit/alerts.test.ts", "type": "tested_by", "direction": "forward", "weight": 0.5 },
+    { "source": "file:src/lib/backup-freshness.ts", "target": "file:tests/unit/backup-freshness.test.ts", "type": "tested_by", "direction": "forward", "weight": 0.5 },
+    { "source": "file:src/lib/turnstile.ts", "target": "file:tests/unit/turnstile.test.ts", "type": "tested_by", "direction": "forward", "weight": 0.5 },
+    { "source": "file:src/lib/zenobank.ts", "target": "file:tests/unit/zenobank.test.ts", "type": "tested_by", "direction": "forward", "weight": 0.5 },
+
+    { "source": "file:custom-worker.ts", "target": "function:src/lib/alerts.ts:setAlertBackgroundScheduler", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:custom-worker.ts", "target": "function:src/lib/backup-freshness.ts:checkBackupFreshness", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "file:custom-worker.ts", "target": "function:src/lib/reconcile.ts:reconcileOrders", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/app/api/webhooks/zenobank/route.ts:POST", "target": "function:src/lib/alerts.ts:raiseAlert", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/app/api/webhooks/zenobank/route.ts:POST", "target": "function:src/lib/zenobank.ts:verifyZenoWebhook", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/app/api/webhooks/zenobank/route.ts:POST", "target": "function:src/lib/zenobank.ts:toMinorUnits", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/app/api/webhooks/zenobank/route.ts:POST", "target": "function:src/lib/payments.ts:acceptVerifiedPayment", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/app/api/webhooks/zenobank/route.ts:POST", "target": "function:src/lib/workflow-dispatch.ts:startProvisionWorkflow", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/lib/backup-freshness.ts:checkBackupFreshness", "target": "function:src/lib/alerts.ts:raiseAlert", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/lib/checkout.ts:createOrderCheckout", "target": "function:src/lib/turnstile.ts:verifyTurnstile", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/lib/checkout.ts:createOrderCheckout", "target": "function:src/lib/zenobank.ts:createCheckout", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/lib/checkout.ts:createOrderCheckout", "target": "function:src/lib/alerts.ts:raiseAlert", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/lib/checkout.ts:createOrderCheckout", "target": "function:src/lib/catalog.ts:loadShopCatalog", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/lib/checkout.ts:createOrderCheckout", "target": "function:src/lib/catalog.ts:priceForCycle", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/lib/checkout.ts:createOrderCheckout", "target": "function:src/lib/rdpmonster.ts:getAccount", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/lib/checkout.ts:createOrderCheckout", "target": "function:src/lib/rdpmonster.ts:quoteServerCapacity", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/lib/checkout.ts:createOrderCheckout", "target": "function:src/lib/store.ts:createOrder", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/lib/checkout.ts:createOrderCheckout", "target": "function:src/lib/store.ts:updateOrder", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/lib/zenobank.ts:createCheckout", "target": "function:src/lib/alerts.ts:raiseAlert", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/lib/zenobank.ts:apiKey", "target": "function:src/lib/alerts.ts:raiseAlert", "type": "calls", "direction": "forward", "weight": 0.8 }
+  ]
+}

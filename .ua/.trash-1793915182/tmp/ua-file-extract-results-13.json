@@ -1,0 +1,510 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 11,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 11,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 11
+    }
+  },
+  "results": [
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 95,
+      "nonEmptyLines": 80,
+      "sections": [
+        {
+          "heading": "Architecture",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Application",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Persistence",
+          "level": 2,
+          "line": 17
+        },
+        {
+          "heading": "Credentials and fulfilment",
+          "level": 2,
+          "line": 51
+        },
+        {
+          "heading": "Runtime boundaries",
+          "level": 2,
+          "line": 83
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "docs/BACKUPS.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 172,
+      "nonEmptyLines": 132,
+      "sections": [
+        {
+          "heading": "D1 backups and restore drill",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "What is backed up, where",
+          "level": 2,
+          "line": 8
+        },
+        {
+          "heading": "Integrity rules",
+          "level": 2,
+          "line": 37
+        },
+        {
+          "heading": "Known limitations",
+          "level": 2,
+          "line": 51
+        },
+        {
+          "heading": "One-time setup (approval required)",
+          "level": 2,
+          "line": 65
+        },
+        {
+          "heading": "Running a backup",
+          "level": 2,
+          "line": 97
+        },
+        {
+          "heading": "Verifying a backup",
+          "level": 2,
+          "line": 112
+        },
+        {
+          "heading": "Restore drill",
+          "level": 2,
+          "line": 128
+        },
+        {
+          "heading": "Drill log",
+          "level": 2,
+          "line": 155
+        },
+        {
+          "heading": "Security",
+          "level": 2,
+          "line": 162
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 10
+      }
+    },
+    {
+      "path": "docs/DEPLOYMENT.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 283,
+      "nonEmptyLines": 233,
+      "sections": [
+        {
+          "heading": "GitHub and Cloudflare deployment",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Status and prerequisites",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "1. GitHub checks",
+          "level": 2,
+          "line": 49
+        },
+        {
+          "heading": "2. Separate resources and environments",
+          "level": 2,
+          "line": 60
+        },
+        {
+          "heading": "Credential email domain",
+          "level": 3,
+          "line": 87
+        },
+        {
+          "heading": "3. Migrations and data",
+          "level": 2,
+          "line": 117
+        },
+        {
+          "heading": "Provisioning Workflow",
+          "level": 3,
+          "line": 146
+        },
+        {
+          "heading": "Operational alerts",
+          "level": 3,
+          "line": 197
+        },
+        {
+          "heading": "Abuse protection",
+          "level": 3,
+          "line": 212
+        },
+        {
+          "heading": "Production checkout guard (removed)",
+          "level": 3,
+          "line": 237
+        },
+        {
+          "heading": "4. Staging then production",
+          "level": 2,
+          "line": 248
+        },
+        {
+          "heading": "5. Rollback",
+          "level": 2,
+          "line": 266
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 12
+      }
+    },
+    {
+      "path": "docs/DEVELOPMENT.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 45,
+      "nonEmptyLines": 34,
+      "sections": [
+        {
+          "heading": "Development",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Tools and commands",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Dependencies",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "Style and contribution",
+          "level": 2,
+          "line": 26
+        },
+        {
+          "heading": "Context",
+          "level": 2,
+          "line": 36
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "docs/LEGAL.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 85,
+      "nonEmptyLines": 71,
+      "sections": [
+        {
+          "heading": "Legal pages — draft and go-live checklist",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Placeholders to replace",
+          "level": 2,
+          "line": 17
+        },
+        {
+          "heading": "Policy decisions already reflected",
+          "level": 2,
+          "line": 31
+        },
+        {
+          "heading": "Go-live checklist",
+          "level": 2,
+          "line": 59
+        },
+        {
+          "heading": "Verification hooks",
+          "level": 2,
+          "line": 77
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "docs/MONITORING.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 148,
+      "nonEmptyLines": 118,
+      "sections": [
+        {
+          "heading": "Operational monitoring and alerts",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Delivery",
+          "level": 2,
+          "line": 8
+        },
+        {
+          "heading": "Events",
+          "level": 2,
+          "line": 50
+        },
+        {
+          "heading": "Backup freshness",
+          "level": 2,
+          "line": 90
+        },
+        {
+          "heading": "First rollout order",
+          "level": 3,
+          "line": 107
+        },
+        {
+          "heading": "Configuration",
+          "level": 2,
+          "line": 120
+        },
+        {
+          "heading": "Rollback",
+          "level": 2,
+          "line": 133
+        },
+        {
+          "heading": "Tests",
+          "level": 2,
+          "line": 141
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 8
+      }
+    },
+    {
+      "path": "docs/PRODUCT.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 61,
+      "nonEmptyLines": 53,
+      "sections": [
+        {
+          "heading": "Product scope",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Purpose and audience",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Current behavior",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "Intended launch, not completed features",
+          "level": 2,
+          "line": 41
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 4
+      }
+    },
+    {
+      "path": "docs/REPOSITORY-CLEANUP.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 26,
+      "nonEmptyLines": 22,
+      "sections": [
+        {
+          "heading": "Repository cleanup map",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Intentional boundaries",
+          "level": 2,
+          "line": 17
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 83,
+      "nonEmptyLines": 70,
+      "sections": [
+        {
+          "heading": "Security",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Current limitations",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Secrets and stored data",
+          "level": 2,
+          "line": 32
+        },
+        {
+          "heading": "GitHub Actions",
+          "level": 2,
+          "line": 58
+        },
+        {
+          "heading": "Repository distribution",
+          "level": 2,
+          "line": 73
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "docs/TEST_PLAN.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 50,
+      "nonEmptyLines": 38,
+      "sections": [
+        {
+          "heading": "Test plan",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Automated local/CI checks",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Packaging and workflow verification",
+          "level": 2,
+          "line": 34
+        },
+        {
+          "heading": "Manual review and external boundaries",
+          "level": 2,
+          "line": 41
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 4
+      }
+    },
+    {
+      "path": "docs/cloudflare-migration-validation.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 38,
+      "nonEmptyLines": 29,
+      "sections": [
+        {
+          "heading": "Cloudflare compatibility validation",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Retained decisions",
+          "level": 2,
+          "line": 8
+        },
+        {
+          "heading": "Current evidence and limits",
+          "level": 2,
+          "line": 20
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 3
+      }
+    }
+  ]
+}

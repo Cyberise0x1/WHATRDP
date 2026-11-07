@@ -1,0 +1,555 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/lib/signature.ts",
+      "type": "file",
+      "name": "signature.ts",
+      "filePath": "src/lib/signature.ts",
+      "summary": "HMAC-SHA256 webhook signature verification using timing-safe comparison, accepting base64 and hex candidate signatures and enforcing timestamp freshness.",
+      "tags": ["utility", "security", "validation", "hmac", "webhook"],
+      "complexity": "simple",
+      "languageNotes": "Uses Node crypto createHmac with timingSafeEqual over Buffers so signature comparison does not leak timing information."
+    },
+    {
+      "id": "file:src/lib/store.ts",
+      "type": "file",
+      "name": "store.ts",
+      "filePath": "src/lib/store.ts",
+      "summary": "Thin async facade over the order repository exposing create/read/update plus claim-style operations (provision, power action, credentials, payment) used across API routes and domain logic.",
+      "tags": ["service", "repository", "data-access", "orders"],
+      "complexity": "simple",
+      "languageNotes": "Each export is a one-line async arrow wrapper that resolves the repository lazily via store() before delegating."
+    },
+    {
+      "id": "file:src/lib/supplier-events.ts",
+      "type": "file",
+      "name": "supplier-events.ts",
+      "filePath": "src/lib/supplier-events.ts",
+      "summary": "Classifies raw RDP Monster webhook payloads into typed supplier events (server status, credentials, capacity) so the webhook route can handle each kind explicitly.",
+      "tags": ["utility", "event-handler", "webhook", "serialization"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/power-actions.test.ts",
+      "type": "file",
+      "name": "power-actions.test.ts",
+      "filePath": "tests/unit/power-actions.test.ts",
+      "summary": "Unit tests exercising the power-action flow end to end with a scripted supplier fetch stub, covering claim/cooldown handling, credential refresh, and server-gone cancellation.",
+      "tags": ["test", "power-actions", "orders", "unit-test"],
+      "complexity": "complex",
+      "languageNotes": "Stubs global fetch with a scripted Response-returning function to simulate the supplier API without network access."
+    },
+    {
+      "id": "file:tests/unit/signature.test.ts",
+      "type": "file",
+      "name": "signature.test.ts",
+      "filePath": "tests/unit/signature.test.ts",
+      "summary": "Unit tests for webhook HMAC verification, covering valid signatures, stale timestamps, wrong secrets, and alternative signature encodings.",
+      "tags": ["test", "security", "webhook", "unit-test"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/supplier-events.test.ts",
+      "type": "file",
+      "name": "supplier-events.test.ts",
+      "filePath": "tests/unit/supplier-events.test.ts",
+      "summary": "Unit tests asserting that representative supplier webhook payloads are classified into the expected event types.",
+      "tags": ["test", "event-handler", "unit-test"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/signature.ts:verifyWebhook",
+      "type": "function",
+      "name": "verifyWebhook",
+      "filePath": "src/lib/signature.ts",
+      "lineRange": [22, 46],
+      "summary": "Validates a webhook request by checking the signature header against HMAC candidates (base64 and hex, with or without a secret prefix) and confirming the timestamp is within the allowed window.",
+      "tags": ["security", "validation", "hmac", "webhook"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/store.ts:createOrder",
+      "type": "function",
+      "name": "createOrder",
+      "filePath": "src/lib/store.ts",
+      "lineRange": [10, 12],
+      "summary": "Delegates creation of a new order record to the order repository.",
+      "tags": ["repository", "data-access", "orders"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/store.ts:getOrderById",
+      "type": "function",
+      "name": "getOrderById",
+      "filePath": "src/lib/store.ts",
+      "lineRange": [13, 15],
+      "summary": "Looks up an order by its internal id.",
+      "tags": ["repository", "data-access", "orders"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/store.ts:getOrderByToken",
+      "type": "function",
+      "name": "getOrderByToken",
+      "filePath": "src/lib/store.ts",
+      "lineRange": [16, 18],
+      "summary": "Looks up an order by its public token.",
+      "tags": ["repository", "data-access", "orders"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/store.ts:getOrderByServiceId",
+      "type": "function",
+      "name": "getOrderByServiceId",
+      "filePath": "src/lib/store.ts",
+      "lineRange": [19, 21],
+      "summary": "Looks up an order by the supplier service id, used to match inbound webhook events.",
+      "tags": ["repository", "data-access", "orders", "webhook"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/store.ts:getOrderByPaymentReference",
+      "type": "function",
+      "name": "getOrderByPaymentReference",
+      "filePath": "src/lib/store.ts",
+      "lineRange": [22, 24],
+      "summary": "Looks up an order by its payment reference.",
+      "tags": ["repository", "data-access", "orders", "payments"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/store.ts:updateOrder",
+      "type": "function",
+      "name": "updateOrder",
+      "filePath": "src/lib/store.ts",
+      "lineRange": [25, 27],
+      "summary": "Applies a partial update to an order record.",
+      "tags": ["repository", "data-access", "orders"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/store.ts:recentOrders",
+      "type": "function",
+      "name": "recentOrders",
+      "filePath": "src/lib/store.ts",
+      "lineRange": [28, 30],
+      "summary": "Returns the most recent orders up to the given limit.",
+      "tags": ["repository", "data-access", "orders", "query"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/store.ts:claimProvision",
+      "type": "function",
+      "name": "claimProvision",
+      "filePath": "src/lib/store.ts",
+      "lineRange": [31, 33],
+      "summary": "Atomically claims an order for provisioning so concurrent workers cannot provision it twice.",
+      "tags": ["repository", "data-access", "concurrency", "provisioning"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/store.ts:claimPowerAction",
+      "type": "function",
+      "name": "claimPowerAction",
+      "filePath": "src/lib/store.ts",
+      "lineRange": [34, 36],
+      "summary": "Atomically claims a power action for an order, enforcing the supplied cooldown window.",
+      "tags": ["repository", "data-access", "concurrency", "power-actions"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/store.ts:finishPowerAction",
+      "type": "function",
+      "name": "finishPowerAction",
+      "filePath": "src/lib/store.ts",
+      "lineRange": [37, 39],
+      "summary": "Records the outcome of a completed power action on the order.",
+      "tags": ["repository", "data-access", "power-actions"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/store.ts:claimCredentials",
+      "type": "function",
+      "name": "claimCredentials",
+      "filePath": "src/lib/store.ts",
+      "lineRange": [40, 42],
+      "summary": "Stores the supplier-assigned username and encrypted password for an order.",
+      "tags": ["repository", "data-access", "credentials", "orders"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/store.ts:claimPayment",
+      "type": "function",
+      "name": "claimPayment",
+      "filePath": "src/lib/store.ts",
+      "lineRange": [43, 50],
+      "summary": "Records a settled payment reference, amount and currency against an order.",
+      "tags": ["repository", "data-access", "payments", "orders"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/supplier-events.ts:classifySupplierEvent",
+      "type": "function",
+      "name": "classifySupplierEvent",
+      "filePath": "src/lib/supplier-events.ts",
+      "lineRange": [8, 26],
+      "summary": "Normalizes a raw supplier webhook payload into a typed event classification (status, credentials, capacity, or unknown) based on its event name and fields.",
+      "tags": ["event-handler", "validation", "webhook", "serialization"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/unit/power-actions.test.ts:server",
+      "type": "function",
+      "name": "server",
+      "filePath": "tests/unit/power-actions.test.ts",
+      "lineRange": [23, 42],
+      "summary": "Builds a fake RDP Monster server payload, including status and IPs, for use by the supplier fetch stub.",
+      "tags": ["test", "fixture", "power-actions"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/unit/power-actions.test.ts:stubSupplier",
+      "type": "function",
+      "name": "stubSupplier",
+      "filePath": "tests/unit/power-actions.test.ts",
+      "lineRange": [44, 75],
+      "summary": "Replaces global fetch with a scripted supplier stub that records outbound calls and returns canned server or credentials responses.",
+      "tags": ["test", "mock", "fetch", "power-actions"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/unit/power-actions.test.ts:makeActiveOrder",
+      "type": "function",
+      "name": "makeActiveOrder",
+      "filePath": "tests/unit/power-actions.test.ts",
+      "lineRange": [77, 92],
+      "summary": "Seeds an active order with encrypted credentials in the repository so power-action tests have a realistic starting record.",
+      "tags": ["test", "fixture", "orders"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "file:src/lib/database.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "file:src/lib/storage/repository.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/power-actions.test.ts",
+      "target": "file:src/lib/alerts.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/power-actions.test.ts",
+      "target": "file:src/lib/crypto.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/power-actions.test.ts",
+      "target": "file:src/lib/database.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/power-actions.test.ts",
+      "target": "file:src/lib/order-actions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/power-actions.test.ts",
+      "target": "file:src/lib/orders.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/power-actions.test.ts",
+      "target": "file:src/lib/power-actions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/power-actions.test.ts",
+      "target": "file:src/lib/rdpmonster.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/power-actions.test.ts",
+      "target": "file:src/lib/storage/repository.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/signature.test.ts",
+      "target": "file:src/lib/signature.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/supplier-events.test.ts",
+      "target": "file:src/lib/supplier-events.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/signature.ts",
+      "target": "function:src/lib/signature.ts:verifyWebhook",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:createOrder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:getOrderById",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:getOrderByToken",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:getOrderByServiceId",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:getOrderByPaymentReference",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:updateOrder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:recentOrders",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:claimProvision",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:claimPowerAction",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:finishPowerAction",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:claimCredentials",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:claimPayment",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/supplier-events.ts",
+      "target": "function:src/lib/supplier-events.ts:classifySupplierEvent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/unit/power-actions.test.ts",
+      "target": "function:tests/unit/power-actions.test.ts:server",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/unit/power-actions.test.ts",
+      "target": "function:tests/unit/power-actions.test.ts:stubSupplier",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/unit/power-actions.test.ts",
+      "target": "function:tests/unit/power-actions.test.ts:makeActiveOrder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/signature.ts",
+      "target": "function:src/lib/signature.ts:verifyWebhook",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:createOrder",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:getOrderById",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:getOrderByToken",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:getOrderByServiceId",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:getOrderByPaymentReference",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:updateOrder",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:recentOrders",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:claimProvision",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:claimPowerAction",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:finishPowerAction",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:claimCredentials",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/store.ts",
+      "target": "function:src/lib/store.ts:claimPayment",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/supplier-events.ts",
+      "target": "function:src/lib/supplier-events.ts:classifySupplierEvent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/unit/power-actions.test.ts:makeActiveOrder",
+      "target": "function:src/lib/crypto.ts:encryptSecret",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/signature.ts",
+      "target": "file:tests/unit/signature.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/supplier-events.ts",
+      "target": "file:tests/unit/supplier-events.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

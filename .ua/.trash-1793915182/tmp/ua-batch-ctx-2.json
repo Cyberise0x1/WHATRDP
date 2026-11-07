@@ -1,0 +1,587 @@
+{
+  "batchIndex": 2,
+  "totalBatches": 14,
+  "files": [
+    {
+      "path": "cloudflare-env.d.ts",
+      "language": "typescript",
+      "sizeLines": 50,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/crypto.ts",
+      "language": "typescript",
+      "sizeLines": 31,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/database.cloudflare.ts",
+      "language": "typescript",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/database.ts",
+      "language": "typescript",
+      "sizeLines": 59,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/email.ts",
+      "language": "typescript",
+      "sizeLines": 181,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/order-status.ts",
+      "language": "typescript",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/provision-flow.ts",
+      "language": "typescript",
+      "sizeLines": 172,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/provisioning.ts",
+      "language": "typescript",
+      "sizeLines": 83,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/rdpmonster.ts",
+      "language": "typescript",
+      "sizeLines": 391,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/reconcile.ts",
+      "language": "typescript",
+      "sizeLines": 193,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/storage/repository.ts",
+      "language": "typescript",
+      "sizeLines": 254,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/storage/schema.ts",
+      "language": "typescript",
+      "sizeLines": 60,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/storage/types.ts",
+      "language": "typescript",
+      "sizeLines": 48,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/workflows/provision.ts",
+      "language": "typescript",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/integration/cloudflare.test.ts",
+      "language": "typescript",
+      "sizeLines": 792,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/api-retries.test.ts",
+      "language": "typescript",
+      "sizeLines": 155,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/checkout.test.ts",
+      "language": "typescript",
+      "sizeLines": 418,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/email.test.ts",
+      "language": "typescript",
+      "sizeLines": 240,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/monitoring-wiring.test.ts",
+      "language": "typescript",
+      "sizeLines": 143,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/node-driver.test.ts",
+      "language": "typescript",
+      "sizeLines": 112,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/provision-workflow.test.ts",
+      "language": "typescript",
+      "sizeLines": 314,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/reconcile.test.ts",
+      "language": "typescript",
+      "sizeLines": 253,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "cloudflare-env.d.ts": [
+      "src/lib/storage/types.ts"
+    ],
+    "src/lib/crypto.ts": [],
+    "src/lib/database.cloudflare.ts": [
+      "src/lib/storage/types.ts"
+    ],
+    "src/lib/database.ts": [
+      "src/lib/storage/schema.ts",
+      "src/lib/storage/types.ts"
+    ],
+    "src/lib/email.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/crypto.ts",
+      "src/lib/storage/repository.ts",
+      "src/lib/storage/types.ts"
+    ],
+    "src/lib/order-status.ts": [
+      "src/lib/storage/types.ts"
+    ],
+    "src/lib/provision-flow.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/email.ts",
+      "src/lib/order-status.ts",
+      "src/lib/provisioning.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/storage/repository.ts",
+      "src/lib/storage/types.ts"
+    ],
+    "src/lib/provisioning.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/storage/repository.ts"
+    ],
+    "src/lib/rdpmonster.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/power-actions.ts"
+    ],
+    "src/lib/reconcile.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/crypto.ts",
+      "src/lib/email.ts",
+      "src/lib/order-status.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/storage/repository.ts",
+      "src/lib/storage/types.ts"
+    ],
+    "src/lib/storage/repository.ts": [
+      "src/lib/storage/types.ts"
+    ],
+    "src/lib/storage/schema.ts": [],
+    "src/lib/storage/types.ts": [],
+    "src/workflows/provision.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/crypto.ts",
+      "src/lib/provision-flow.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/storage/repository.ts",
+      "src/lib/storage/types.ts"
+    ],
+    "tests/integration/cloudflare.test.ts": [
+      "scripts/export-orders.ts",
+      "src/lib/crypto.ts",
+      "src/lib/payments.ts",
+      "src/lib/provisioning.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/storage/repository.ts",
+      "src/lib/storage/schema.ts",
+      "src/lib/storage/types.ts"
+    ],
+    "tests/unit/api-retries.test.ts": [
+      "src/lib/rdpmonster.ts"
+    ],
+    "tests/unit/checkout.test.ts": [
+      "src/lib/checkout.ts",
+      "src/lib/database.ts",
+      "src/lib/storage/repository.ts"
+    ],
+    "tests/unit/email.test.ts": [
+      "src/lib/crypto.ts",
+      "src/lib/database.ts",
+      "src/lib/email.ts",
+      "src/lib/storage/repository.ts",
+      "src/lib/storage/types.ts"
+    ],
+    "tests/unit/monitoring-wiring.test.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/provisioning.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/storage/types.ts"
+    ],
+    "tests/unit/node-driver.test.ts": [
+      "src/lib/database.ts",
+      "src/lib/storage/repository.ts"
+    ],
+    "tests/unit/provision-workflow.test.ts": [
+      "src/lib/crypto.ts",
+      "src/lib/database.ts",
+      "src/lib/provision-flow.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/storage/repository.ts"
+    ],
+    "tests/unit/reconcile.test.ts": [
+      "src/lib/crypto.ts",
+      "src/lib/database.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/reconcile.ts",
+      "src/lib/storage/repository.ts",
+      "src/lib/storage/types.ts"
+    ]
+  },
+  "neighborMap": {
+    "src/lib/crypto.ts": [
+      {
+        "path": "src/lib/orders.ts",
+        "batchIndex": 4,
+        "symbols": [
+          "orderLabel",
+          "SERVER_GONE_MESSAGE",
+          "cancelMissingOrder",
+          "powerStateIsFresh",
+          "refreshOrderState",
+          "syncOrder",
+          "publicOrder",
+          "refreshByToken"
+        ]
+      },
+      {
+        "path": "tests/unit/power-actions.test.ts",
+        "batchIndex": 4,
+        "symbols": []
+      }
+    ],
+    "src/lib/database.ts": [
+      {
+        "path": "src/lib/store.ts",
+        "batchIndex": 4,
+        "symbols": [
+          "Order",
+          "OrderStatus",
+          "orderRepository",
+          "createOrder",
+          "getOrderById",
+          "getOrderByToken",
+          "getOrderByServiceId",
+          "getOrderByPaymentReference",
+          "updateOrder",
+          "recentOrders",
+          "claimProvision",
+          "claimPowerAction",
+          "finishPowerAction",
+          "claimCredentials",
+          "claimPayment"
+        ]
+      },
+      {
+        "path": "tests/unit/legacy-storage.test.ts",
+        "batchIndex": 8,
+        "symbols": []
+      },
+      {
+        "path": "tests/unit/power-actions.test.ts",
+        "batchIndex": 4,
+        "symbols": []
+      }
+    ],
+    "src/lib/email.ts": [
+      {
+        "path": "src/lib/alerts.ts",
+        "batchIndex": 3,
+        "symbols": [
+          "setAlertBackgroundScheduler",
+          "resetAlertThrottle",
+          "normalizeAlert",
+          "buildAlertPayload",
+          "deliverAlert",
+          "raiseAlert"
+        ]
+      }
+    ],
+    "src/lib/order-status.ts": [
+      {
+        "path": "src/lib/orders.ts",
+        "batchIndex": 4,
+        "symbols": [
+          "orderLabel",
+          "SERVER_GONE_MESSAGE",
+          "cancelMissingOrder",
+          "powerStateIsFresh",
+          "refreshOrderState",
+          "syncOrder",
+          "publicOrder",
+          "refreshByToken"
+        ]
+      }
+    ],
+    "src/lib/provision-flow.ts": [
+      {
+        "path": "src/lib/alerts.ts",
+        "batchIndex": 3,
+        "symbols": [
+          "setAlertBackgroundScheduler",
+          "resetAlertThrottle",
+          "normalizeAlert",
+          "buildAlertPayload",
+          "deliverAlert",
+          "raiseAlert"
+        ]
+      }
+    ],
+    "src/lib/provisioning.ts": [
+      {
+        "path": "src/lib/alerts.ts",
+        "batchIndex": 3,
+        "symbols": [
+          "setAlertBackgroundScheduler",
+          "resetAlertThrottle",
+          "normalizeAlert",
+          "buildAlertPayload",
+          "deliverAlert",
+          "raiseAlert"
+        ]
+      }
+    ],
+    "src/lib/rdpmonster.ts": [
+      {
+        "path": "src/lib/alerts.ts",
+        "batchIndex": 3,
+        "symbols": [
+          "setAlertBackgroundScheduler",
+          "resetAlertThrottle",
+          "normalizeAlert",
+          "buildAlertPayload",
+          "deliverAlert",
+          "raiseAlert"
+        ]
+      },
+      {
+        "path": "src/lib/power-actions.ts",
+        "batchIndex": 4,
+        "symbols": [
+          "POWER_ACTIONS",
+          "POWER_ACTION_COOLDOWN_MS",
+          "POWER_REFRESH_INTERVAL_MS",
+          "isPowerAction"
+        ]
+      },
+      {
+        "path": "src/app/api/catalog/route.ts",
+        "batchIndex": 1,
+        "symbols": [
+          "runtime",
+          "dynamic",
+          "GET"
+        ]
+      },
+      {
+        "path": "src/components/PlansConsole.tsx",
+        "batchIndex": 1,
+        "symbols": [
+          "PlansConsole"
+        ]
+      },
+      {
+        "path": "src/lib/catalog.ts",
+        "batchIndex": 1,
+        "symbols": [
+          "loadShopCatalog",
+          "priceForCycle"
+        ]
+      },
+      {
+        "path": "src/lib/checkout.ts",
+        "batchIndex": 3,
+        "symbols": [
+          "CheckoutError",
+          "renewalReserveCents",
+          "parseCheckoutInput",
+          "formatAmount",
+          "createOrderCheckout"
+        ]
+      },
+      {
+        "path": "src/lib/order-actions.ts",
+        "batchIndex": 4,
+        "symbols": [
+          "performPowerAction"
+        ]
+      },
+      {
+        "path": "src/lib/orders.ts",
+        "batchIndex": 4,
+        "symbols": [
+          "orderLabel",
+          "SERVER_GONE_MESSAGE",
+          "cancelMissingOrder",
+          "powerStateIsFresh",
+          "refreshOrderState",
+          "syncOrder",
+          "publicOrder",
+          "refreshByToken"
+        ]
+      },
+      {
+        "path": "tests/unit/power-actions.test.ts",
+        "batchIndex": 4,
+        "symbols": []
+      }
+    ],
+    "src/lib/reconcile.ts": [
+      {
+        "path": "src/lib/alerts.ts",
+        "batchIndex": 3,
+        "symbols": [
+          "setAlertBackgroundScheduler",
+          "resetAlertThrottle",
+          "normalizeAlert",
+          "buildAlertPayload",
+          "deliverAlert",
+          "raiseAlert"
+        ]
+      },
+      {
+        "path": "custom-worker.ts",
+        "batchIndex": 3,
+        "symbols": [
+          "ProvisionWorkflow",
+          "DOQueueHandler",
+          "DOShardedTagCache"
+        ]
+      }
+    ],
+    "src/lib/storage/repository.ts": [
+      {
+        "path": "src/lib/payments.ts",
+        "batchIndex": 3,
+        "symbols": [
+          "acceptVerifiedPayment"
+        ]
+      },
+      {
+        "path": "src/lib/store.ts",
+        "batchIndex": 4,
+        "symbols": [
+          "Order",
+          "OrderStatus",
+          "orderRepository",
+          "createOrder",
+          "getOrderById",
+          "getOrderByToken",
+          "getOrderByServiceId",
+          "getOrderByPaymentReference",
+          "updateOrder",
+          "recentOrders",
+          "claimProvision",
+          "claimPowerAction",
+          "finishPowerAction",
+          "claimCredentials",
+          "claimPayment"
+        ]
+      },
+      {
+        "path": "tests/unit/power-actions.test.ts",
+        "batchIndex": 4,
+        "symbols": []
+      }
+    ],
+    "src/lib/storage/types.ts": [
+      {
+        "path": "src/lib/backup-freshness.ts",
+        "batchIndex": 3,
+        "symbols": [
+          "BACKUP_MAX_AGE_MS",
+          "backupEnvironment",
+          "checkBackupFreshness"
+        ]
+      },
+      {
+        "path": "src/lib/order-actions.ts",
+        "batchIndex": 4,
+        "symbols": [
+          "performPowerAction"
+        ]
+      },
+      {
+        "path": "tests/unit/backup-freshness.test.ts",
+        "batchIndex": 3,
+        "symbols": []
+      }
+    ],
+    "src/workflows/provision.ts": [
+      {
+        "path": "src/lib/alerts.ts",
+        "batchIndex": 3,
+        "symbols": [
+          "setAlertBackgroundScheduler",
+          "resetAlertThrottle",
+          "normalizeAlert",
+          "buildAlertPayload",
+          "deliverAlert",
+          "raiseAlert"
+        ]
+      }
+    ],
+    "tests/integration/cloudflare.test.ts": [
+      {
+        "path": "scripts/export-orders.ts",
+        "batchIndex": 8,
+        "symbols": [
+          "exportOrders"
+        ]
+      },
+      {
+        "path": "src/lib/payments.ts",
+        "batchIndex": 3,
+        "symbols": [
+          "acceptVerifiedPayment"
+        ]
+      }
+    ],
+    "tests/unit/checkout.test.ts": [
+      {
+        "path": "src/lib/checkout.ts",
+        "batchIndex": 3,
+        "symbols": [
+          "CheckoutError",
+          "renewalReserveCents",
+          "parseCheckoutInput",
+          "formatAmount",
+          "createOrderCheckout"
+        ]
+      }
+    ],
+    "tests/unit/monitoring-wiring.test.ts": [
+      {
+        "path": "src/lib/alerts.ts",
+        "batchIndex": 3,
+        "symbols": [
+          "setAlertBackgroundScheduler",
+          "resetAlertThrottle",
+          "normalizeAlert",
+          "buildAlertPayload",
+          "deliverAlert",
+          "raiseAlert"
+        ]
+      }
+    ]
+  }
+}

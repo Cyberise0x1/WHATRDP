@@ -1,0 +1,393 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/ARCHITECTURE.md",
+      "type": "document",
+      "name": "ARCHITECTURE.md",
+      "filePath": "docs/ARCHITECTURE.md",
+      "summary": "Describes the rdpmonster-storefront architecture: a single Next.js 15 App Router app built for Cloudflare Workers via OpenNext with custom-worker.ts as the entry, the D1/SQLite OrderRepository persistence and conditional-claim model, the Zeno payment seam, and durable provisioning through the ProvisionWorkflow.",
+      "tags": ["documentation", "architecture", "overview", "cloudflare", "persistence"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/BACKUPS.md",
+      "type": "document",
+      "name": "BACKUPS.md",
+      "filePath": "docs/BACKUPS.md",
+      "summary": "Operational runbook for scheduled D1-to-R2 backups and the restore drill, covering what is exported, integrity and verification rules, known limitations, one-time bucket and secret setup, and the recorded drill log.",
+      "tags": ["documentation", "backup", "disaster-recovery", "cloudflare", "database"],
+      "complexity": "moderate",
+      "languageNotes": "Runbook Markdown interleaving prose, reference tables, fenced shell commands and GitHub Actions workflow snippets."
+    },
+    {
+      "id": "document:docs/DEPLOYMENT.md",
+      "type": "document",
+      "name": "DEPLOYMENT.md",
+      "filePath": "docs/DEPLOYMENT.md",
+      "summary": "End-to-end GitHub Actions and Cloudflare deployment guide covering prerequisites, GitHub checks and environments, repository variables and secrets, D1 migration handling, the provisioning Workflow, operational alerts, abuse protection, the staged production release flow and rollback.",
+      "tags": ["documentation", "deployment", "ci-cd", "cloudflare", "operations"],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/DEVELOPMENT.md",
+      "type": "document",
+      "name": "DEVELOPMENT.md",
+      "filePath": "docs/DEVELOPMENT.md",
+      "summary": "Onboarding guide for local development: pinned Node and npm tooling commands, the runtime-versus-development dependency policy, ESLint/Prettier style rules, contribution workflow and where shared coding context lives.",
+      "tags": ["documentation", "development", "setup", "tooling", "contributing"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/LEGAL.md",
+      "type": "document",
+      "name": "LEGAL.md",
+      "filePath": "docs/LEGAL.md",
+      "summary": "Engineering checklist for the draft legal pages (/terms, /privacy, /refund, /acceptable-use): placeholders to replace in src/lib/legal.ts, policy decisions already reflected, the go-live checklist and the verification hooks across components and email.",
+      "tags": ["documentation", "legal", "compliance", "checklist", "policy"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/MONITORING.md",
+      "type": "document",
+      "name": "MONITORING.md",
+      "filePath": "docs/MONITORING.md",
+      "summary": "Documents the built-in operational alerting system: structured operational_alert log lines, optional webhook delivery to Slack/Discord/Telegram, the full event catalogue, backup-freshness monitoring, configuration and the covering tests.",
+      "tags": ["documentation", "monitoring", "alerting", "observability", "operations"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/PRODUCT.md",
+      "type": "document",
+      "name": "PRODUCT.md",
+      "filePath": "docs/PRODUCT.md",
+      "summary": "Defines the product scope for WHATRDP: purpose and audience, the current implemented behavior (inventory, bearer-link orders, power controls, enabled checkout and fulfilment) and the intended-but-unfinished launch features.",
+      "tags": ["documentation", "product-scope", "overview", "features", "roadmap"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/REPOSITORY-CLEANUP.md",
+      "type": "document",
+      "name": "REPOSITORY-CLEANUP.md",
+      "filePath": "docs/REPOSITORY-CLEANUP.md",
+      "summary": "Maps the repository cleanup: how storefront/ was flattened to the root, package manifests consolidated, tests split and legacy assets removed, plus the intentional boundaries that were deliberately left unchanged.",
+      "tags": ["documentation", "repository-cleanup", "refactoring", "migration", "overview"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/SECURITY.md",
+      "type": "document",
+      "name": "SECURITY.md",
+      "filePath": "docs/SECURITY.md",
+      "summary": "Documents the security posture and known limitations: the bearer-link access model, credential-email handling, runtime secrets and stored data, GitHub Actions permission scoping and repository-distribution caveats.",
+      "tags": ["documentation", "security", "secrets", "authentication", "operations"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/TEST_PLAN.md",
+      "type": "document",
+      "name": "TEST_PLAN.md",
+      "filePath": "docs/TEST_PLAN.md",
+      "summary": "Test plan describing npm run ci coverage: unit tests, workerd/Miniflare integration tests over real packaged Next routes with native D1, packaging checks and the external boundaries that still require separate manual approval.",
+      "tags": ["documentation", "testing", "ci-cd", "quality-assurance", "verification"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/cloudflare-migration-validation.md",
+      "type": "document",
+      "name": "cloudflare-migration-validation.md",
+      "filePath": "docs/cloudflare-migration-validation.md",
+      "summary": "Records the Cloudflare compatibility validation: the retained hosting and runtime decisions (Next.js 15 plus OpenNext on Workers with native D1) and the current evidence, limits and remaining approval-gated checks.",
+      "tags": ["documentation", "cloudflare", "migration", "validation", "compatibility"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/ARCHITECTURE.md",
+      "target": "file:custom-worker.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/ARCHITECTURE.md",
+      "target": "file:src/lib/checkout-config.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/ARCHITECTURE.md",
+      "target": "document:docs/SECURITY.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/BACKUPS.md",
+      "target": "pipeline:.github/workflows/backup-d1.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/BACKUPS.md",
+      "target": "document:docs/MONITORING.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/DEPLOYMENT.md",
+      "target": "file:custom-worker.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/DEPLOYMENT.md",
+      "target": "file:scripts/lib/deployment.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/DEPLOYMENT.md",
+      "target": "file:src/lib/checkout-config.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/DEPLOYMENT.md",
+      "target": "file:tests/unit/deployment.test.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/DEPLOYMENT.md",
+      "target": "document:docs/BACKUPS.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/DEPLOYMENT.md",
+      "target": "document:docs/MONITORING.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/DEVELOPMENT.md",
+      "target": "config:package.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/DEVELOPMENT.md",
+      "target": "document:README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/DEVELOPMENT.md",
+      "target": "document:AGENTS.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/LEGAL.md",
+      "target": "file:src/lib/legal.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/LEGAL.md",
+      "target": "file:src/app/(legal)/layout.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/LEGAL.md",
+      "target": "file:src/components/SiteFooter.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/LEGAL.md",
+      "target": "file:src/components/PlansConsole.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/LEGAL.md",
+      "target": "file:src/components/OrderConsole.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/LEGAL.md",
+      "target": "file:src/lib/email.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/LEGAL.md",
+      "target": "file:tests/unit/email.test.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/MONITORING.md",
+      "target": "file:src/lib/alerts.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/MONITORING.md",
+      "target": "file:src/lib/backup-freshness.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/MONITORING.md",
+      "target": "pipeline:.github/workflows/backup-d1.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/MONITORING.md",
+      "target": "file:tests/unit/alerts.test.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/MONITORING.md",
+      "target": "file:tests/unit/backup-freshness.test.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/MONITORING.md",
+      "target": "file:tests/unit/backup.test.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/MONITORING.md",
+      "target": "document:docs/BACKUPS.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/PRODUCT.md",
+      "target": "file:custom-worker.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/PRODUCT.md",
+      "target": "file:src/lib/checkout-config.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/REPOSITORY-CLEANUP.md",
+      "target": "document:docs/TEST_PLAN.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/REPOSITORY-CLEANUP.md",
+      "target": "document:docs/DEPLOYMENT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/SECURITY.md",
+      "target": "file:src/lib/email.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/SECURITY.md",
+      "target": "file:src/lib/turnstile.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/SECURITY.md",
+      "target": "file:src/lib/alerts.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/TEST_PLAN.md",
+      "target": "file:tests/integration/cloudflare.test.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/TEST_PLAN.md",
+      "target": "pipeline:.github/workflows/ci.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/cloudflare-migration-validation.md",
+      "target": "document:docs/TEST_PLAN.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/cloudflare-migration-validation.md",
+      "target": "document:docs/DEPLOYMENT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/cloudflare-migration-validation.md",
+      "target": "document:docs/ARCHITECTURE.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/cloudflare-migration-validation.md",
+      "target": "document:docs/SECURITY.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

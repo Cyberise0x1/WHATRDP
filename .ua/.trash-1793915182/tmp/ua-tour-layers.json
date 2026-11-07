@@ -1,0 +1,52 @@
+[
+  {
+    "id": "layer:ui",
+    "name": "Storefront UI & Route Pages",
+    "description": "The Next.js App Router presentation surface of the WHATRDP storefront: marketing and legal route pages, the root layout, the design-system stylesheet, and every React component (hero, catalogue console, order console, header/footer, FAQ and GSAP reveal wrappers)."
+  },
+  {
+    "id": "layer:api",
+    "name": "HTTP API & Webhook Endpoints",
+    "description": "Server-side request entry points exposed by Next.js route handlers: the public catalogue and checkout endpoints, the bearer-token order and power-action routes, and the signed Zeno Bank and RDP Monster webhook receivers that trigger payment settlement and supplier state sync."
+  },
+  {
+    "id": "layer:domain",
+    "name": "Checkout, Orders & Payment Domain",
+    "description": "The storefront business logic that sits behind the API routes: catalogue assembly and retail pricing, checkout orchestration, payment acceptance and Zeno Bank gateway integration, order projection/lifecycle rules, supplier power actions, and credential-delivery email."
+  },
+  {
+    "id": "layer:provisioning",
+    "name": "Provisioning Workflows & Reconciliation",
+    "description": "The durable background fulfilment path for paid orders: the Cloudflare Workflow entrypoint, the shared step-based provisioning flow, the inline provisioning fallback, the Workflow dispatch helper, and the bounded reconciliation job that re-drives stale orders and sweeps pending credential emails."
+  },
+  {
+    "id": "layer:data",
+    "name": "Data Access & D1 Persistence",
+    "description": "Persistence for orders and operational state: the D1/SQLite driver adapters, the SqlDatabase/Order types, the OrderRepository with its atomic single-winner claims, the store facade, and the numbered D1 migrations defining the orders, webhook_events, power_actions and backup_heartbeat tables."
+  },
+  {
+    "id": "layer:utility",
+    "name": "Shared Utilities, Security & Observability",
+    "description": "Cross-cutting helpers reused across routes, domain logic and workflows: credential encryption, webhook HMAC verification, Turnstile and rate-limit abuse controls, supplier event classification, power-action validation, backup-freshness health checks, operational alerting, status mapping, presentation labels and legal constants."
+  },
+  {
+    "id": "layer:platform",
+    "name": "Platform Runtime & Project Configuration",
+    "description": "How the app is built and hosted on Cloudflare: the custom Workers entry point wrapping the OpenNext handler, the hand-maintained Cloudflare binding and Workflow declarations, and the repository toolchain configuration (Next.js, OpenNext, Wrangler, TypeScript, ESLint, Prettier, npm and Replit workspace files)."
+  },
+  {
+    "id": "layer:ci-cd",
+    "name": "CI/CD, Release Gates & Operational Scripts",
+    "description": "Delivery automation for the storefront: the GitHub Actions CI, staging and gate-reviewed production deploy workflows plus the scheduled D1 backup workflow, Dependabot, and the supporting TypeScript scripts for deployment config generation, production reviewer-policy verification, release bundle checks, remote migration checks, D1-to-R2 backups, order export and lockfile normalisation."
+  },
+  {
+    "id": "layer:test",
+    "name": "Tests, Fixtures & Verification",
+    "description": "The verification suite backing `npm run ci`: Node unit tests for pricing, crypto, signatures, abuse controls, alerts, backups, storage and the provisioning/reconciliation flows, plus the Miniflare integration test that boots the built Worker over D1 with stubbed supplier and payment endpoints and its disposable Worker fixture."
+  },
+  {
+    "id": "layer:documentation",
+    "name": "Documentation, Project Memory & Governance",
+    "description": "Written knowledge for the pilot: the README and agent working agreements, the docs/ set covering architecture, deployment, backups, monitoring, security, legal, product scope and the Cloudflare migration validation, plus the append-only .agents decision log and the storefront redesign plan placeholder."
+  }
+]

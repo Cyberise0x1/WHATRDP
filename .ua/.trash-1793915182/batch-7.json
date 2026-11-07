@@ -1,0 +1,502 @@
+{
+  "nodes": [
+    {
+      "id": "file:scripts/backup-cli.ts",
+      "type": "file",
+      "name": "backup-cli.ts",
+      "filePath": "scripts/backup-cli.ts",
+      "summary": "Command-line entry point for the D1 backup job: parses --flag arguments and dispatches the `run` and `verify` subcommands into the shared backup library, running the local wrangler binary as the transport.",
+      "tags": ["entry-point", "cli", "backup", "utility", "infrastructure"],
+      "complexity": "moderate",
+      "languageNotes": "Uses a Map-based flag parser and a handler record keyed by process.argv[2] instead of a CLI framework."
+    },
+    {
+      "id": "function:scripts/backup-cli.ts:parseFlags",
+      "type": "function",
+      "name": "parseFlags",
+      "filePath": "scripts/backup-cli.ts",
+      "lineRange": [14, 27],
+      "summary": "Parses `--name value` pairs from argv into a Map, rejecting positional arguments and flags with a missing value.",
+      "tags": ["cli", "parsing", "validation", "utility"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/backup-cli.ts:wrangler",
+      "type": "function",
+      "name": "wrangler",
+      "filePath": "scripts/backup-cli.ts",
+      "lineRange": [43, 54],
+      "summary": "Runs the local wrangler binary synchronously with the given arguments and normalizes the result into a WranglerResult, with a 55-minute safety timeout.",
+      "tags": ["cli", "subprocess", "adapter", "wrangler"],
+      "complexity": "simple",
+      "languageNotes": "Blocking spawnSync is acceptable here because the job is a one-shot Node script, not request-path code."
+    },
+    {
+      "id": "function:scripts/backup-cli.ts:run",
+      "type": "function",
+      "name": "run",
+      "filePath": "scripts/backup-cli.ts",
+      "lineRange": [56, 76],
+      "summary": "Implements the `run` subcommand: validates flags, creates a temp working directory, delegates to orchestrateBackup, and prints the uploaded keys, bytes, checksum and heartbeat status.",
+      "tags": ["cli", "orchestration", "backup", "entry-point"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/backup-cli.ts:verify",
+      "type": "function",
+      "name": "verify",
+      "filePath": "scripts/backup-cli.ts",
+      "lineRange": [78, 94],
+      "summary": "Implements the `verify` subcommand: re-reads a dumped manifest and optional restored counts, then reports the backup's size, checksum, tables and any row-count growth.",
+      "tags": ["cli", "verification", "backup", "utility"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/lib/backup.ts",
+      "type": "file",
+      "name": "backup.ts",
+      "filePath": "scripts/lib/backup.ts",
+      "summary": "Shared D1-to-R2 backup library: derives deterministic R2 keys, parses and validates row counts, streams dumps for SHA-256 plus required-table detection, builds and parses manifests, and orchestrates export-then-upload in an order that never overwrites a good backup with a bad one.",
+      "tags": ["service", "backup", "validation", "serialization", "utility"],
+      "complexity": "complex",
+      "languageNotes": "Combines readonly const tuples, a crypto/stream single-pass inspection, and dependency injection of the wrangler runner so the whole pipeline is unit-testable without Cloudflare."
+    },
+    {
+      "id": "function:scripts/lib/backup.ts:backupKeys",
+      "type": "function",
+      "name": "backupKeys",
+      "filePath": "scripts/lib/backup.ts",
+      "lineRange": [54, 61],
+      "summary": "Derives the deterministic UTC-stamped R2 object keys for a backup's .sql dump and .manifest.json from the environment and export time.",
+      "tags": ["utility", "backup", "naming", "serialization"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/lib/backup.ts:heartbeatSql",
+      "type": "function",
+      "name": "heartbeatSql",
+      "filePath": "scripts/lib/backup.ts",
+      "lineRange": [71, 82],
+      "summary": "Builds the INSERT statement that records a verified upload in backup_heartbeat, escaping every interpolated string so freshness monitoring can detect a stale backup without R2 access.",
+      "tags": ["utility", "sql", "monitoring", "serialization"],
+      "complexity": "simple",
+      "languageNotes": "Manual single-quote doubling is used instead of prepared statements because the statement is executed through the wrangler CLI."
+    },
+    {
+      "id": "function:scripts/lib/backup.ts:parseCounts",
+      "type": "function",
+      "name": "parseCounts",
+      "filePath": "scripts/lib/backup.ts",
+      "lineRange": [84, 114],
+      "summary": "Parses wrangler d1 execute --json output into a table-to-row-count map, rejecting non-JSON payloads, failed queries, negative counts, and any missing required table.",
+      "tags": ["parsing", "validation", "database", "backup"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/lib/backup.ts:inspectBackupFile",
+      "type": "function",
+      "name": "inspectBackupFile",
+      "filePath": "scripts/lib/backup.ts",
+      "lineRange": [126, 165],
+      "summary": "Performs a single streaming pass over the dump to compute its SHA-256 and byte size while extracting the CREATE TABLE names, never loading the file into memory.",
+      "tags": ["backup", "hashing", "streaming", "validation"],
+      "complexity": "moderate",
+      "languageNotes": "Uses a StringDecoder plus regex exec over line-carry fragments to match CREATE TABLE statements across chunk boundaries."
+    },
+    {
+      "id": "function:scripts/lib/backup.ts:buildManifest",
+      "type": "function",
+      "name": "buildManifest",
+      "filePath": "scripts/lib/backup.ts",
+      "lineRange": [167, 186],
+      "summary": "Assembles the backup manifest record (environment, database, export timestamp, object keys, checksum, byte size, row counts) that accompanies an uploaded dump.",
+      "tags": ["serialization", "data-model", "backup", "metadata"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/lib/backup.ts:parseManifest",
+      "type": "function",
+      "name": "parseManifest",
+      "filePath": "scripts/lib/backup.ts",
+      "lineRange": [188, 226],
+      "summary": "Validates and parses an untrusted manifest document, enforcing environment, ISO timestamp, 64-hex checksum, non-negative byte size, backup key shape and row counts before returning it.",
+      "tags": ["validation", "parsing", "backup", "security"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/lib/backup.ts:compareCounts",
+      "type": "function",
+      "name": "compareCounts",
+      "filePath": "scripts/lib/backup.ts",
+      "lineRange": [245, 264],
+      "summary": "Compares restored row counts against the export snapshot and classifies each table as missing, lower (data loss) or higher (writes landing after the snapshot).",
+      "tags": ["validation", "backup", "comparison", "data-integrity"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/lib/backup.ts:verifyBackup",
+      "type": "function",
+      "name": "verifyBackup",
+      "filePath": "scripts/lib/backup.ts",
+      "lineRange": [273, 298],
+      "summary": "Verifies a dump's integrity by matching its checksum and size against the manifest and confirming every required table is present, then checks restored counts for shrinkage.",
+      "tags": ["verification", "backup", "validation", "data-integrity"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/lib/backup.ts:orchestrateBackup",
+      "type": "function",
+      "name": "orchestrateBackup",
+      "filePath": "scripts/lib/backup.ts",
+      "lineRange": [326, 439],
+      "summary": "Runs the full backup pipeline — count rows, export the D1 dump, verify it locally, upload dump and manifest to R2, then write the heartbeat — guaranteeing verification precedes any R2 write so a bad export can never replace a good backup.",
+      "tags": ["orchestration", "backup", "service", "deployment", "data-pipeline"],
+      "complexity": "complex",
+      "languageNotes": "All external effects are injected through BackupDeps (run/inspect/write/now), making the ordering guarantees deterministic under test."
+    },
+    {
+      "id": "file:tests/unit/backup.test.ts",
+      "type": "file",
+      "name": "backup.test.ts",
+      "filePath": "tests/unit/backup.test.ts",
+      "summary": "Node test suite for the backup library: covers deterministic key derivation, SQL escaping, row-count and manifest validation, upload ordering, and the failure paths that must never reach R2.",
+      "tags": ["test", "backup", "verification", "data-integrity"],
+      "complexity": "complex",
+      "languageNotes": "Uses node:test with injected wrangler-runner stubs and a temp-dir helper so the whole orchestration runs offline; it also asserts against the real migrations and the backup GitHub workflow."
+    },
+    {
+      "id": "function:tests/unit/backup.test.ts:withTempDir",
+      "type": "function",
+      "name": "withTempDir",
+      "filePath": "tests/unit/backup.test.ts",
+      "lineRange": [43, 50],
+      "summary": "Test helper that creates a unique temp directory, runs the supplied callback against it and always cleans the directory up afterwards.",
+      "tags": ["test", "utility", "fixture", "filesystem"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:scripts/backup-cli.ts",
+      "target": "file:scripts/lib/backup.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/backup-cli.ts",
+      "target": "function:scripts/backup-cli.ts:parseFlags",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/backup-cli.ts",
+      "target": "function:scripts/backup-cli.ts:wrangler",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/backup-cli.ts",
+      "target": "function:scripts/backup-cli.ts:run",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/backup-cli.ts",
+      "target": "function:scripts/backup-cli.ts:verify",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:scripts/backup-cli.ts:run",
+      "target": "function:scripts/lib/backup.ts:orchestrateBackup",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:scripts/backup-cli.ts:verify",
+      "target": "function:scripts/lib/backup.ts:parseManifest",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:scripts/backup-cli.ts:verify",
+      "target": "function:scripts/lib/backup.ts:parseCounts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:scripts/backup-cli.ts:verify",
+      "target": "function:scripts/lib/backup.ts:verifyBackup",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/lib/backup.ts",
+      "target": "function:scripts/lib/backup.ts:backupKeys",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/lib/backup.ts",
+      "target": "function:scripts/lib/backup.ts:heartbeatSql",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/lib/backup.ts",
+      "target": "function:scripts/lib/backup.ts:parseCounts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/lib/backup.ts",
+      "target": "function:scripts/lib/backup.ts:inspectBackupFile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/lib/backup.ts",
+      "target": "function:scripts/lib/backup.ts:buildManifest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/lib/backup.ts",
+      "target": "function:scripts/lib/backup.ts:parseManifest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/lib/backup.ts",
+      "target": "function:scripts/lib/backup.ts:compareCounts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/lib/backup.ts",
+      "target": "function:scripts/lib/backup.ts:verifyBackup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/lib/backup.ts",
+      "target": "function:scripts/lib/backup.ts:orchestrateBackup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/lib/backup.ts",
+      "target": "function:scripts/lib/backup.ts:backupKeys",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/lib/backup.ts",
+      "target": "function:scripts/lib/backup.ts:heartbeatSql",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/lib/backup.ts",
+      "target": "function:scripts/lib/backup.ts:parseCounts",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/lib/backup.ts",
+      "target": "function:scripts/lib/backup.ts:inspectBackupFile",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/lib/backup.ts",
+      "target": "function:scripts/lib/backup.ts:buildManifest",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/lib/backup.ts",
+      "target": "function:scripts/lib/backup.ts:parseManifest",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/lib/backup.ts",
+      "target": "function:scripts/lib/backup.ts:compareCounts",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/lib/backup.ts",
+      "target": "function:scripts/lib/backup.ts:verifyBackup",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/lib/backup.ts",
+      "target": "function:scripts/lib/backup.ts:orchestrateBackup",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:scripts/lib/backup.ts:verifyBackup",
+      "target": "function:scripts/lib/backup.ts:inspectBackupFile",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:scripts/lib/backup.ts:verifyBackup",
+      "target": "function:scripts/lib/backup.ts:compareCounts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:scripts/lib/backup.ts:orchestrateBackup",
+      "target": "function:scripts/lib/backup.ts:backupKeys",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:scripts/lib/backup.ts:orchestrateBackup",
+      "target": "function:scripts/lib/backup.ts:parseCounts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:scripts/lib/backup.ts:orchestrateBackup",
+      "target": "function:scripts/lib/backup.ts:inspectBackupFile",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:scripts/lib/backup.ts:orchestrateBackup",
+      "target": "function:scripts/lib/backup.ts:buildManifest",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:scripts/lib/backup.ts:orchestrateBackup",
+      "target": "function:scripts/lib/backup.ts:heartbeatSql",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/unit/backup.test.ts",
+      "target": "file:scripts/lib/backup.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/backup.test.ts",
+      "target": "function:tests/unit/backup.test.ts:withTempDir",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/unit/backup.test.ts",
+      "target": "function:scripts/lib/backup.ts:backupKeys",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/unit/backup.test.ts",
+      "target": "function:scripts/lib/backup.ts:heartbeatSql",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/unit/backup.test.ts",
+      "target": "function:scripts/lib/backup.ts:parseCounts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/unit/backup.test.ts",
+      "target": "function:scripts/lib/backup.ts:inspectBackupFile",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/unit/backup.test.ts",
+      "target": "function:scripts/lib/backup.ts:buildManifest",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/unit/backup.test.ts",
+      "target": "function:scripts/lib/backup.ts:parseManifest",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/unit/backup.test.ts",
+      "target": "function:scripts/lib/backup.ts:compareCounts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/unit/backup.test.ts",
+      "target": "function:scripts/lib/backup.ts:verifyBackup",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/unit/backup.test.ts",
+      "target": "function:scripts/lib/backup.ts:orchestrateBackup",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/lib/backup.ts",
+      "target": "file:tests/unit/backup.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

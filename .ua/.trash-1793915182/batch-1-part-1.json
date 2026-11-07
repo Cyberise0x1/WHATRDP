@@ -1,0 +1,1160 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/(legal)/acceptable-use/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/(legal)/acceptable-use/page.tsx",
+      "summary": "Next.js route page for the Acceptable Use Policy, spelling out prohibited activity, enforcement and abuse reporting inside the shared legal shell.",
+      "tags": [
+        "page",
+        "legal",
+        "content",
+        "nextjs-app-router"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Server component in the (legal) route group that exports a static `metadata` object for the page head."
+    },
+    {
+      "id": "file:src/app/(legal)/layout.tsx",
+      "type": "file",
+      "name": "layout.tsx",
+      "filePath": "src/app/(legal)/layout.tsx",
+      "summary": "Route-group layout for every legal policy page, rendering a navigation rail built from LEGAL_LINKS beside the page content.",
+      "tags": [
+        "layout",
+        "legal",
+        "nextjs-app-router",
+        "component"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(legal)/privacy/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/(legal)/privacy/page.tsx",
+      "summary": "Privacy policy page enumerating every data category the storefront collects, why it is kept, retention windows and third-party recipients.",
+      "tags": [
+        "page",
+        "legal",
+        "privacy",
+        "content"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/(legal)/refund/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/(legal)/refund/page.tsx",
+      "summary": "Refund policy page stating that provisioned crypto-paid servers are non-refundable and listing the non-delivery and duplicate-charge cases that get manual review.",
+      "tags": [
+        "page",
+        "legal",
+        "refund-policy",
+        "content"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/(legal)/terms/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/(legal)/terms/page.tsx",
+      "summary": "Terms of service page covering ordering, payment, provisioning outcomes, acceptable use and liability for the resold servers.",
+      "tags": [
+        "page",
+        "legal",
+        "terms",
+        "content"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/anonymous-vps/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/anonymous-vps/page.tsx",
+      "summary": "Marketing route for the anonymous VPS offering; loads the live shop catalogue and composes the hero, catalogue, how-it-works, privacy, FAQ and CTA sections.",
+      "tags": [
+        "page",
+        "nextjs-app-router",
+        "marketing",
+        "entry-point",
+        "data-loading"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Forces dynamic rendering and degrades gracefully to an inline catalogue error banner when the supplier API fails."
+    },
+    {
+      "id": "file:src/app/api/catalog/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/catalog/route.ts",
+      "summary": "GET API route that returns the live shop catalogue (trimmed plan fields plus the reseller discount) as JSON and raises a warning alert when the catalogue cannot be assembled.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs-app-router",
+        "json-api",
+        "observability"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Runs on the Node.js runtime (required by the crypto/D1 bindings) and maps unexpected failures to a 502 catalog_unavailable response."
+    },
+    {
+      "id": "file:src/app/layout.tsx",
+      "type": "file",
+      "name": "layout.tsx",
+      "filePath": "src/app/layout.tsx",
+      "summary": "Root App Router layout that loads the display and mono Google fonts, declares site metadata/viewport and composes the global header, main slot and footer.",
+      "tags": [
+        "layout",
+        "entry-point",
+        "nextjs-app-router",
+        "seo",
+        "fonts"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Font objects are exposed as CSS variables so Tailwind/global CSS can consume the families."
+    },
+    {
+      "id": "file:src/app/order/[token]/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/order/[token]/page.tsx",
+      "summary": "Dynamic order route that hands the bearer token from the URL to the client-side OrderConsole for order tracking and server control.",
+      "tags": [
+        "page",
+        "dynamic-route",
+        "nextjs-app-router",
+        "order"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Thin server wrapper: the token is the only authority, so all order state is fetched client-side."
+    },
+    {
+      "id": "file:src/app/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/page.tsx",
+      "summary": "Home page that loads the shop catalogue and renders the hero, catalogue, how-it-works, spec sheet, privacy, FAQ and final CTA sections.",
+      "tags": [
+        "page",
+        "entry-point",
+        "nextjs-app-router",
+        "marketing"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Async server component: catalogue failures are caught and passed down as a `catalogueError` string instead of failing the render."
+    },
+    {
+      "id": "file:src/components/CatalogueSection.tsx",
+      "type": "file",
+      "name": "CatalogueSection.tsx",
+      "filePath": "src/components/CatalogueSection.tsx",
+      "summary": "Marketing section that frames the plans console with a numbered heading, intro copy and catalogue error state, and passes the Turnstile site key through.",
+      "tags": [
+        "component",
+        "react",
+        "marketing",
+        "section"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/Emblem.tsx",
+      "type": "file",
+      "name": "Emblem.tsx",
+      "filePath": "src/components/Emblem.tsx",
+      "summary": "Inline SVG brand emblem reused by the header, footer and legal pages as the WHATRDP mark.",
+      "tags": [
+        "component",
+        "react",
+        "svg",
+        "branding"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Inline SVG keeps the mark dependency-free and allows CSS-driven sizing/colour."
+    },
+    {
+      "id": "file:src/components/Faq.tsx",
+      "type": "file",
+      "name": "Faq.tsx",
+      "filePath": "src/components/Faq.tsx",
+      "summary": "Accordion FAQ component that renders either the home or anonymous question set and keeps a single answer open at a time.",
+      "tags": [
+        "component",
+        "react",
+        "faq",
+        "accordion",
+        "client-component"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/FinalCta.tsx",
+      "type": "file",
+      "name": "FinalCta.tsx",
+      "filePath": "src/components/FinalCta.tsx",
+      "summary": "Closing call-to-action band that nudges visitors to deploy a server, reused at the bottom of the marketing pages.",
+      "tags": [
+        "component",
+        "react",
+        "marketing",
+        "cta"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/Hero.tsx",
+      "type": "file",
+      "name": "Hero.tsx",
+      "filePath": "src/components/Hero.tsx",
+      "summary": "Landing hero with configurable kicker/title/lede, primary and secondary CTAs, stat strip and a live terminal preview derived from the first catalogue plan.",
+      "tags": [
+        "component",
+        "react",
+        "marketing",
+        "hero"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/HowItWorks.tsx",
+      "type": "file",
+      "name": "HowItWorks.tsx",
+      "filePath": "src/components/HowItWorks.tsx",
+      "summary": "Numbered three-step section explaining ordering, crypto payment and automatic provisioning for new visitors.",
+      "tags": [
+        "component",
+        "react",
+        "marketing",
+        "section"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(legal)/acceptable-use/page.tsx:AcceptableUsePage",
+      "type": "function",
+      "name": "AcceptableUsePage",
+      "filePath": "src/app/(legal)/acceptable-use/page.tsx",
+      "lineRange": [
+        10,
+        92
+      ],
+      "summary": "Default page component that lays out the acceptable-use sections and closes with the shared legal contact block.",
+      "tags": [
+        "page",
+        "legal",
+        "content"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(legal)/layout.tsx:LegalLayout",
+      "type": "function",
+      "name": "LegalLayout",
+      "filePath": "src/app/(legal)/layout.tsx",
+      "lineRange": [
+        4,
+        25
+      ],
+      "summary": "Wraps policy pages in a two-column shell whose navigation is generated by mapping LEGAL_LINKS and ending with a legal contact link.",
+      "tags": [
+        "layout",
+        "legal",
+        "component",
+        "navigation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(legal)/privacy/page.tsx:PrivacyPage",
+      "type": "function",
+      "name": "PrivacyPage",
+      "filePath": "src/app/(legal)/privacy/page.tsx",
+      "lineRange": [
+        11,
+        177
+      ],
+      "summary": "Default page component rendering the catalogue of collected data, lawful bases, retention and recipients as structured prose.",
+      "tags": [
+        "page",
+        "legal",
+        "privacy",
+        "content"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(legal)/refund/page.tsx:RefundPage",
+      "type": "function",
+      "name": "RefundPage",
+      "filePath": "src/app/(legal)/refund/page.tsx",
+      "lineRange": [
+        10,
+        122
+      ],
+      "summary": "Default page component rendering the refund eligibility rules and the manual review process for failed deliveries.",
+      "tags": [
+        "page",
+        "legal",
+        "refund-policy",
+        "content"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(legal)/terms/page.tsx:TermsPage",
+      "type": "function",
+      "name": "TermsPage",
+      "filePath": "src/app/(legal)/terms/page.tsx",
+      "lineRange": [
+        11,
+        136
+      ],
+      "summary": "Default page component rendering the terms of service sections for ordering, payment and service limits.",
+      "tags": [
+        "page",
+        "legal",
+        "terms",
+        "content"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/anonymous-vps/page.tsx:AnonymousVpsPage",
+      "type": "function",
+      "name": "AnonymousVpsPage",
+      "filePath": "src/app/anonymous-vps/page.tsx",
+      "lineRange": [
+        26,
+        83
+      ],
+      "summary": "Async server component that loads the catalogue, tolerates supplier failures and renders the anonymous-VPS marketing composition with checkout availability resolved server-side.",
+      "tags": [
+        "page",
+        "data-loading",
+        "marketing",
+        "async"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/catalog/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/catalog/route.ts",
+      "lineRange": [
+        9,
+        51
+      ],
+      "summary": "Route handler that projects catalogue plans into a public JSON payload and returns 502 catalog_unavailable with an operator alert on unexpected errors.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "error-handling",
+        "json-api"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/layout.tsx:RootLayout",
+      "type": "function",
+      "name": "RootLayout",
+      "filePath": "src/app/layout.tsx",
+      "lineRange": [
+        31,
+        41
+      ],
+      "summary": "Root layout component that wires the font CSS variables, evaluates checkout availability and renders header, main content and footer.",
+      "tags": [
+        "layout",
+        "entry-point",
+        "component"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/order/[token]/page.tsx:OrderPage",
+      "type": "function",
+      "name": "OrderPage",
+      "filePath": "src/app/order/[token]/page.tsx",
+      "lineRange": [
+        9,
+        12
+      ],
+      "summary": "Dynamic page component that forwards the URL token to the client-side OrderConsole.",
+      "tags": [
+        "page",
+        "dynamic-route",
+        "component"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/page.tsx:HomePage",
+      "type": "function",
+      "name": "HomePage",
+      "filePath": "src/app/page.tsx",
+      "lineRange": [
+        13,
+        51
+      ],
+      "summary": "Async server component that loads the catalogue, converts failures into a catalogueError, and composes all home-page sections with the resolved checkout flag.",
+      "tags": [
+        "page",
+        "entry-point",
+        "data-loading",
+        "async"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/CatalogueSection.tsx:CatalogueSection",
+      "type": "function",
+      "name": "CatalogueSection",
+      "filePath": "src/components/CatalogueSection.tsx",
+      "lineRange": [
+        16,
+        58
+      ],
+      "summary": "Section component that renders the heading/intro, surfaces the catalogue error state and mounts the PlansConsole with plans and Turnstile key.",
+      "tags": [
+        "component",
+        "react",
+        "section",
+        "marketing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/Emblem.tsx:Emblem",
+      "type": "function",
+      "name": "Emblem",
+      "filePath": "src/components/Emblem.tsx",
+      "lineRange": [
+        1,
+        41
+      ],
+      "summary": "Renders the brand SVG mark with an optional title for accessibility and accepts a className for sizing.",
+      "tags": [
+        "component",
+        "react",
+        "svg",
+        "branding"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/Faq.tsx:Faq",
+      "type": "function",
+      "name": "Faq",
+      "filePath": "src/components/Faq.tsx",
+      "lineRange": [
+        15,
+        72
+      ],
+      "summary": "Client component that selects the FAQ item set by variant and toggles a single open answer using local state.",
+      "tags": [
+        "component",
+        "react",
+        "faq",
+        "client-component",
+        "state"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/FinalCta.tsx:FinalCta",
+      "type": "function",
+      "name": "FinalCta",
+      "filePath": "src/components/FinalCta.tsx",
+      "lineRange": [
+        1,
+        18
+      ],
+      "summary": "Stateless CTA band component linking visitors to the catalogue anchor.",
+      "tags": [
+        "component",
+        "react",
+        "cta",
+        "marketing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/Hero.tsx:terminalPlan",
+      "type": "function",
+      "name": "terminalPlan",
+      "filePath": "src/components/Hero.tsx",
+      "lineRange": [
+        7,
+        18
+      ],
+      "summary": "Maps a catalogue plan into the minimal fields the terminal preview needs (region label, rounded specs and formatted retail price).",
+      "tags": [
+        "utility",
+        "data-mapping",
+        "pricing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/Hero.tsx:Hero",
+      "type": "function",
+      "name": "Hero",
+      "filePath": "src/components/Hero.tsx",
+      "lineRange": [
+        40,
+        88
+      ],
+      "summary": "Hero component with sensible CSS-default copy that renders the stat strip and delegates the preview to TerminalCard using the first catalogue plan.",
+      "tags": [
+        "component",
+        "react",
+        "hero",
+        "marketing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/HowItWorks.tsx:HowItWorks",
+      "type": "function",
+      "name": "HowItWorks",
+      "filePath": "src/components/HowItWorks.tsx",
+      "lineRange": [
+        30,
+        56
+      ],
+      "summary": "Renders the numbered ordering/payment/provisioning steps from the local STEPS data with the shared emblem.",
+      "tags": [
+        "component",
+        "react",
+        "section",
+        "marketing"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/(legal)/acceptable-use/page.tsx",
+      "target": "file:src/components/Emblem.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(legal)/acceptable-use/page.tsx",
+      "target": "file:src/components/LegalContact.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(legal)/layout.tsx",
+      "target": "file:src/components/LegalContact.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(legal)/layout.tsx",
+      "target": "file:src/lib/legal.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(legal)/privacy/page.tsx",
+      "target": "file:src/components/Emblem.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(legal)/privacy/page.tsx",
+      "target": "file:src/components/LegalContact.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(legal)/privacy/page.tsx",
+      "target": "file:src/lib/legal.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(legal)/refund/page.tsx",
+      "target": "file:src/components/Emblem.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(legal)/refund/page.tsx",
+      "target": "file:src/components/LegalContact.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(legal)/terms/page.tsx",
+      "target": "file:src/components/Emblem.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(legal)/terms/page.tsx",
+      "target": "file:src/components/LegalContact.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(legal)/terms/page.tsx",
+      "target": "file:src/lib/legal.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/anonymous-vps/page.tsx",
+      "target": "file:src/components/CatalogueSection.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/anonymous-vps/page.tsx",
+      "target": "file:src/components/Faq.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/anonymous-vps/page.tsx",
+      "target": "file:src/components/FinalCta.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/anonymous-vps/page.tsx",
+      "target": "file:src/components/Hero.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/anonymous-vps/page.tsx",
+      "target": "file:src/components/HowItWorks.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/anonymous-vps/page.tsx",
+      "target": "file:src/components/PrivacySection.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/anonymous-vps/page.tsx",
+      "target": "file:src/lib/catalog.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/anonymous-vps/page.tsx",
+      "target": "file:src/lib/checkout-policy.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/catalog/route.ts",
+      "target": "file:src/lib/alerts.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/catalog/route.ts",
+      "target": "file:src/lib/catalog.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/catalog/route.ts",
+      "target": "file:src/lib/rdpmonster.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/layout.tsx",
+      "target": "file:src/app/globals.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/layout.tsx",
+      "target": "file:src/components/SiteFooter.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/layout.tsx",
+      "target": "file:src/components/SiteHeader.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/layout.tsx",
+      "target": "file:src/lib/checkout-policy.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/order/[token]/page.tsx",
+      "target": "file:src/components/OrderConsole.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/page.tsx",
+      "target": "file:src/components/CatalogueSection.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/page.tsx",
+      "target": "file:src/components/Faq.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/page.tsx",
+      "target": "file:src/components/FinalCta.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/page.tsx",
+      "target": "file:src/components/Hero.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/page.tsx",
+      "target": "file:src/components/HowItWorks.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/page.tsx",
+      "target": "file:src/components/PrivacySection.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/page.tsx",
+      "target": "file:src/components/SpecSheet.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/page.tsx",
+      "target": "file:src/lib/catalog.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/page.tsx",
+      "target": "file:src/lib/checkout-policy.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CatalogueSection.tsx",
+      "target": "file:src/components/Emblem.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CatalogueSection.tsx",
+      "target": "file:src/components/PlansConsole.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CatalogueSection.tsx",
+      "target": "file:src/components/Reveal.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CatalogueSection.tsx",
+      "target": "file:src/lib/catalog.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/Faq.tsx",
+      "target": "file:src/components/Emblem.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/Faq.tsx",
+      "target": "file:src/components/faq-items.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/Hero.tsx",
+      "target": "file:src/components/TerminalCard.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/Hero.tsx",
+      "target": "file:src/lib/catalog-labels.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/Hero.tsx",
+      "target": "file:src/lib/catalog.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/Hero.tsx",
+      "target": "file:src/lib/pricing.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/HowItWorks.tsx",
+      "target": "file:src/components/Emblem.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(legal)/acceptable-use/page.tsx",
+      "target": "function:src/app/(legal)/acceptable-use/page.tsx:AcceptableUsePage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/(legal)/layout.tsx",
+      "target": "function:src/app/(legal)/layout.tsx:LegalLayout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/(legal)/privacy/page.tsx",
+      "target": "function:src/app/(legal)/privacy/page.tsx:PrivacyPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/(legal)/refund/page.tsx",
+      "target": "function:src/app/(legal)/refund/page.tsx:RefundPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/(legal)/terms/page.tsx",
+      "target": "function:src/app/(legal)/terms/page.tsx:TermsPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/anonymous-vps/page.tsx",
+      "target": "function:src/app/anonymous-vps/page.tsx:AnonymousVpsPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/api/catalog/route.ts",
+      "target": "function:src/app/api/catalog/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/layout.tsx",
+      "target": "function:src/app/layout.tsx:RootLayout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/order/[token]/page.tsx",
+      "target": "function:src/app/order/[token]/page.tsx:OrderPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/page.tsx",
+      "target": "function:src/app/page.tsx:HomePage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/CatalogueSection.tsx",
+      "target": "function:src/components/CatalogueSection.tsx:CatalogueSection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/Emblem.tsx",
+      "target": "function:src/components/Emblem.tsx:Emblem",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/Faq.tsx",
+      "target": "function:src/components/Faq.tsx:Faq",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/FinalCta.tsx",
+      "target": "function:src/components/FinalCta.tsx:FinalCta",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/Hero.tsx",
+      "target": "function:src/components/Hero.tsx:terminalPlan",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/Hero.tsx",
+      "target": "function:src/components/Hero.tsx:Hero",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/HowItWorks.tsx",
+      "target": "function:src/components/HowItWorks.tsx:HowItWorks",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/(legal)/acceptable-use/page.tsx",
+      "target": "function:src/app/(legal)/acceptable-use/page.tsx:AcceptableUsePage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(legal)/layout.tsx",
+      "target": "function:src/app/(legal)/layout.tsx:LegalLayout",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(legal)/privacy/page.tsx",
+      "target": "function:src/app/(legal)/privacy/page.tsx:PrivacyPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(legal)/refund/page.tsx",
+      "target": "function:src/app/(legal)/refund/page.tsx:RefundPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(legal)/terms/page.tsx",
+      "target": "function:src/app/(legal)/terms/page.tsx:TermsPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/anonymous-vps/page.tsx",
+      "target": "function:src/app/anonymous-vps/page.tsx:AnonymousVpsPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/catalog/route.ts",
+      "target": "function:src/app/api/catalog/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/layout.tsx",
+      "target": "function:src/app/layout.tsx:RootLayout",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/order/[token]/page.tsx",
+      "target": "function:src/app/order/[token]/page.tsx:OrderPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/page.tsx",
+      "target": "function:src/app/page.tsx:HomePage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/CatalogueSection.tsx",
+      "target": "function:src/components/CatalogueSection.tsx:CatalogueSection",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/Emblem.tsx",
+      "target": "function:src/components/Emblem.tsx:Emblem",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/Faq.tsx",
+      "target": "function:src/components/Faq.tsx:Faq",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/FinalCta.tsx",
+      "target": "function:src/components/FinalCta.tsx:FinalCta",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/Hero.tsx",
+      "target": "function:src/components/Hero.tsx:Hero",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/HowItWorks.tsx",
+      "target": "function:src/components/HowItWorks.tsx:HowItWorks",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/anonymous-vps/page.tsx",
+      "target": "function:src/lib/catalog.ts:loadShopCatalog",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/anonymous-vps/page.tsx",
+      "target": "function:src/lib/checkout-policy.ts:checkoutEnabled",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/catalog/route.ts",
+      "target": "function:src/lib/catalog.ts:loadShopCatalog",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/catalog/route.ts",
+      "target": "function:src/lib/alerts.ts:raiseAlert",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/layout.tsx",
+      "target": "function:src/lib/checkout-policy.ts:checkoutEnabled",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/page.tsx",
+      "target": "function:src/lib/catalog.ts:loadShopCatalog",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/page.tsx",
+      "target": "function:src/lib/checkout-policy.ts:checkoutEnabled",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

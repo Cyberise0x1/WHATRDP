@@ -1,0 +1,1493 @@
+[
+  {
+    "source": "file:src/app/(legal)/acceptable-use/page.tsx",
+    "target": "file:src/components/Emblem.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/(legal)/acceptable-use/page.tsx",
+    "target": "file:src/components/LegalContact.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/(legal)/layout.tsx",
+    "target": "file:src/components/LegalContact.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/(legal)/layout.tsx",
+    "target": "file:src/lib/legal.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/(legal)/privacy/page.tsx",
+    "target": "file:src/components/Emblem.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/(legal)/privacy/page.tsx",
+    "target": "file:src/components/LegalContact.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/(legal)/privacy/page.tsx",
+    "target": "file:src/lib/legal.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/(legal)/refund/page.tsx",
+    "target": "file:src/components/Emblem.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/(legal)/refund/page.tsx",
+    "target": "file:src/components/LegalContact.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/(legal)/terms/page.tsx",
+    "target": "file:src/components/Emblem.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/(legal)/terms/page.tsx",
+    "target": "file:src/components/LegalContact.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/(legal)/terms/page.tsx",
+    "target": "file:src/lib/legal.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/anonymous-vps/page.tsx",
+    "target": "file:src/components/CatalogueSection.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/anonymous-vps/page.tsx",
+    "target": "file:src/components/Faq.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/anonymous-vps/page.tsx",
+    "target": "file:src/components/FinalCta.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/anonymous-vps/page.tsx",
+    "target": "file:src/components/Hero.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/anonymous-vps/page.tsx",
+    "target": "file:src/components/HowItWorks.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/anonymous-vps/page.tsx",
+    "target": "file:src/components/PrivacySection.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/anonymous-vps/page.tsx",
+    "target": "file:src/lib/catalog.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/anonymous-vps/page.tsx",
+    "target": "file:src/lib/checkout-policy.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/api/catalog/route.ts",
+    "target": "file:src/lib/alerts.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/api/catalog/route.ts",
+    "target": "file:src/lib/catalog.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/api/catalog/route.ts",
+    "target": "file:src/lib/rdpmonster.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/layout.tsx",
+    "target": "file:src/app/globals.css",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/layout.tsx",
+    "target": "file:src/components/SiteFooter.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/layout.tsx",
+    "target": "file:src/components/SiteHeader.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/layout.tsx",
+    "target": "file:src/lib/checkout-policy.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/order/[token]/page.tsx",
+    "target": "file:src/components/OrderConsole.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/page.tsx",
+    "target": "file:src/components/CatalogueSection.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/page.tsx",
+    "target": "file:src/components/Faq.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/page.tsx",
+    "target": "file:src/components/FinalCta.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/page.tsx",
+    "target": "file:src/components/Hero.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/page.tsx",
+    "target": "file:src/components/HowItWorks.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/page.tsx",
+    "target": "file:src/components/PrivacySection.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/page.tsx",
+    "target": "file:src/components/SpecSheet.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/page.tsx",
+    "target": "file:src/lib/catalog.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/page.tsx",
+    "target": "file:src/lib/checkout-policy.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/CatalogueSection.tsx",
+    "target": "file:src/components/Emblem.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/CatalogueSection.tsx",
+    "target": "file:src/components/PlansConsole.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/CatalogueSection.tsx",
+    "target": "file:src/components/Reveal.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/CatalogueSection.tsx",
+    "target": "file:src/lib/catalog.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/Faq.tsx",
+    "target": "file:src/components/Emblem.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/Faq.tsx",
+    "target": "file:src/components/faq-items.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/Hero.tsx",
+    "target": "file:src/components/TerminalCard.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/Hero.tsx",
+    "target": "file:src/lib/catalog-labels.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/Hero.tsx",
+    "target": "file:src/lib/catalog.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/Hero.tsx",
+    "target": "file:src/lib/pricing.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/HowItWorks.tsx",
+    "target": "file:src/components/Emblem.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/LegalContact.tsx",
+    "target": "file:src/lib/legal.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/OrderConsole.tsx",
+    "target": "file:src/components/Emblem.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/OrderConsole.tsx",
+    "target": "file:src/lib/legal.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/OrderConsole.tsx",
+    "target": "file:src/lib/power-actions.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/OrderConsole.tsx",
+    "target": "file:src/lib/pricing.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/PlansConsole.tsx",
+    "target": "file:src/lib/catalog-labels.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/PlansConsole.tsx",
+    "target": "file:src/lib/catalog.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/PlansConsole.tsx",
+    "target": "file:src/lib/checkout-config.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/PlansConsole.tsx",
+    "target": "file:src/lib/legal.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/PlansConsole.tsx",
+    "target": "file:src/lib/pricing.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/PlansConsole.tsx",
+    "target": "file:src/lib/rdpmonster.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/PrivacySection.tsx",
+    "target": "file:src/components/Emblem.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/SiteFooter.tsx",
+    "target": "file:src/components/Emblem.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/SiteFooter.tsx",
+    "target": "file:src/lib/legal.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/SiteHeader.tsx",
+    "target": "file:src/components/Emblem.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/SpecSheet.tsx",
+    "target": "file:src/components/Emblem.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/components/TerminalCard.tsx",
+    "target": "file:src/components/Emblem.tsx",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/catalog.ts",
+    "target": "file:src/lib/pricing.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/catalog.ts",
+    "target": "file:src/lib/rdpmonster.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/catalog-labels.test.ts",
+    "target": "file:src/lib/catalog-labels.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:cloudflare-env.d.ts",
+    "target": "file:src/lib/storage/types.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/database.cloudflare.ts",
+    "target": "file:src/lib/storage/types.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/database.ts",
+    "target": "file:src/lib/storage/schema.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/database.ts",
+    "target": "file:src/lib/storage/types.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/email.ts",
+    "target": "file:src/lib/alerts.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/email.ts",
+    "target": "file:src/lib/crypto.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/email.ts",
+    "target": "file:src/lib/storage/repository.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/email.ts",
+    "target": "file:src/lib/storage/types.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/order-status.ts",
+    "target": "file:src/lib/storage/types.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/provision-flow.ts",
+    "target": "file:src/lib/alerts.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/provision-flow.ts",
+    "target": "file:src/lib/email.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/provision-flow.ts",
+    "target": "file:src/lib/order-status.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/provision-flow.ts",
+    "target": "file:src/lib/provisioning.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/provision-flow.ts",
+    "target": "file:src/lib/rdpmonster.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/provision-flow.ts",
+    "target": "file:src/lib/storage/repository.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/provision-flow.ts",
+    "target": "file:src/lib/storage/types.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/provisioning.ts",
+    "target": "file:src/lib/alerts.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/provisioning.ts",
+    "target": "file:src/lib/rdpmonster.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/provisioning.ts",
+    "target": "file:src/lib/storage/repository.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/rdpmonster.ts",
+    "target": "file:src/lib/alerts.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/rdpmonster.ts",
+    "target": "file:src/lib/power-actions.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/reconcile.ts",
+    "target": "file:src/lib/alerts.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/reconcile.ts",
+    "target": "file:src/lib/crypto.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/reconcile.ts",
+    "target": "file:src/lib/email.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/reconcile.ts",
+    "target": "file:src/lib/order-status.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/reconcile.ts",
+    "target": "file:src/lib/rdpmonster.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/reconcile.ts",
+    "target": "file:src/lib/storage/repository.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/reconcile.ts",
+    "target": "file:src/lib/storage/types.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/storage/repository.ts",
+    "target": "file:src/lib/storage/types.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/workflows/provision.ts",
+    "target": "file:src/lib/alerts.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/workflows/provision.ts",
+    "target": "file:src/lib/crypto.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/workflows/provision.ts",
+    "target": "file:src/lib/provision-flow.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/workflows/provision.ts",
+    "target": "file:src/lib/rdpmonster.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/workflows/provision.ts",
+    "target": "file:src/lib/storage/repository.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/workflows/provision.ts",
+    "target": "file:src/lib/storage/types.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/integration/cloudflare.test.ts",
+    "target": "file:scripts/export-orders.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/integration/cloudflare.test.ts",
+    "target": "file:src/lib/crypto.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/integration/cloudflare.test.ts",
+    "target": "file:src/lib/payments.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/integration/cloudflare.test.ts",
+    "target": "file:src/lib/provisioning.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/integration/cloudflare.test.ts",
+    "target": "file:src/lib/rdpmonster.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/integration/cloudflare.test.ts",
+    "target": "file:src/lib/storage/repository.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/integration/cloudflare.test.ts",
+    "target": "file:src/lib/storage/schema.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/integration/cloudflare.test.ts",
+    "target": "file:src/lib/storage/types.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/api-retries.test.ts",
+    "target": "file:src/lib/rdpmonster.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/checkout.test.ts",
+    "target": "file:src/lib/checkout.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/checkout.test.ts",
+    "target": "file:src/lib/database.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/checkout.test.ts",
+    "target": "file:src/lib/storage/repository.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/email.test.ts",
+    "target": "file:src/lib/crypto.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/email.test.ts",
+    "target": "file:src/lib/database.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/email.test.ts",
+    "target": "file:src/lib/email.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/email.test.ts",
+    "target": "file:src/lib/storage/repository.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/email.test.ts",
+    "target": "file:src/lib/storage/types.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/monitoring-wiring.test.ts",
+    "target": "file:src/lib/alerts.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/monitoring-wiring.test.ts",
+    "target": "file:src/lib/provisioning.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/monitoring-wiring.test.ts",
+    "target": "file:src/lib/rdpmonster.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/monitoring-wiring.test.ts",
+    "target": "file:src/lib/storage/types.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/node-driver.test.ts",
+    "target": "file:src/lib/database.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/node-driver.test.ts",
+    "target": "file:src/lib/storage/repository.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/provision-workflow.test.ts",
+    "target": "file:src/lib/crypto.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/provision-workflow.test.ts",
+    "target": "file:src/lib/database.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/provision-workflow.test.ts",
+    "target": "file:src/lib/provision-flow.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/provision-workflow.test.ts",
+    "target": "file:src/lib/rdpmonster.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/provision-workflow.test.ts",
+    "target": "file:src/lib/storage/repository.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/reconcile.test.ts",
+    "target": "file:src/lib/crypto.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/reconcile.test.ts",
+    "target": "file:src/lib/database.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/reconcile.test.ts",
+    "target": "file:src/lib/rdpmonster.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/reconcile.test.ts",
+    "target": "file:src/lib/reconcile.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/reconcile.test.ts",
+    "target": "file:src/lib/storage/repository.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/reconcile.test.ts",
+    "target": "file:src/lib/storage/types.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:custom-worker.ts",
+    "target": "file:src/lib/alerts.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:custom-worker.ts",
+    "target": "file:src/lib/backup-freshness.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:custom-worker.ts",
+    "target": "file:src/lib/reconcile.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/api/webhooks/zenobank/route.ts",
+    "target": "file:src/lib/alerts.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/api/webhooks/zenobank/route.ts",
+    "target": "file:src/lib/payments.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/api/webhooks/zenobank/route.ts",
+    "target": "file:src/lib/store.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/api/webhooks/zenobank/route.ts",
+    "target": "file:src/lib/workflow-dispatch.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/api/webhooks/zenobank/route.ts",
+    "target": "file:src/lib/zenobank.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/backup-freshness.ts",
+    "target": "file:src/lib/alerts.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/backup-freshness.ts",
+    "target": "file:src/lib/storage/types.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/checkout.ts",
+    "target": "file:src/lib/alerts.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/checkout.ts",
+    "target": "file:src/lib/catalog.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/checkout.ts",
+    "target": "file:src/lib/pricing.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/checkout.ts",
+    "target": "file:src/lib/rdpmonster.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/checkout.ts",
+    "target": "file:src/lib/store.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/checkout.ts",
+    "target": "file:src/lib/turnstile.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/checkout.ts",
+    "target": "file:src/lib/zenobank.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/payments.ts",
+    "target": "file:src/lib/storage/repository.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/zenobank.ts",
+    "target": "file:src/lib/alerts.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/alerts.test.ts",
+    "target": "file:src/lib/alerts.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/backup-freshness.test.ts",
+    "target": "file:src/lib/alerts.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/backup-freshness.test.ts",
+    "target": "file:src/lib/backup-freshness.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/backup-freshness.test.ts",
+    "target": "file:src/lib/storage/types.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/turnstile.test.ts",
+    "target": "file:src/lib/turnstile.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/zenobank.test.ts",
+    "target": "file:src/lib/zenobank.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/api/orders/[token]/actions/route.ts",
+    "target": "file:src/lib/order-actions.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/api/orders/[token]/actions/route.ts",
+    "target": "file:src/lib/orders.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/api/orders/[token]/route.ts",
+    "target": "file:src/lib/orders.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/api/orders/[token]/route.ts",
+    "target": "file:src/lib/store.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/api/webhooks/rdpmonster/route.ts",
+    "target": "file:src/lib/alerts.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/api/webhooks/rdpmonster/route.ts",
+    "target": "file:src/lib/orders.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/api/webhooks/rdpmonster/route.ts",
+    "target": "file:src/lib/signature.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/api/webhooks/rdpmonster/route.ts",
+    "target": "file:src/lib/store.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/api/webhooks/rdpmonster/route.ts",
+    "target": "file:src/lib/supplier-events.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/order-actions.ts",
+    "target": "file:src/lib/alerts.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/order-actions.ts",
+    "target": "file:src/lib/orders.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/order-actions.ts",
+    "target": "file:src/lib/power-actions.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/order-actions.ts",
+    "target": "file:src/lib/rdpmonster.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/order-actions.ts",
+    "target": "file:src/lib/storage/types.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/order-actions.ts",
+    "target": "file:src/lib/store.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/orders.ts",
+    "target": "file:src/lib/crypto.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/orders.ts",
+    "target": "file:src/lib/order-status.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/orders.ts",
+    "target": "file:src/lib/power-actions.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/orders.ts",
+    "target": "file:src/lib/rdpmonster.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/orders.ts",
+    "target": "file:src/lib/store.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/store.ts",
+    "target": "file:src/lib/database.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/store.ts",
+    "target": "file:src/lib/storage/repository.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/power-actions.test.ts",
+    "target": "file:src/lib/alerts.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/power-actions.test.ts",
+    "target": "file:src/lib/crypto.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/power-actions.test.ts",
+    "target": "file:src/lib/database.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/power-actions.test.ts",
+    "target": "file:src/lib/order-actions.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/power-actions.test.ts",
+    "target": "file:src/lib/orders.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/power-actions.test.ts",
+    "target": "file:src/lib/power-actions.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/power-actions.test.ts",
+    "target": "file:src/lib/rdpmonster.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/power-actions.test.ts",
+    "target": "file:src/lib/storage/repository.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/signature.test.ts",
+    "target": "file:src/lib/signature.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/supplier-events.test.ts",
+    "target": "file:src/lib/supplier-events.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:scripts/lib/production-policy.ts",
+    "target": "file:scripts/lib/deployment.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:scripts/prepare-deployment.ts",
+    "target": "file:scripts/lib/deployment.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:scripts/verify-production-policy.ts",
+    "target": "file:scripts/lib/production-policy.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/deployment.test.ts",
+    "target": "file:scripts/lib/deployment.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/production-policy.test.ts",
+    "target": "file:scripts/lib/production-policy.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/api/checkout/route.ts",
+    "target": "file:src/lib/abuse.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/api/checkout/route.ts",
+    "target": "file:src/lib/alerts.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/api/checkout/route.ts",
+    "target": "file:src/lib/checkout-config.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/api/checkout/route.ts",
+    "target": "file:src/lib/checkout-policy.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/app/api/checkout/route.ts",
+    "target": "file:src/lib/checkout.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:src/lib/checkout-policy.ts",
+    "target": "file:src/lib/checkout-config.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/abuse.test.ts",
+    "target": "file:src/lib/abuse.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/checkout-policy.test.ts",
+    "target": "file:src/lib/checkout-config.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/checkout-policy.test.ts",
+    "target": "file:src/lib/checkout-policy.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:scripts/backup-cli.ts",
+    "target": "file:scripts/lib/backup.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/backup.test.ts",
+    "target": "file:scripts/lib/backup.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:scripts/export-orders-cli.ts",
+    "target": "file:scripts/export-orders.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/legacy-storage.test.ts",
+    "target": "file:scripts/export-orders.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  },
+  {
+    "source": "file:tests/unit/legacy-storage.test.ts",
+    "target": "file:src/lib/database.ts",
+    "type": "imports",
+    "direction": "forward",
+    "weight": 0.7
+  }
+]

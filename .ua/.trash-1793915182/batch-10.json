@@ -1,0 +1,96 @@
+{
+  "nodes": [
+    {
+      "id": "table:migrations/0001_orders.sql:orders",
+      "type": "table",
+      "name": "orders",
+      "filePath": "migrations/0001_orders.sql",
+      "summary": "Defines the core `orders` table for RDP purchases (token, plan SKU, OS, cycle, amount, status, email, provider service_id, encrypted credentials, Stripe session) plus indexes on service_id and stripe_session. It is the base schema every later additive migration builds on.",
+      "tags": ["database", "migration", "data-model", "orders", "d1"],
+      "complexity": "simple",
+      "languageNotes": "SQLite/D1 forward-only migration using CREATE TABLE IF NOT EXISTS with TEXT timestamps and CREATE INDEX IF NOT EXISTS; it is meant to run only against a newly approved D1 database."
+    },
+    {
+      "id": "table:migrations/0002_payment_reference.sql:orders",
+      "type": "table",
+      "name": "orders",
+      "filePath": "migrations/0002_payment_reference.sql",
+      "summary": "Additive migration extending the `orders` table with payment_reference and currency columns, backfilling payment_reference from stripe_session and indexing it for payment lookups and rollback auditing.",
+      "tags": ["database", "migration", "payment", "orders", "d1"],
+      "complexity": "simple",
+      "languageNotes": "Additive ALTER TABLE + UPDATE backfill pattern: the historical column is retained rather than rewritten so 0001 stays immutable."
+    },
+    {
+      "id": "table:migrations/0003_charge_currency.sql:orders",
+      "type": "table",
+      "name": "orders",
+      "filePath": "migrations/0003_charge_currency.sql",
+      "summary": "Additive migration that records the actually-charged currency and minor-unit amount (charge_currency, charge_amount_minor) together with the FX rate and quote expiry on `orders`, backfilling them from the USD cost basis and indexing charge_currency.",
+      "tags": ["database", "migration", "payment", "currency", "d1"],
+      "complexity": "simple",
+      "languageNotes": "Nullable, forward-only columns keep older readers on amount_cents/currency while multi-currency (USD/NGN) checkouts are validated against what was charged."
+    },
+    {
+      "id": "table:migrations/0004_webhook_events.sql:webhook_events",
+      "type": "table",
+      "name": "webhook_events",
+      "filePath": "migrations/0004_webhook_events.sql",
+      "summary": "Creates the `webhook_events` table keyed by the Svix delivery id (svix_id, type, created_at) so at-least-once Zeno webhook replays are acknowledged without side effects and payment settlement stays idempotent.",
+      "tags": ["database", "migration", "webhook", "idempotency", "d1"],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:migrations/0005_backup_heartbeat.sql:backup_heartbeat",
+      "type": "table",
+      "name": "backup_heartbeat",
+      "filePath": "migrations/0005_backup_heartbeat.sql",
+      "summary": "Creates the `backup_heartbeat` table recording each verified D1 export (environment, exported_at, R2 object key, sha256, byte size) with a composite environment+exported_at index so the scheduled Worker can alert on stale backups.",
+      "tags": ["database", "migration", "backup", "monitoring", "d1"],
+      "complexity": "simple",
+      "languageNotes": "recorded_at defaults to a SQLite strftime('%Y-%m-%dT%H:%M:%fZ','now') ISO-8601 expression embedded in the DDL."
+    },
+    {
+      "id": "table:migrations/0006_credentials_email.sql:orders",
+      "type": "table",
+      "name": "orders",
+      "filePath": "migrations/0006_credentials_email.sql",
+      "summary": "Additive migration adding per-order credential-email delivery tracking to `orders` (credentials_emailed_at, attempts counter, last-attempt timestamp) so delivery stays idempotent; existing rows start unsent.",
+      "tags": ["database", "migration", "email", "orders", "d1"],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:migrations/0007_power_control.sql:power_actions",
+      "type": "table",
+      "name": "power_actions",
+      "filePath": "migrations/0007_power_control.sql",
+      "summary": "Adds cached live power-state columns to `orders` and creates the `power_actions` audit/throttle table (order_id, action, outcome, timestamps) with an order_id+created_at index for the power-control route.",
+      "tags": ["database", "migration", "audit", "power-control", "d1"],
+      "complexity": "simple",
+      "languageNotes": "Mixes additive ALTER TABLE on orders with a new audit table in one forward-only migration; rollback may drop the table and columns after the route is removed."
+    }
+  ],
+  "edges": [
+    { "source": "table:migrations/0002_payment_reference.sql:orders", "target": "table:migrations/0001_orders.sql:orders", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "table:migrations/0003_charge_currency.sql:orders", "target": "table:migrations/0002_payment_reference.sql:orders", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "table:migrations/0003_charge_currency.sql:orders", "target": "table:migrations/0001_orders.sql:orders", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "table:migrations/0006_credentials_email.sql:orders", "target": "table:migrations/0001_orders.sql:orders", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "table:migrations/0007_power_control.sql:power_actions", "target": "table:migrations/0001_orders.sql:orders", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "table:migrations/0004_webhook_events.sql:webhook_events", "target": "table:migrations/0002_payment_reference.sql:orders", "type": "related", "direction": "forward", "weight": 0.5 },
+
+    { "source": "table:migrations/0001_orders.sql:orders", "target": "file:src/lib/storage/schema.ts", "type": "related", "direction": "forward", "weight": 0.5 },
+    { "source": "table:migrations/0002_payment_reference.sql:orders", "target": "file:src/lib/storage/schema.ts", "type": "related", "direction": "forward", "weight": 0.5 },
+    { "source": "table:migrations/0003_charge_currency.sql:orders", "target": "file:src/lib/storage/schema.ts", "type": "related", "direction": "forward", "weight": 0.5 },
+    { "source": "table:migrations/0004_webhook_events.sql:webhook_events", "target": "file:src/lib/storage/schema.ts", "type": "related", "direction": "forward", "weight": 0.5 },
+    { "source": "table:migrations/0005_backup_heartbeat.sql:backup_heartbeat", "target": "file:src/lib/storage/schema.ts", "type": "related", "direction": "forward", "weight": 0.5 },
+    { "source": "table:migrations/0006_credentials_email.sql:orders", "target": "file:src/lib/storage/schema.ts", "type": "related", "direction": "forward", "weight": 0.5 },
+    { "source": "table:migrations/0007_power_control.sql:power_actions", "target": "file:src/lib/storage/schema.ts", "type": "related", "direction": "forward", "weight": 0.5 },
+
+    { "source": "table:migrations/0001_orders.sql:orders", "target": "file:src/lib/store.ts", "type": "related", "direction": "forward", "weight": 0.5 },
+    { "source": "table:migrations/0001_orders.sql:orders", "target": "file:src/lib/orders.ts", "type": "related", "direction": "forward", "weight": 0.5 },
+    { "source": "table:migrations/0004_webhook_events.sql:webhook_events", "target": "file:src/app/api/webhooks/zenobank/route.ts", "type": "related", "direction": "forward", "weight": 0.5 },
+    { "source": "table:migrations/0005_backup_heartbeat.sql:backup_heartbeat", "target": "file:src/lib/backup-freshness.ts", "type": "related", "direction": "forward", "weight": 0.5 },
+    { "source": "table:migrations/0005_backup_heartbeat.sql:backup_heartbeat", "target": "file:scripts/lib/backup.ts", "type": "related", "direction": "forward", "weight": 0.5 },
+    { "source": "table:migrations/0006_credentials_email.sql:orders", "target": "file:src/lib/email.ts", "type": "related", "direction": "forward", "weight": 0.5 },
+    { "source": "table:migrations/0007_power_control.sql:power_actions", "target": "file:src/lib/power-actions.ts", "type": "related", "direction": "forward", "weight": 0.5 }
+  ]
+}

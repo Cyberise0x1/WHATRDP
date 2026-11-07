@@ -1,0 +1,2998 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 22,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 22,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 22,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "cloudflare-env.d.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 50,
+      "nonEmptyLines": 45,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/crypto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 31,
+      "nonEmptyLines": 27,
+      "functions": [
+        {
+          "name": "key",
+          "startLine": 5,
+          "endLine": 10,
+          "params": [
+            "secret"
+          ]
+        },
+        {
+          "name": "encryptSecret",
+          "startLine": 12,
+          "endLine": 18,
+          "params": [
+            "plain",
+            "secret"
+          ]
+        },
+        {
+          "name": "decryptSecret",
+          "startLine": 20,
+          "endLine": 31,
+          "params": [
+            "payload",
+            "secret"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "encryptSecret",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "decryptSecret",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "key",
+          "callee": "scryptSync",
+          "lineNumber": 9
+        },
+        {
+          "caller": "encryptSecret",
+          "callee": "randomBytes",
+          "lineNumber": 13
+        },
+        {
+          "caller": "encryptSecret",
+          "callee": "createCipheriv",
+          "lineNumber": 14
+        },
+        {
+          "caller": "encryptSecret",
+          "callee": "key",
+          "lineNumber": 14
+        },
+        {
+          "caller": "encryptSecret",
+          "callee": "Buffer.concat",
+          "lineNumber": 15
+        },
+        {
+          "caller": "encryptSecret",
+          "callee": "cipher.update",
+          "lineNumber": 15
+        },
+        {
+          "caller": "encryptSecret",
+          "callee": "cipher.final",
+          "lineNumber": 15
+        },
+        {
+          "caller": "encryptSecret",
+          "callee": "cipher.getAuthTag",
+          "lineNumber": 16
+        },
+        {
+          "caller": "encryptSecret",
+          "callee": "[iv, tag, encrypted].map((part) => part.toString(\"base64\")).join",
+          "lineNumber": 17
+        },
+        {
+          "caller": "encryptSecret",
+          "callee": "[iv, tag, encrypted].map",
+          "lineNumber": 17
+        },
+        {
+          "caller": "encryptSecret",
+          "callee": "part.toString",
+          "lineNumber": 17
+        },
+        {
+          "caller": "decryptSecret",
+          "callee": "payload.split",
+          "lineNumber": 21
+        },
+        {
+          "caller": "decryptSecret",
+          "callee": "createDecipheriv",
+          "lineNumber": 25
+        },
+        {
+          "caller": "decryptSecret",
+          "callee": "key",
+          "lineNumber": 25
+        },
+        {
+          "caller": "decryptSecret",
+          "callee": "Buffer.from",
+          "lineNumber": 25
+        },
+        {
+          "caller": "decryptSecret",
+          "callee": "decipher.setAuthTag",
+          "lineNumber": 26
+        },
+        {
+          "caller": "decryptSecret",
+          "callee": "Buffer.from",
+          "lineNumber": 26
+        },
+        {
+          "caller": "decryptSecret",
+          "callee": "Buffer.concat([\n    decipher.update(Buffer.from(dataPart, \"base64\")),\n    decipher.final(),\n  ]).toString",
+          "lineNumber": 27
+        },
+        {
+          "caller": "decryptSecret",
+          "callee": "Buffer.concat",
+          "lineNumber": 27
+        },
+        {
+          "caller": "decryptSecret",
+          "callee": "decipher.update",
+          "lineNumber": 28
+        },
+        {
+          "caller": "decryptSecret",
+          "callee": "Buffer.from",
+          "lineNumber": 28
+        },
+        {
+          "caller": "decryptSecret",
+          "callee": "decipher.final",
+          "lineNumber": 29
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/database.cloudflare.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 8,
+      "nonEmptyLines": 7,
+      "functions": [
+        {
+          "name": "getDatabase",
+          "startLine": 4,
+          "endLine": 8,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "getDatabase",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getDatabase",
+          "callee": "getCloudflareContext",
+          "lineNumber": 5
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/database.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 59,
+      "nonEmptyLines": 57,
+      "functions": [
+        {
+          "name": "getDatabase",
+          "startLine": 10,
+          "endLine": 59,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "getDatabase",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getDatabase",
+          "callee": "existsSync",
+          "lineNumber": 14
+        },
+        {
+          "caller": "getDatabase",
+          "callee": "join",
+          "lineNumber": 14
+        },
+        {
+          "caller": "getDatabase",
+          "callee": "process.cwd",
+          "lineNumber": 14
+        },
+        {
+          "caller": "getDatabase",
+          "callee": "join",
+          "lineNumber": 20
+        },
+        {
+          "caller": "getDatabase",
+          "callee": "process.cwd",
+          "lineNumber": 20
+        },
+        {
+          "caller": "getDatabase",
+          "callee": "mkdirSync",
+          "lineNumber": 21
+        },
+        {
+          "caller": "getDatabase",
+          "callee": "dirname",
+          "lineNumber": 21
+        },
+        {
+          "caller": "getDatabase",
+          "callee": "sqlite.prepare(\"PRAGMA table_info(orders)\").all",
+          "lineNumber": 23
+        },
+        {
+          "caller": "getDatabase",
+          "callee": "sqlite.prepare",
+          "lineNumber": 23
+        },
+        {
+          "caller": "getDatabase",
+          "callee": "columns.some",
+          "lineNumber": 26
+        },
+        {
+          "caller": "getDatabase",
+          "callee": "columns.some",
+          "lineNumber": 27
+        },
+        {
+          "caller": "getDatabase",
+          "callee": "columns.some",
+          "lineNumber": 28
+        },
+        {
+          "caller": "getDatabase",
+          "callee": "columns.some",
+          "lineNumber": 29
+        },
+        {
+          "caller": "getDatabase",
+          "callee": "columns.some",
+          "lineNumber": 30
+        },
+        {
+          "caller": "getDatabase",
+          "callee": "sqlite.close",
+          "lineNumber": 32
+        },
+        {
+          "caller": "getDatabase",
+          "callee": "sqlite.exec",
+          "lineNumber": 37
+        },
+        {
+          "caller": "getDatabase",
+          "callee": "sqlite.exec",
+          "lineNumber": 38
+        },
+        {
+          "caller": "prepare",
+          "callee": "sqlite.prepare",
+          "lineNumber": 41
+        },
+        {
+          "caller": "first",
+          "callee": "stmt.get",
+          "lineNumber": 49
+        },
+        {
+          "caller": "all",
+          "callee": "stmt.all",
+          "lineNumber": 52
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/email.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 181,
+      "nonEmptyLines": 165,
+      "functions": [
+        {
+          "name": "escapeHtml",
+          "startLine": 37,
+          "endLine": 44,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "renderCredentialsEmail",
+          "startLine": 46,
+          "endLine": 122,
+          "params": [
+            "order",
+            "password",
+            "publicBaseUrl"
+          ]
+        },
+        {
+          "name": "deliverCredentialsEmail",
+          "startLine": 128,
+          "endLine": 181,
+          "params": [
+            "env",
+            "repo",
+            "order",
+            "deps"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "renderCredentialsEmail",
+          "line": 46,
+          "isDefault": false
+        },
+        {
+          "name": "deliverCredentialsEmail",
+          "line": 128,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "escapeHtml",
+          "callee": "value\n    .replaceAll(\"&\", \"&amp;\")\n    .replaceAll(\"<\", \"&lt;\")\n    .replaceAll(\">\", \"&gt;\")\n    .replaceAll('\"', \"&quot;\")\n    .replaceAll",
+          "lineNumber": 38
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "value\n    .replaceAll(\"&\", \"&amp;\")\n    .replaceAll(\"<\", \"&lt;\")\n    .replaceAll(\">\", \"&gt;\")\n    .replaceAll",
+          "lineNumber": 38
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "value\n    .replaceAll(\"&\", \"&amp;\")\n    .replaceAll(\"<\", \"&lt;\")\n    .replaceAll",
+          "lineNumber": 38
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "value\n    .replaceAll(\"&\", \"&amp;\")\n    .replaceAll",
+          "lineNumber": 38
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "value\n    .replaceAll",
+          "lineNumber": 38
+        },
+        {
+          "caller": "renderCredentialsEmail",
+          "callee": "publicBaseUrl?.trim().replace",
+          "lineNumber": 53
+        },
+        {
+          "caller": "renderCredentialsEmail",
+          "callee": "publicBaseUrl?.trim",
+          "lineNumber": 53
+        },
+        {
+          "caller": "renderCredentialsEmail",
+          "callee": "encodeURIComponent",
+          "lineNumber": 54
+        },
+        {
+          "caller": "renderCredentialsEmail",
+          "callee": "[\n    \"Hi,\",\n    \"\",\n    \"Your WHATRDP server is ready.\",\n    \"\",\n    `Order: #${order.id}`,\n    `Plan: ${order.plan_sku}`,\n    `Operating system: ${order.os}`,\n    `Term: ${order.cycle}`,\n    \"\",\n    `IP address: ${ip}`,\n    `Username: ${username}`,\n    `Password: ${password}`,\n    ...(link ? [\"\", `Order page: ${link}`] : []),\n    \"\",\n    \"Connect with Remote Desktop (mstsc) using the details above.\",\n    \"Treat the order link as a password: anyone who has it can view these credentials.\",\n    \"We can reset the password at any time on request.\",\n    ...(base\n      ? [\n          \"\",\n          `Terms: ${base}/terms`,\n          `Refund policy: ${base}/refund`,\n          `Privacy: ${base}/privacy`,\n          `Acceptable use: ${base}/acceptable-use`,\n        ]\n      : []),\n    \"\",\n    \"WHATRDP\",\n  ].join",
+          "lineNumber": 56
+        },
+        {
+          "caller": "renderCredentialsEmail",
+          "callee": "[\n    \"<p>Hi,</p>\",\n    \"<p>Your WHATRDP server is ready.</p>\",\n    \"<ul>\",\n    `<li>Order: #${order.id}</li>`,\n    `<li>Plan: ${escapeHtml(order.plan_sku)}</li>`,\n    `<li>Operating system: ${escapeHtml(order.os)}</li>`,\n    `<li>Term: ${escapeHtml(order.cycle)}</li>`,\n    \"</ul>\",\n    \"<h2>Connection details</h2>\",\n    \"<ul>\",\n    `<li>IP address: <code>${escapeHtml(ip)}</code></li>`,\n    `<li>Username: <code>${escapeHtml(username)}</code></li>`,\n    `<li>Password: <code>${escapeHtml(password)}</code></li>`,\n    \"</ul>\",\n    ...(link ? [`<p>Order page: <a href=\"${escapeHtml(link)}\">${escapeHtml(link)}</a></p>`] : []),\n    \"<p>Connect with Remote Desktop (mstsc) using the details above.</p>\",\n    \"<p>Treat the order link as a password: anyone who has it can view these credentials. \" +\n      \"We can reset the password at any time on request.</p>\",\n    ...(base\n      ? [\n          `<p><a href=\"${escapeHtml(`${base}/terms`)}\">Terms</a> · ` +\n            `<a href=\"${escapeHtml(`${base}/refund`)}\">Refund policy</a> · ` +\n            `<a href=\"${escapeHtml(`${base}/privacy`)}\">Privacy</a> · ` +\n            `<a href=\"${escapeHtml(`${base}/acceptable-use`)}\">Acceptable use</a></p>`,\n        ]\n      : []),\n    \"<p>WHATRDP</p>\",\n  ].join",
+          "lineNumber": 87
+        },
+        {
+          "caller": "renderCredentialsEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 92
+        },
+        {
+          "caller": "renderCredentialsEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 93
+        },
+        {
+          "caller": "renderCredentialsEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 94
+        },
+        {
+          "caller": "renderCredentialsEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 98
+        },
+        {
+          "caller": "renderCredentialsEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 99
+        },
+        {
+          "caller": "renderCredentialsEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 100
+        },
+        {
+          "caller": "renderCredentialsEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 102
+        },
+        {
+          "caller": "renderCredentialsEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 102
+        },
+        {
+          "caller": "renderCredentialsEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 108
+        },
+        {
+          "caller": "renderCredentialsEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 109
+        },
+        {
+          "caller": "renderCredentialsEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 110
+        },
+        {
+          "caller": "renderCredentialsEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 111
+        },
+        {
+          "caller": "deliverCredentialsEmail",
+          "callee": "env.EMAIL_FROM?.trim",
+          "lineNumber": 138
+        },
+        {
+          "caller": "deliverCredentialsEmail",
+          "callee": "raiseAlert",
+          "lineNumber": 141
+        },
+        {
+          "caller": "deliverCredentialsEmail",
+          "callee": "deps.now",
+          "lineNumber": 152
+        },
+        {
+          "caller": "deliverCredentialsEmail",
+          "callee": "new Date(\n      now.getTime() - (deps.retryAfterMs ?? RETRY_AFTER_MS),\n    ).toISOString",
+          "lineNumber": 153
+        },
+        {
+          "caller": "deliverCredentialsEmail",
+          "callee": "now.getTime",
+          "lineNumber": 154
+        },
+        {
+          "caller": "deliverCredentialsEmail",
+          "callee": "repo.claimCredentialEmail",
+          "lineNumber": 157
+        },
+        {
+          "caller": "deliverCredentialsEmail",
+          "callee": "decryptSecret",
+          "lineNumber": 161
+        },
+        {
+          "caller": "deliverCredentialsEmail",
+          "callee": "renderCredentialsEmail",
+          "lineNumber": 162
+        },
+        {
+          "caller": "deliverCredentialsEmail",
+          "callee": "env.EMAIL!.send",
+          "lineNumber": 163
+        },
+        {
+          "caller": "deliverCredentialsEmail",
+          "callee": "send",
+          "lineNumber": 164
+        },
+        {
+          "caller": "deliverCredentialsEmail",
+          "callee": "repo.markCredentialEmailSent",
+          "lineNumber": 166
+        },
+        {
+          "caller": "deliverCredentialsEmail",
+          "callee": "console.log",
+          "lineNumber": 167
+        },
+        {
+          "caller": "deliverCredentialsEmail",
+          "callee": "JSON.stringify",
+          "lineNumber": 167
+        },
+        {
+          "caller": "deliverCredentialsEmail",
+          "callee": "raiseAlert",
+          "lineNumber": 171
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 2,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/order-status.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 18,
+      "functions": [
+        {
+          "name": "mapServerStatus",
+          "startLine": 15,
+          "endLine": 20,
+          "params": [
+            "remote"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "mapServerStatus",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "mapServerStatus",
+          "callee": "(KNOWN as string[]).includes",
+          "lineNumber": 19
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/provision-flow.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 172,
+      "nonEmptyLines": 158,
+      "functions": [
+        {
+          "name": "runProvisionFlow",
+          "startLine": 49,
+          "endLine": 172,
+          "params": [
+            "env",
+            "orderId",
+            "deps"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "runProvisionFlow",
+          "line": 49,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "runProvisionFlow",
+          "callee": "step.do",
+          "lineNumber": 62
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "repo.byId",
+          "lineNumber": 62
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "step.do",
+          "lineNumber": 67
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "repo.claimProvision",
+          "lineNumber": 68
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "step.do",
+          "lineNumber": 72
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "deps.create",
+          "lineNumber": 77
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "classifyCreateFailure",
+          "lineNumber": 91
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "raiseAlert",
+          "lineNumber": 97
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "step.do",
+          "lineNumber": 108
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "repo.update",
+          "lineNumber": 109
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "step.do",
+          "lineNumber": 117
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "repo.update",
+          "lineNumber": 118
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "step.sleep",
+          "lineNumber": 123
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "step.do",
+          "lineNumber": 124
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "deps.getServer",
+          "lineNumber": 125
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "server.ips?.find",
+          "lineNumber": 128
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "step.do",
+          "lineNumber": 131
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "repo.update",
+          "lineNumber": 132
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "mapServerStatus",
+          "lineNumber": 133
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "TERMINAL.includes",
+          "lineNumber": 137
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "step.do",
+          "lineNumber": 141
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "deps.getCredentials",
+          "lineNumber": 142
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "step.do",
+          "lineNumber": 144
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "repo.claimCredentials",
+          "lineNumber": 145
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "deps.encrypt",
+          "lineNumber": 148
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "step.do",
+          "lineNumber": 153
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "deps.deliverCredentials",
+          "lineNumber": 155
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "deliverCredentialsEmail",
+          "lineNumber": 156
+        },
+        {
+          "caller": "runProvisionFlow",
+          "callee": "raiseAlert",
+          "lineNumber": 164
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/provisioning.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 83,
+      "nonEmptyLines": 80,
+      "functions": [
+        {
+          "name": "classifyCreateFailure",
+          "startLine": 15,
+          "endLine": 47,
+          "params": [
+            "error"
+          ]
+        },
+        {
+          "name": "runProvisioning",
+          "startLine": 49,
+          "endLine": 83,
+          "params": [
+            "store",
+            "id",
+            "create"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "classifyCreateFailure",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "runProvisioning",
+          "line": 49,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "classifyCreateFailure",
+          "callee": "Number",
+          "lineNumber": 20
+        },
+        {
+          "caller": "classifyCreateFailure",
+          "callee": "Number.isFinite",
+          "lineNumber": 44
+        },
+        {
+          "caller": "runProvisioning",
+          "callee": "store.claimProvision",
+          "lineNumber": 54
+        },
+        {
+          "caller": "runProvisioning",
+          "callee": "store.byId",
+          "lineNumber": 55
+        },
+        {
+          "caller": "runProvisioning",
+          "callee": "create",
+          "lineNumber": 57
+        },
+        {
+          "caller": "runProvisioning",
+          "callee": "store.update",
+          "lineNumber": 64
+        },
+        {
+          "caller": "runProvisioning",
+          "callee": "classifyCreateFailure",
+          "lineNumber": 66
+        },
+        {
+          "caller": "runProvisioning",
+          "callee": "raiseAlert",
+          "lineNumber": 67
+        },
+        {
+          "caller": "runProvisioning",
+          "callee": "store.update",
+          "lineNumber": 78
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/rdpmonster.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 391,
+      "nonEmptyLines": 353,
+      "functions": [
+        {
+          "name": "isMissingServerError",
+          "startLine": 100,
+          "endLine": 102,
+          "params": [
+            "error"
+          ]
+        },
+        {
+          "name": "baseUrl",
+          "startLine": 104,
+          "endLine": 111,
+          "params": [
+            "auth"
+          ]
+        },
+        {
+          "name": "token",
+          "startLine": 113,
+          "endLine": 124,
+          "params": [
+            "auth"
+          ]
+        },
+        {
+          "name": "sleep",
+          "startLine": 126,
+          "endLine": 126,
+          "params": [
+            "ms"
+          ]
+        },
+        {
+          "name": "api",
+          "startLine": 128,
+          "endLine": 220,
+          "params": [
+            "path",
+            "init",
+            "options"
+          ]
+        },
+        {
+          "name": "getCatalog",
+          "startLine": 222,
+          "endLine": 225,
+          "params": []
+        },
+        {
+          "name": "getAccount",
+          "startLine": 237,
+          "endLine": 240,
+          "params": [
+            "auth"
+          ]
+        },
+        {
+          "name": "getServer",
+          "startLine": 242,
+          "endLine": 245,
+          "params": [
+            "id",
+            "auth"
+          ]
+        },
+        {
+          "name": "findServerByLabel",
+          "startLine": 247,
+          "endLine": 274,
+          "params": [
+            "label",
+            "waitMs",
+            "auth"
+          ]
+        },
+        {
+          "name": "quoteServerCapacity",
+          "startLine": 288,
+          "endLine": 307,
+          "params": [
+            "payload",
+            "auth"
+          ]
+        },
+        {
+          "name": "createServer",
+          "startLine": 309,
+          "endLine": 360,
+          "params": [
+            "payload",
+            "auth"
+          ]
+        },
+        {
+          "name": "getCredentials",
+          "startLine": 362,
+          "endLine": 372,
+          "params": [
+            "id",
+            "auth"
+          ]
+        },
+        {
+          "name": "powerAction",
+          "startLine": 374,
+          "endLine": 387,
+          "params": [
+            "id",
+            "action",
+            "auth"
+          ]
+        },
+        {
+          "name": "deleteServer",
+          "startLine": 389,
+          "endLine": 391,
+          "params": [
+            "id"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ApiError",
+          "startLine": 74,
+          "endLine": 92,
+          "methods": [
+            "constructor",
+            "isAuthError",
+            "isInsufficientBalance"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ApiError",
+          "line": 74,
+          "isDefault": false
+        },
+        {
+          "name": "isMissingServerError",
+          "line": 100,
+          "isDefault": false
+        },
+        {
+          "name": "api",
+          "line": 128,
+          "isDefault": false
+        },
+        {
+          "name": "getCatalog",
+          "line": 222,
+          "isDefault": false
+        },
+        {
+          "name": "getAccount",
+          "line": 237,
+          "isDefault": false
+        },
+        {
+          "name": "getServer",
+          "line": 242,
+          "isDefault": false
+        },
+        {
+          "name": "findServerByLabel",
+          "line": 247,
+          "isDefault": false
+        },
+        {
+          "name": "quoteServerCapacity",
+          "line": 288,
+          "isDefault": false
+        },
+        {
+          "name": "createServer",
+          "line": 309,
+          "isDefault": false
+        },
+        {
+          "name": "getCredentials",
+          "line": 362,
+          "isDefault": false
+        },
+        {
+          "name": "powerAction",
+          "line": 374,
+          "isDefault": false
+        },
+        {
+          "name": "deleteServer",
+          "line": 389,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 81
+        },
+        {
+          "caller": "baseUrl",
+          "callee": "auth?.baseUrl?.trim",
+          "lineNumber": 106
+        },
+        {
+          "caller": "baseUrl",
+          "callee": "process.env.RDP_MONSTER_BASE_URL?.trim",
+          "lineNumber": 107
+        },
+        {
+          "caller": "baseUrl",
+          "callee": "/^https?:\\/\\//i.test",
+          "lineNumber": 109
+        },
+        {
+          "caller": "baseUrl",
+          "callee": "withScheme.replace(/\\/$/, \"\").replace",
+          "lineNumber": 110
+        },
+        {
+          "caller": "baseUrl",
+          "callee": "withScheme.replace",
+          "lineNumber": 110
+        },
+        {
+          "caller": "token",
+          "callee": "(auth?.token ?? process.env.RDP_MONSTER_API_TOKEN)?.trim",
+          "lineNumber": 114
+        },
+        {
+          "caller": "token",
+          "callee": "raiseAlert",
+          "lineNumber": 116
+        },
+        {
+          "caller": "sleep",
+          "callee": "setTimeout",
+          "lineNumber": 126
+        },
+        {
+          "caller": "api",
+          "callee": "(init.method ?? \"GET\").toUpperCase",
+          "lineNumber": 133
+        },
+        {
+          "caller": "api",
+          "callee": "Math.min",
+          "lineNumber": 134
+        },
+        {
+          "caller": "api",
+          "callee": "Math.max",
+          "lineNumber": 134
+        },
+        {
+          "caller": "api",
+          "callee": "fetch",
+          "lineNumber": 141
+        },
+        {
+          "caller": "api",
+          "callee": "baseUrl",
+          "lineNumber": 141
+        },
+        {
+          "caller": "api",
+          "callee": "AbortSignal.timeout",
+          "lineNumber": 144
+        },
+        {
+          "caller": "api",
+          "callee": "token",
+          "lineNumber": 146
+        },
+        {
+          "caller": "api",
+          "callee": "sleep",
+          "lineNumber": 155
+        },
+        {
+          "caller": "api",
+          "callee": "raiseAlert",
+          "lineNumber": 158
+        },
+        {
+          "caller": "api",
+          "callee": "response.json",
+          "lineNumber": 168
+        },
+        {
+          "caller": "api",
+          "callee": "response.json",
+          "lineNumber": 173
+        },
+        {
+          "caller": "api",
+          "callee": "Number",
+          "lineNumber": 182
+        },
+        {
+          "caller": "api",
+          "callee": "response.headers.get",
+          "lineNumber": 182
+        },
+        {
+          "caller": "api",
+          "callee": "sleep",
+          "lineNumber": 183
+        },
+        {
+          "caller": "api",
+          "callee": "Math.min",
+          "lineNumber": 183
+        },
+        {
+          "caller": "api",
+          "callee": "Math.max",
+          "lineNumber": 183
+        },
+        {
+          "caller": "api",
+          "callee": "sleep",
+          "lineNumber": 188
+        },
+        {
+          "caller": "api",
+          "callee": "raiseAlert",
+          "lineNumber": 196
+        },
+        {
+          "caller": "api",
+          "callee": "raiseAlert",
+          "lineNumber": 203
+        },
+        {
+          "caller": "api",
+          "callee": "raiseAlert",
+          "lineNumber": 210
+        },
+        {
+          "caller": "getCatalog",
+          "callee": "await api",
+          "lineNumber": 223
+        },
+        {
+          "caller": "getAccount",
+          "callee": "await api",
+          "lineNumber": 238
+        },
+        {
+          "caller": "getServer",
+          "callee": "await api",
+          "lineNumber": 243
+        },
+        {
+          "caller": "getServer",
+          "callee": "encodeURIComponent",
+          "lineNumber": 243
+        },
+        {
+          "caller": "findServerByLabel",
+          "callee": "Date.now",
+          "lineNumber": 253
+        },
+        {
+          "caller": "findServerByLabel",
+          "callee": "Math.max",
+          "lineNumber": 253
+        },
+        {
+          "caller": "findServerByLabel",
+          "callee": "await api",
+          "lineNumber": 259
+        },
+        {
+          "caller": "findServerByLabel",
+          "callee": "response.data.find",
+          "lineNumber": 264
+        },
+        {
+          "caller": "findServerByLabel",
+          "callee": "Date.now",
+          "lineNumber": 269
+        },
+        {
+          "caller": "findServerByLabel",
+          "callee": "sleep",
+          "lineNumber": 270
+        },
+        {
+          "caller": "findServerByLabel",
+          "callee": "Date.now",
+          "lineNumber": 271
+        },
+        {
+          "caller": "quoteServerCapacity",
+          "callee": "api",
+          "lineNumber": 292
+        },
+        {
+          "caller": "quoteServerCapacity",
+          "callee": "JSON.stringify",
+          "lineNumber": 296
+        },
+        {
+          "caller": "createServer",
+          "callee": "api",
+          "lineNumber": 319
+        },
+        {
+          "caller": "createServer",
+          "callee": "JSON.stringify",
+          "lineNumber": 323
+        },
+        {
+          "caller": "createServer",
+          "callee": "AbortSignal.timeout",
+          "lineNumber": 326
+        },
+        {
+          "caller": "createServer",
+          "callee": "findServerByLabel",
+          "lineNumber": 342
+        },
+        {
+          "caller": "createServer",
+          "callee": "String",
+          "lineNumber": 342
+        },
+        {
+          "caller": "getCredentials",
+          "callee": "await api",
+          "lineNumber": 366
+        },
+        {
+          "caller": "getCredentials",
+          "callee": "encodeURIComponent",
+          "lineNumber": 367
+        },
+        {
+          "caller": "getCredentials",
+          "callee": "JSON.stringify",
+          "lineNumber": 368
+        },
+        {
+          "caller": "powerAction",
+          "callee": "api",
+          "lineNumber": 379
+        },
+        {
+          "caller": "powerAction",
+          "callee": "encodeURIComponent",
+          "lineNumber": 380
+        },
+        {
+          "caller": "powerAction",
+          "callee": "JSON.stringify",
+          "lineNumber": 383
+        },
+        {
+          "caller": "deleteServer",
+          "callee": "api",
+          "lineNumber": 390
+        },
+        {
+          "caller": "deleteServer",
+          "callee": "encodeURIComponent",
+          "lineNumber": 390
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 12,
+        "functionCount": 14,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/lib/reconcile.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 193,
+      "nonEmptyLines": 179,
+      "functions": [
+        {
+          "name": "reconcileOrders",
+          "startLine": 65,
+          "endLine": 193,
+          "params": [
+            "env",
+            "deps"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "reconcileOrders",
+          "line": 65,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "reconcileOrders",
+          "callee": "deps.now",
+          "lineNumber": 73
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "new Date(nowDate.getTime() - (deps.staleAfterMs ?? STALE_AFTER_MS)).toISOString",
+          "lineNumber": 75
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "nowDate.getTime",
+          "lineNumber": 75
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "deliverCredentialsEmail",
+          "lineNumber": 80
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "repo.stale",
+          "lineNumber": 83
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "env.PROVISION_WORKFLOW.create",
+          "lineNumber": 91
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "/already exists|duplicate/i.test",
+          "lineNumber": 97
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "String",
+          "lineNumber": 97
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "raiseAlert",
+          "lineNumber": 100
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "raiseAlert",
+          "lineNumber": 112
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "repo.update",
+          "lineNumber": 118
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "fetchServer",
+          "lineNumber": 128
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "server.ips?.find",
+          "lineNumber": 130
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "mapServerStatus",
+          "lineNumber": 131
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "repo.update",
+          "lineNumber": 132
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "raiseAlert",
+          "lineNumber": 137
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "fetchCredentials",
+          "lineNumber": 145
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "repo.claimCredentials",
+          "lineNumber": 146
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "encrypt",
+          "lineNumber": 149
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "deliver",
+          "lineNumber": 153
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "repo.byId",
+          "lineNumber": 155
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "isMissingServerError",
+          "lineNumber": 160
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "repo.update",
+          "lineNumber": 161
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "raiseAlert",
+          "lineNumber": 174
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "new Date(nowDate.getTime() - EMAIL_RETRY_AFTER_MS).toISOString",
+          "lineNumber": 186
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "nowDate.getTime",
+          "lineNumber": 186
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "repo.pendingCredentialEmails",
+          "lineNumber": 187
+        },
+        {
+          "caller": "reconcileOrders",
+          "callee": "deliver",
+          "lineNumber": 189
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/storage/repository.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 254,
+      "nonEmptyLines": 234,
+      "classes": [
+        {
+          "name": "OrderRepository",
+          "startLine": 27,
+          "endLine": 254,
+          "methods": [
+            "constructor",
+            "create",
+            "byId",
+            "byToken",
+            "byService",
+            "byPaymentReference",
+            "hasWebhookEvent",
+            "recordWebhookEvent",
+            "update",
+            "claimPayment",
+            "claimProvision",
+            "claimPowerAction",
+            "finishPowerAction",
+            "claimCredentials",
+            "claimCredentialEmail",
+            "markCredentialEmailSent",
+            "pendingCredentialEmails",
+            "stale",
+            "recent"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "OrderRepository",
+          "line": 27,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "create",
+          "callee": "new Date().toISOString",
+          "lineNumber": 41
+        },
+        {
+          "caller": "create",
+          "callee": "await this.db\n      .prepare(\n        `INSERT INTO orders (token, plan_sku, os, cycle, amount_cents, status, email, charge_currency, charge_amount_minor, fx_rate, quote_expires_at, created_at, updated_at)\n       VALUES (?, ?, ?, ?, ?, 'PENDING_PAYMENT', ?, ?, ?, ?, ?, ?, ?) RETURNING *`,\n      )\n      .bind(\n        randomBytes(24).toString(\"base64url\"),\n        input.planSku,\n        input.os,\n        input.cycle,\n        input.amountCents,\n        input.email ?? null,\n        input.chargeCurrency ?? \"USD\",\n        input.chargeAmountMinor ?? input.amountCents,\n        input.fxRate ?? null,\n        input.quoteExpiresAt ?? null,\n        now,\n        now,\n      )\n      .first",
+          "lineNumber": 42
+        },
+        {
+          "caller": "create",
+          "callee": "this.db\n      .prepare(\n        `INSERT INTO orders (token, plan_sku, os, cycle, amount_cents, status, email, charge_currency, charge_amount_minor, fx_rate, quote_expires_at, created_at, updated_at)\n       VALUES (?, ?, ?, ?, ?, 'PENDING_PAYMENT', ?, ?, ?, ?, ?, ?, ?) RETURNING *`,\n      )\n      .bind",
+          "lineNumber": 42
+        },
+        {
+          "caller": "create",
+          "callee": "this.db\n      .prepare",
+          "lineNumber": 42
+        },
+        {
+          "caller": "create",
+          "callee": "randomBytes(24).toString",
+          "lineNumber": 48
+        },
+        {
+          "caller": "create",
+          "callee": "randomBytes",
+          "lineNumber": 48
+        },
+        {
+          "caller": "byId",
+          "callee": "this.db.prepare(\"SELECT * FROM orders WHERE id = ?\").bind(id).first",
+          "lineNumber": 67
+        },
+        {
+          "caller": "byId",
+          "callee": "this.db.prepare(\"SELECT * FROM orders WHERE id = ?\").bind",
+          "lineNumber": 67
+        },
+        {
+          "caller": "byId",
+          "callee": "this.db.prepare",
+          "lineNumber": 67
+        },
+        {
+          "caller": "byToken",
+          "callee": "this.db.prepare(\"SELECT * FROM orders WHERE token = ?\").bind(token).first",
+          "lineNumber": 71
+        },
+        {
+          "caller": "byToken",
+          "callee": "this.db.prepare(\"SELECT * FROM orders WHERE token = ?\").bind",
+          "lineNumber": 71
+        },
+        {
+          "caller": "byToken",
+          "callee": "this.db.prepare",
+          "lineNumber": 71
+        },
+        {
+          "caller": "byService",
+          "callee": "this.db.prepare(\"SELECT * FROM orders WHERE service_id = ?\").bind(id).first",
+          "lineNumber": 75
+        },
+        {
+          "caller": "byService",
+          "callee": "this.db.prepare(\"SELECT * FROM orders WHERE service_id = ?\").bind",
+          "lineNumber": 75
+        },
+        {
+          "caller": "byService",
+          "callee": "this.db.prepare",
+          "lineNumber": 75
+        },
+        {
+          "caller": "byPaymentReference",
+          "callee": "this.db\n      .prepare(\"SELECT * FROM orders WHERE payment_reference = ?\")\n      .bind(id)\n      .first",
+          "lineNumber": 79
+        },
+        {
+          "caller": "byPaymentReference",
+          "callee": "this.db\n      .prepare(\"SELECT * FROM orders WHERE payment_reference = ?\")\n      .bind",
+          "lineNumber": 79
+        },
+        {
+          "caller": "byPaymentReference",
+          "callee": "this.db\n      .prepare",
+          "lineNumber": 79
+        },
+        {
+          "caller": "hasWebhookEvent",
+          "callee": "Promise.resolve",
+          "lineNumber": 86
+        },
+        {
+          "caller": "hasWebhookEvent",
+          "callee": "this.db\n      .prepare(\"SELECT svix_id FROM webhook_events WHERE svix_id = ?\")\n      .bind(svixId)\n      .first<{ svix_id: string }>()\n      .then",
+          "lineNumber": 87
+        },
+        {
+          "caller": "hasWebhookEvent",
+          "callee": "this.db\n      .prepare(\"SELECT svix_id FROM webhook_events WHERE svix_id = ?\")\n      .bind(svixId)\n      .first",
+          "lineNumber": 87
+        },
+        {
+          "caller": "hasWebhookEvent",
+          "callee": "this.db\n      .prepare(\"SELECT svix_id FROM webhook_events WHERE svix_id = ?\")\n      .bind",
+          "lineNumber": 87
+        },
+        {
+          "caller": "hasWebhookEvent",
+          "callee": "this.db\n      .prepare",
+          "lineNumber": 87
+        },
+        {
+          "caller": "hasWebhookEvent",
+          "callee": "Boolean",
+          "lineNumber": 91
+        },
+        {
+          "caller": "recordWebhookEvent",
+          "callee": "await this.db\n      .prepare(\n        \"INSERT OR IGNORE INTO webhook_events (svix_id, type, created_at) VALUES (?, ?, ?) RETURNING svix_id\",\n      )\n      .bind(svixId, type, new Date().toISOString())\n      .first",
+          "lineNumber": 96
+        },
+        {
+          "caller": "recordWebhookEvent",
+          "callee": "this.db\n      .prepare(\n        \"INSERT OR IGNORE INTO webhook_events (svix_id, type, created_at) VALUES (?, ?, ?) RETURNING svix_id\",\n      )\n      .bind",
+          "lineNumber": 96
+        },
+        {
+          "caller": "recordWebhookEvent",
+          "callee": "this.db\n      .prepare",
+          "lineNumber": 96
+        },
+        {
+          "caller": "recordWebhookEvent",
+          "callee": "new Date().toISOString",
+          "lineNumber": 100
+        },
+        {
+          "caller": "update",
+          "callee": "Object.entries(patch).filter",
+          "lineNumber": 105
+        },
+        {
+          "caller": "update",
+          "callee": "Object.entries",
+          "lineNumber": 105
+        },
+        {
+          "caller": "update",
+          "callee": "entries.some",
+          "lineNumber": 106
+        },
+        {
+          "caller": "update",
+          "callee": "PATCH_KEYS.has",
+          "lineNumber": 106
+        },
+        {
+          "caller": "update",
+          "callee": "this.byId",
+          "lineNumber": 108
+        },
+        {
+          "caller": "update",
+          "callee": "await this.db\n      .prepare(\n        `UPDATE orders SET ${entries.map(([key]) => `${key} = ?`).join(\", \")}, updated_at = ? WHERE id = ? RETURNING *`,\n      )\n      .bind(\n        ...entries.map(([, value]) => value as string | number | null),\n        new Date().toISOString(),\n        id,\n      )\n      .first",
+          "lineNumber": 112
+        },
+        {
+          "caller": "update",
+          "callee": "this.db\n      .prepare(\n        `UPDATE orders SET ${entries.map(([key]) => `${key} = ?`).join(\", \")}, updated_at = ? WHERE id = ? RETURNING *`,\n      )\n      .bind",
+          "lineNumber": 112
+        },
+        {
+          "caller": "update",
+          "callee": "this.db\n      .prepare",
+          "lineNumber": 112
+        },
+        {
+          "caller": "update",
+          "callee": "entries.map(([key]) => `${key} = ?`).join",
+          "lineNumber": 114
+        },
+        {
+          "caller": "update",
+          "callee": "entries.map",
+          "lineNumber": 114
+        },
+        {
+          "caller": "update",
+          "callee": "entries.map",
+          "lineNumber": 117
+        },
+        {
+          "caller": "update",
+          "callee": "new Date().toISOString",
+          "lineNumber": 118
+        },
+        {
+          "caller": "claimPayment",
+          "callee": "this.db\n      .prepare(\n        `UPDATE orders SET status = 'PAID', error = NULL, updated_at = ?\n       WHERE id = ? AND payment_reference = ? AND COALESCE(charge_amount_minor, amount_cents) = ? AND COALESCE(charge_currency, currency) = ? AND status = 'PENDING_PAYMENT' RETURNING *`,\n      )\n      .bind(new Date().toISOString(), id, reference, amount, currency)\n      .first",
+          "lineNumber": 130
+        },
+        {
+          "caller": "claimPayment",
+          "callee": "this.db\n      .prepare(\n        `UPDATE orders SET status = 'PAID', error = NULL, updated_at = ?\n       WHERE id = ? AND payment_reference = ? AND COALESCE(charge_amount_minor, amount_cents) = ? AND COALESCE(charge_currency, currency) = ? AND status = 'PENDING_PAYMENT' RETURNING *`,\n      )\n      .bind",
+          "lineNumber": 130
+        },
+        {
+          "caller": "claimPayment",
+          "callee": "this.db\n      .prepare",
+          "lineNumber": 130
+        },
+        {
+          "caller": "claimPayment",
+          "callee": "new Date().toISOString",
+          "lineNumber": 135
+        },
+        {
+          "caller": "claimProvision",
+          "callee": "this.db\n      .prepare(\n        `UPDATE orders SET status = 'PROVISIONING', error = 'Creation started; awaiting confirmation', updated_at = ?\n       WHERE id = ? AND status = 'PAID' AND service_id IS NULL RETURNING *`,\n      )\n      .bind(new Date().toISOString(), id)\n      .first",
+          "lineNumber": 141
+        },
+        {
+          "caller": "claimProvision",
+          "callee": "this.db\n      .prepare(\n        `UPDATE orders SET status = 'PROVISIONING', error = 'Creation started; awaiting confirmation', updated_at = ?\n       WHERE id = ? AND status = 'PAID' AND service_id IS NULL RETURNING *`,\n      )\n      .bind",
+          "lineNumber": 141
+        },
+        {
+          "caller": "claimProvision",
+          "callee": "this.db\n      .prepare",
+          "lineNumber": 141
+        },
+        {
+          "caller": "claimProvision",
+          "callee": "new Date().toISOString",
+          "lineNumber": 146
+        },
+        {
+          "caller": "claimPowerAction",
+          "callee": "new Date(now.getTime() - Math.max(0, cooldownMs)).toISOString",
+          "lineNumber": 154
+        },
+        {
+          "caller": "claimPowerAction",
+          "callee": "now.getTime",
+          "lineNumber": 154
+        },
+        {
+          "caller": "claimPowerAction",
+          "callee": "Math.max",
+          "lineNumber": 154
+        },
+        {
+          "caller": "claimPowerAction",
+          "callee": "this.db\n      .prepare(\n        `INSERT INTO power_actions (order_id, action, outcome, created_at, updated_at)\n       SELECT ?, ?, 'requested', ?, ?\n       WHERE NOT EXISTS (\n         SELECT 1 FROM power_actions WHERE order_id = ? AND created_at > ?\n       )\n       RETURNING id`,\n      )\n      .bind(orderId, action, now.toISOString(), now.toISOString(), orderId, cutoff)\n      .first",
+          "lineNumber": 155
+        },
+        {
+          "caller": "claimPowerAction",
+          "callee": "this.db\n      .prepare(\n        `INSERT INTO power_actions (order_id, action, outcome, created_at, updated_at)\n       SELECT ?, ?, 'requested', ?, ?\n       WHERE NOT EXISTS (\n         SELECT 1 FROM power_actions WHERE order_id = ? AND created_at > ?\n       )\n       RETURNING id`,\n      )\n      .bind",
+          "lineNumber": 155
+        },
+        {
+          "caller": "claimPowerAction",
+          "callee": "this.db\n      .prepare",
+          "lineNumber": 155
+        },
+        {
+          "caller": "claimPowerAction",
+          "callee": "now.toISOString",
+          "lineNumber": 164
+        },
+        {
+          "caller": "claimPowerAction",
+          "callee": "now.toISOString",
+          "lineNumber": 164
+        },
+        {
+          "caller": "finishPowerAction",
+          "callee": "this.db\n      .prepare(\"UPDATE power_actions SET outcome = ?, updated_at = ? WHERE id = ? RETURNING id\")\n      .bind(outcome, new Date().toISOString(), id)\n      .first",
+          "lineNumber": 169
+        },
+        {
+          "caller": "finishPowerAction",
+          "callee": "this.db\n      .prepare(\"UPDATE power_actions SET outcome = ?, updated_at = ? WHERE id = ? RETURNING id\")\n      .bind",
+          "lineNumber": 169
+        },
+        {
+          "caller": "finishPowerAction",
+          "callee": "this.db\n      .prepare",
+          "lineNumber": 169
+        },
+        {
+          "caller": "finishPowerAction",
+          "callee": "new Date().toISOString",
+          "lineNumber": 171
+        },
+        {
+          "caller": "claimCredentials",
+          "callee": "this.db\n      .prepare(\n        `UPDATE orders SET username = ?, password_enc = ?, updated_at = ?\n       WHERE id = ? AND password_enc IS NULL AND status = 'ACTIVE' RETURNING *`,\n      )\n      .bind(username, passwordEnc, new Date().toISOString(), id)\n      .first",
+          "lineNumber": 178
+        },
+        {
+          "caller": "claimCredentials",
+          "callee": "this.db\n      .prepare(\n        `UPDATE orders SET username = ?, password_enc = ?, updated_at = ?\n       WHERE id = ? AND password_enc IS NULL AND status = 'ACTIVE' RETURNING *`,\n      )\n      .bind",
+          "lineNumber": 178
+        },
+        {
+          "caller": "claimCredentials",
+          "callee": "this.db\n      .prepare",
+          "lineNumber": 178
+        },
+        {
+          "caller": "claimCredentials",
+          "callee": "new Date().toISOString",
+          "lineNumber": 183
+        },
+        {
+          "caller": "claimCredentialEmail",
+          "callee": "new Date().toISOString",
+          "lineNumber": 190
+        },
+        {
+          "caller": "claimCredentialEmail",
+          "callee": "this.db\n      .prepare(\n        `UPDATE orders\n       SET credentials_email_attempts = credentials_email_attempts + 1,\n           credentials_email_last_attempt_at = ?,\n           updated_at = ?\n       WHERE id = ? AND status = 'ACTIVE' AND credentials_emailed_at IS NULL\n         AND email IS NOT NULL AND password_enc IS NOT NULL\n         AND credentials_email_attempts < ?\n         AND (credentials_email_last_attempt_at IS NULL OR credentials_email_last_attempt_at < ?)\n       RETURNING *`,\n      )\n      .bind(now, now, id, maxAttempts, retryAfter)\n      .first",
+          "lineNumber": 191
+        },
+        {
+          "caller": "claimCredentialEmail",
+          "callee": "this.db\n      .prepare(\n        `UPDATE orders\n       SET credentials_email_attempts = credentials_email_attempts + 1,\n           credentials_email_last_attempt_at = ?,\n           updated_at = ?\n       WHERE id = ? AND status = 'ACTIVE' AND credentials_emailed_at IS NULL\n         AND email IS NOT NULL AND password_enc IS NOT NULL\n         AND credentials_email_attempts < ?\n         AND (credentials_email_last_attempt_at IS NULL OR credentials_email_last_attempt_at < ?)\n       RETURNING *`,\n      )\n      .bind",
+          "lineNumber": 191
+        },
+        {
+          "caller": "claimCredentialEmail",
+          "callee": "this.db\n      .prepare",
+          "lineNumber": 191
+        },
+        {
+          "caller": "markCredentialEmailSent",
+          "callee": "new Date().toISOString",
+          "lineNumber": 208
+        },
+        {
+          "caller": "markCredentialEmailSent",
+          "callee": "this.db\n      .prepare(\n        `UPDATE orders SET credentials_emailed_at = ?, updated_at = ?\n       WHERE id = ? AND credentials_emailed_at IS NULL RETURNING *`,\n      )\n      .bind(now, now, id)\n      .first",
+          "lineNumber": 209
+        },
+        {
+          "caller": "markCredentialEmailSent",
+          "callee": "this.db\n      .prepare(\n        `UPDATE orders SET credentials_emailed_at = ?, updated_at = ?\n       WHERE id = ? AND credentials_emailed_at IS NULL RETURNING *`,\n      )\n      .bind",
+          "lineNumber": 209
+        },
+        {
+          "caller": "markCredentialEmailSent",
+          "callee": "this.db\n      .prepare",
+          "lineNumber": 209
+        },
+        {
+          "caller": "pendingCredentialEmails",
+          "callee": "await this.db\n        .prepare(\n          `SELECT * FROM orders\n         WHERE status = 'ACTIVE' AND credentials_emailed_at IS NULL\n           AND email IS NOT NULL AND password_enc IS NOT NULL\n           AND credentials_email_attempts < ?\n           AND (credentials_email_last_attempt_at IS NULL OR credentials_email_last_attempt_at < ?)\n         ORDER BY updated_at ASC LIMIT ?`,\n        )\n        .bind(maxAttempts, cutoff, limit)\n        .all",
+          "lineNumber": 220
+        },
+        {
+          "caller": "pendingCredentialEmails",
+          "callee": "this.db\n        .prepare(\n          `SELECT * FROM orders\n         WHERE status = 'ACTIVE' AND credentials_emailed_at IS NULL\n           AND email IS NOT NULL AND password_enc IS NOT NULL\n           AND credentials_email_attempts < ?\n           AND (credentials_email_last_attempt_at IS NULL OR credentials_email_last_attempt_at < ?)\n         ORDER BY updated_at ASC LIMIT ?`,\n        )\n        .bind",
+          "lineNumber": 220
+        },
+        {
+          "caller": "pendingCredentialEmails",
+          "callee": "this.db\n        .prepare",
+          "lineNumber": 220
+        },
+        {
+          "caller": "stale",
+          "callee": "await this.db\n        .prepare(\n          \"SELECT * FROM orders WHERE status IN ('PAID','PROVISIONING') AND updated_at < ? ORDER BY updated_at ASC LIMIT ?\",\n        )\n        .bind(cutoff, limit)\n        .all",
+          "lineNumber": 237
+        },
+        {
+          "caller": "stale",
+          "callee": "this.db\n        .prepare(\n          \"SELECT * FROM orders WHERE status IN ('PAID','PROVISIONING') AND updated_at < ? ORDER BY updated_at ASC LIMIT ?\",\n        )\n        .bind",
+          "lineNumber": 237
+        },
+        {
+          "caller": "stale",
+          "callee": "this.db\n        .prepare",
+          "lineNumber": 237
+        },
+        {
+          "caller": "recent",
+          "callee": "await this.db\n        .prepare(\"SELECT * FROM orders ORDER BY id DESC LIMIT ?\")\n        .bind(limit)\n        .all",
+          "lineNumber": 248
+        },
+        {
+          "caller": "recent",
+          "callee": "this.db\n        .prepare(\"SELECT * FROM orders ORDER BY id DESC LIMIT ?\")\n        .bind",
+          "lineNumber": 248
+        },
+        {
+          "caller": "recent",
+          "callee": "this.db\n        .prepare",
+          "lineNumber": 248
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/lib/storage/schema.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 60,
+      "nonEmptyLines": 60,
+      "exports": [
+        {
+          "name": "SCHEMA",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/storage/types.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 48,
+      "nonEmptyLines": 45,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/workflows/provision.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 34,
+      "nonEmptyLines": 31,
+      "classes": [
+        {
+          "name": "ProvisionWorkflow",
+          "startLine": 19,
+          "endLine": 34,
+          "methods": [
+            "run"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ProvisionWorkflow",
+          "line": 19,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "run",
+          "callee": "setAlertBackgroundScheduler",
+          "lineNumber": 23
+        },
+        {
+          "caller": "run",
+          "callee": "ctx.waitUntil",
+          "lineNumber": 23
+        },
+        {
+          "caller": "run",
+          "callee": "runProvisionFlow",
+          "lineNumber": 25
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "tests/integration/cloudflare.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 792,
+      "nonEmptyLines": 746,
+      "functions": [
+        {
+          "name": "options",
+          "startLine": 53,
+          "endLine": 144,
+          "params": []
+        },
+        {
+          "name": "sql",
+          "startLine": 146,
+          "endLine": 153,
+          "params": [
+            "statement",
+            "values",
+            "method"
+          ]
+        },
+        {
+          "name": "httpDatabase",
+          "startLine": 155,
+          "endLine": 174,
+          "params": []
+        },
+        {
+          "name": "makeOrder",
+          "startLine": 176,
+          "endLine": 184,
+          "params": []
+        },
+        {
+          "name": "signedProvider",
+          "startLine": 186,
+          "endLine": 192,
+          "params": [
+            "body",
+            "timestamp"
+          ]
+        },
+        {
+          "name": "signedZeno",
+          "startLine": 194,
+          "endLine": 204,
+          "params": [
+            "body",
+            "id",
+            "timestamp"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "options",
+          "callee": "resolve",
+          "lineNumber": 56
+        },
+        {
+          "caller": "options",
+          "callee": "readdirSync(buildRoot, { recursive: true })\n      .map(String)\n      .filter(\n        (p) =>\n          p !== \"worker-fixture.js\" &&\n          /\\.(mjs|cjs|js|wasm)$/.test(p) &&\n          statSync(resolve(buildRoot, p)).isFile(),\n      )\n      .map",
+          "lineNumber": 57
+        },
+        {
+          "caller": "options",
+          "callee": "readdirSync(buildRoot, { recursive: true })\n      .map(String)\n      .filter",
+          "lineNumber": 57
+        },
+        {
+          "caller": "options",
+          "callee": "readdirSync(buildRoot, { recursive: true })\n      .map",
+          "lineNumber": 57
+        },
+        {
+          "caller": "options",
+          "callee": "readdirSync",
+          "lineNumber": 57
+        },
+        {
+          "caller": "options",
+          "callee": "/\\.(mjs|cjs|js|wasm)$/.test",
+          "lineNumber": 62
+        },
+        {
+          "caller": "options",
+          "callee": "statSync(resolve(buildRoot, p)).isFile",
+          "lineNumber": 63
+        },
+        {
+          "caller": "options",
+          "callee": "statSync",
+          "lineNumber": 63
+        },
+        {
+          "caller": "options",
+          "callee": "resolve",
+          "lineNumber": 63
+        },
+        {
+          "caller": "options",
+          "callee": "p.endsWith",
+          "lineNumber": 66
+        },
+        {
+          "caller": "options",
+          "callee": "p.endsWith",
+          "lineNumber": 68
+        },
+        {
+          "caller": "options",
+          "callee": "resolve",
+          "lineNumber": 71
+        },
+        {
+          "caller": "options",
+          "callee": "resolve",
+          "lineNumber": 77
+        },
+        {
+          "caller": "options",
+          "callee": "resolve",
+          "lineNumber": 81
+        },
+        {
+          "caller": "options",
+          "callee": "externalCalls.push",
+          "lineNumber": 96
+        },
+        {
+          "caller": "options",
+          "callee": "url.pathname.endsWith",
+          "lineNumber": 98
+        },
+        {
+          "caller": "options",
+          "callee": "Response.json",
+          "lineNumber": 98
+        },
+        {
+          "caller": "options",
+          "callee": "url.pathname.endsWith",
+          "lineNumber": 99
+        },
+        {
+          "caller": "options",
+          "callee": "assert.equal",
+          "lineNumber": 100
+        },
+        {
+          "caller": "options",
+          "callee": "request.json",
+          "lineNumber": 100
+        },
+        {
+          "caller": "options",
+          "callee": "Response.json",
+          "lineNumber": 101
+        },
+        {
+          "caller": "options",
+          "callee": "url.pathname.endsWith",
+          "lineNumber": 105
+        },
+        {
+          "caller": "options",
+          "callee": "request.json",
+          "lineNumber": 106
+        },
+        {
+          "caller": "options",
+          "callee": "assert.ok",
+          "lineNumber": 107
+        },
+        {
+          "caller": "options",
+          "callee": "[\"start\", \"reboot\", \"shutdown\", \"stop\"].includes",
+          "lineNumber": 107
+        },
+        {
+          "caller": "options",
+          "callee": "Response.json",
+          "lineNumber": 108
+        },
+        {
+          "caller": "options",
+          "callee": "url.pathname.endsWith",
+          "lineNumber": 110
+        },
+        {
+          "caller": "options",
+          "callee": "Response.json",
+          "lineNumber": 111
+        },
+        {
+          "caller": "options",
+          "callee": "url.pathname.endsWith",
+          "lineNumber": 119
+        },
+        {
+          "caller": "options",
+          "callee": "Response.json",
+          "lineNumber": 120
+        },
+        {
+          "caller": "options",
+          "callee": "url.pathname.endsWith",
+          "lineNumber": 127
+        },
+        {
+          "caller": "options",
+          "callee": "Response.json",
+          "lineNumber": 128
+        },
+        {
+          "caller": "options",
+          "callee": "url.pathname.endsWith",
+          "lineNumber": 132
+        },
+        {
+          "caller": "options",
+          "callee": "Response.json",
+          "lineNumber": 133
+        },
+        {
+          "caller": "sql",
+          "callee": "mf.dispatchFetch",
+          "lineNumber": 147
+        },
+        {
+          "caller": "sql",
+          "callee": "JSON.stringify",
+          "lineNumber": 149
+        },
+        {
+          "caller": "sql",
+          "callee": "assert.equal",
+          "lineNumber": 151
+        },
+        {
+          "caller": "sql",
+          "callee": "response.clone().text",
+          "lineNumber": 151
+        },
+        {
+          "caller": "sql",
+          "callee": "response.clone",
+          "lineNumber": 151
+        },
+        {
+          "caller": "sql",
+          "callee": "response.json",
+          "lineNumber": 152
+        },
+        {
+          "caller": "first",
+          "callee": "sql",
+          "lineNumber": 165
+        },
+        {
+          "caller": "all",
+          "callee": "sql",
+          "lineNumber": 168
+        },
+        {
+          "caller": "makeOrder",
+          "callee": "repo.create",
+          "lineNumber": 177
+        },
+        {
+          "caller": "makeOrder",
+          "callee": "repo.update",
+          "lineNumber": 183
+        },
+        {
+          "caller": "signedProvider",
+          "callee": "String",
+          "lineNumber": 186
+        },
+        {
+          "caller": "signedProvider",
+          "callee": "Math.floor",
+          "lineNumber": 186
+        },
+        {
+          "caller": "signedProvider",
+          "callee": "Date.now",
+          "lineNumber": 186
+        },
+        {
+          "caller": "signedProvider",
+          "callee": "createHmac(\"sha256\", providerSecret).update(`${timestamp}.${body}`).digest",
+          "lineNumber": 190
+        },
+        {
+          "caller": "signedProvider",
+          "callee": "createHmac(\"sha256\", providerSecret).update",
+          "lineNumber": 190
+        },
+        {
+          "caller": "signedProvider",
+          "callee": "createHmac",
+          "lineNumber": 190
+        },
+        {
+          "caller": "signedZeno",
+          "callee": "String",
+          "lineNumber": 194
+        },
+        {
+          "caller": "signedZeno",
+          "callee": "Math.floor",
+          "lineNumber": 194
+        },
+        {
+          "caller": "signedZeno",
+          "callee": "Date.now",
+          "lineNumber": 194
+        },
+        {
+          "caller": "signedZeno",
+          "callee": "createHmac(\"sha256\", Buffer.from(zenoSigningKey))\n        .update(`${id}.${timestamp}.${body}`)\n        .digest",
+          "lineNumber": 200
+        },
+        {
+          "caller": "signedZeno",
+          "callee": "createHmac(\"sha256\", Buffer.from(zenoSigningKey))\n        .update",
+          "lineNumber": 200
+        },
+        {
+          "caller": "signedZeno",
+          "callee": "createHmac",
+          "lineNumber": 200
+        },
+        {
+          "caller": "signedZeno",
+          "callee": "Buffer.from",
+          "lineNumber": 200
+        },
+        {
+          "caller": "supplierGets",
+          "callee": "externalCalls.filter",
+          "lineNumber": 414
+        },
+        {
+          "caller": "supplierActionPosts",
+          "callee": "externalCalls.filter",
+          "lineNumber": 449
+        },
+        {
+          "caller": "create",
+          "callee": "assert.equal",
+          "lineNumber": 495
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 0,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/api-retries.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 155,
+      "nonEmptyLines": 147,
+      "functions": [
+        {
+          "name": "entry",
+          "startLine": 45,
+          "endLine": 64,
+          "params": [
+            "label"
+          ]
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/checkout.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 418,
+      "nonEmptyLines": 388,
+      "functions": [
+        {
+          "name": "stubGateway",
+          "startLine": 48,
+          "endLine": 120,
+          "params": [
+            "options"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "stubGateway",
+          "callee": "String",
+          "lineNumber": 57
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "url.includes",
+          "lineNumber": 58
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "Response.json",
+          "lineNumber": 60
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "url.includes",
+          "lineNumber": 73
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "(init?.method ?? \"GET\").toUpperCase",
+          "lineNumber": 74
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "url.endsWith",
+          "lineNumber": 75
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "capacityQuotes.push",
+          "lineNumber": 77
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "JSON.parse",
+          "lineNumber": 78
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "String",
+          "lineNumber": 78
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "repo.recent",
+          "lineNumber": 80
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "Response.json",
+          "lineNumber": 82
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "Response.json",
+          "lineNumber": 87
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "url.includes",
+          "lineNumber": 89
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "String",
+          "lineNumber": 90
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "params.get",
+          "lineNumber": 91
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "Response.json",
+          "lineNumber": 92
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "url.includes",
+          "lineNumber": 97
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "Response.json",
+          "lineNumber": 98
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "url.includes",
+          "lineNumber": 100
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "JSON.parse",
+          "lineNumber": 101
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "String",
+          "lineNumber": 101
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "zenoCalls.push",
+          "lineNumber": 102
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "Number",
+          "lineNumber": 103
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "Boolean",
+          "lineNumber": 104
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "repo.byId",
+          "lineNumber": 104
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "Response.json",
+          "lineNumber": 106
+        },
+        {
+          "caller": "stubGateway",
+          "callee": "String",
+          "lineNumber": 108
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/email.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 240,
+      "nonEmptyLines": 219,
+      "functions": [
+        {
+          "name": "activeOrder",
+          "startLine": 23,
+          "endLine": 37,
+          "params": [
+            "email"
+          ]
+        },
+        {
+          "name": "configured",
+          "startLine": 39,
+          "endLine": 51,
+          "params": [
+            "sent"
+          ]
+        },
+        {
+          "name": "captureAlerts",
+          "startLine": 53,
+          "endLine": 80,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "activeOrder",
+          "callee": "repo.create",
+          "lineNumber": 24
+        },
+        {
+          "caller": "activeOrder",
+          "callee": "repo.update",
+          "lineNumber": 33
+        },
+        {
+          "caller": "activeOrder",
+          "callee": "repo.claimCredentials",
+          "lineNumber": 34
+        },
+        {
+          "caller": "activeOrder",
+          "callee": "encryptSecret",
+          "lineNumber": 34
+        },
+        {
+          "caller": "activeOrder",
+          "callee": "assert.ok",
+          "lineNumber": 35
+        },
+        {
+          "caller": "configured",
+          "callee": "sent.push",
+          "lineNumber": 43
+        },
+        {
+          "caller": "capture",
+          "callee": "JSON.parse",
+          "lineNumber": 62
+        },
+        {
+          "caller": "capture",
+          "callee": "entries.push",
+          "lineNumber": 63
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/monitoring-wiring.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 143,
+      "nonEmptyLines": 135,
+      "functions": [
+        {
+          "name": "captureConsole",
+          "startLine": 10,
+          "endLine": 27,
+          "params": []
+        },
+        {
+          "name": "operationalAlerts",
+          "startLine": 29,
+          "endLine": 46,
+          "params": [
+            "lines"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "captureConsole",
+          "callee": "lines.push",
+          "lineNumber": 15
+        },
+        {
+          "caller": "captureConsole",
+          "callee": "args.map((value) => String(value)).join",
+          "lineNumber": 15
+        },
+        {
+          "caller": "captureConsole",
+          "callee": "args.map",
+          "lineNumber": 15
+        },
+        {
+          "caller": "captureConsole",
+          "callee": "String",
+          "lineNumber": 15
+        },
+        {
+          "caller": "captureConsole",
+          "callee": "lines.push",
+          "lineNumber": 18
+        },
+        {
+          "caller": "captureConsole",
+          "callee": "args.map((value) => String(value)).join",
+          "lineNumber": 18
+        },
+        {
+          "caller": "captureConsole",
+          "callee": "args.map",
+          "lineNumber": 18
+        },
+        {
+          "caller": "captureConsole",
+          "callee": "String",
+          "lineNumber": 18
+        },
+        {
+          "caller": "operationalAlerts",
+          "callee": "lines\n    .map((line) => {\n      try {\n        return JSON.parse(line) as {\n          event?: string;\n          code?: string;\n          severity?: string;\n          context?: unknown;\n        };\n      } catch {\n        return null;\n      }\n    })\n    .filter",
+          "lineNumber": 30
+        },
+        {
+          "caller": "operationalAlerts",
+          "callee": "lines\n    .map",
+          "lineNumber": 30
+        },
+        {
+          "caller": "operationalAlerts",
+          "callee": "JSON.parse",
+          "lineNumber": 33
+        },
+        {
+          "caller": "operationalAlerts",
+          "callee": "Boolean",
+          "lineNumber": 44
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/node-driver.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 112,
+      "nonEmptyLines": 107,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/provision-workflow.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 314,
+      "nonEmptyLines": 289,
+      "functions": [
+        {
+          "name": "immediateStep",
+          "startLine": 24,
+          "endLine": 33,
+          "params": []
+        },
+        {
+          "name": "server",
+          "startLine": 35,
+          "endLine": 54,
+          "params": [
+            "status",
+            "ip"
+          ]
+        },
+        {
+          "name": "paidOrder",
+          "startLine": 56,
+          "endLine": 67,
+          "params": [
+            "email"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "do",
+          "callee": "args.find",
+          "lineNumber": 27
+        },
+        {
+          "caller": "do",
+          "callee": "callback",
+          "lineNumber": 28
+        },
+        {
+          "caller": "paidOrder",
+          "callee": "repo.create",
+          "lineNumber": 57
+        },
+        {
+          "caller": "paidOrder",
+          "callee": "repo.update",
+          "lineNumber": 66
+        },
+        {
+          "caller": "do",
+          "callee": "args.find",
+          "lineNumber": 281
+        },
+        {
+          "caller": "do",
+          "callee": "configs.push",
+          "lineNumber": 283
+        },
+        {
+          "caller": "do",
+          "callee": "String",
+          "lineNumber": 283
+        },
+        {
+          "caller": "do",
+          "callee": "callback",
+          "lineNumber": 285
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/reconcile.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 253,
+      "nonEmptyLines": 223,
+      "functions": [
+        {
+          "name": "server",
+          "startLine": 20,
+          "endLine": 39,
+          "params": [
+            "status"
+          ]
+        },
+        {
+          "name": "backdate",
+          "startLine": 41,
+          "endLine": 47,
+          "params": [
+            "id",
+            "minutes"
+          ]
+        },
+        {
+          "name": "makeOrder",
+          "startLine": 49,
+          "endLine": 62,
+          "params": [
+            "status",
+            "serviceId"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "backdate",
+          "callee": "getDatabase",
+          "lineNumber": 42
+        },
+        {
+          "caller": "backdate",
+          "callee": "db\n    .prepare(\"UPDATE orders SET updated_at = ? WHERE id = ?\")\n    .bind(new Date(Date.now() - minutes * 60_000).toISOString(), id)\n    .all",
+          "lineNumber": 43
+        },
+        {
+          "caller": "backdate",
+          "callee": "db\n    .prepare(\"UPDATE orders SET updated_at = ? WHERE id = ?\")\n    .bind",
+          "lineNumber": 43
+        },
+        {
+          "caller": "backdate",
+          "callee": "db\n    .prepare",
+          "lineNumber": 43
+        },
+        {
+          "caller": "backdate",
+          "callee": "new Date(Date.now() - minutes * 60_000).toISOString",
+          "lineNumber": 45
+        },
+        {
+          "caller": "backdate",
+          "callee": "Date.now",
+          "lineNumber": 45
+        },
+        {
+          "caller": "makeOrder",
+          "callee": "repo.create",
+          "lineNumber": 50
+        },
+        {
+          "caller": "makeOrder",
+          "callee": "repo.update",
+          "lineNumber": 58
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    }
+  ]
+}

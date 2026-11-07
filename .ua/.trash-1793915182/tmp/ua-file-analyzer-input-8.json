@@ -1,0 +1,33 @@
+{
+  "projectRoot": "/home/runner/workspace",
+  "batchFiles": [
+    {
+      "path": "scripts/export-orders-cli.ts",
+      "language": "typescript",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/export-orders.ts",
+      "language": "typescript",
+      "sizeLines": 99,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/legacy-storage.test.ts",
+      "language": "typescript",
+      "sizeLines": 58,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "scripts/export-orders-cli.ts": [
+      "scripts/export-orders.ts"
+    ],
+    "scripts/export-orders.ts": [],
+    "tests/unit/legacy-storage.test.ts": [
+      "scripts/export-orders.ts",
+      "src/lib/database.ts"
+    ]
+  }
+}

@@ -1,0 +1,2351 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 31,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 31,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 31,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/app/(legal)/acceptable-use/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 92,
+      "nonEmptyLines": 84,
+      "functions": [
+        {
+          "name": "AcceptableUsePage",
+          "startLine": 10,
+          "endLine": 92,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "AcceptableUsePage",
+          "line": 10,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(legal)/layout.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 25,
+      "nonEmptyLines": 23,
+      "functions": [
+        {
+          "name": "LegalLayout",
+          "startLine": 4,
+          "endLine": 25,
+          "params": [
+            "{ children }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "LegalLayout",
+          "line": 4,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "LegalLayout",
+          "callee": "LEGAL_LINKS.map",
+          "lineNumber": 16
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(legal)/privacy/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 177,
+      "nonEmptyLines": 161,
+      "functions": [
+        {
+          "name": "PrivacyPage",
+          "startLine": 11,
+          "endLine": 177,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "PrivacyPage",
+          "line": 11,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(legal)/refund/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 122,
+      "nonEmptyLines": 111,
+      "functions": [
+        {
+          "name": "RefundPage",
+          "startLine": 10,
+          "endLine": 122,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "RefundPage",
+          "line": 10,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(legal)/terms/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 136,
+      "nonEmptyLines": 120,
+      "functions": [
+        {
+          "name": "TermsPage",
+          "startLine": 11,
+          "endLine": 136,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "TermsPage",
+          "line": 11,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/anonymous-vps/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 83,
+      "nonEmptyLines": 74,
+      "functions": [
+        {
+          "name": "AnonymousVpsPage",
+          "startLine": 26,
+          "endLine": 83,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "dynamic",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "metadata",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "AnonymousVpsPage",
+          "line": 26,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "AnonymousVpsPage",
+          "callee": "loadShopCatalog",
+          "lineNumber": 31
+        },
+        {
+          "caller": "AnonymousVpsPage",
+          "callee": "console.error",
+          "lineNumber": 34
+        },
+        {
+          "caller": "AnonymousVpsPage",
+          "callee": "JSON.stringify",
+          "lineNumber": 35
+        },
+        {
+          "caller": "AnonymousVpsPage",
+          "callee": "checkoutEnabled",
+          "lineNumber": 42
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 3,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/catalog/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 51,
+      "nonEmptyLines": 49,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 9,
+          "endLine": 51,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "runtime",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "dynamic",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "GET",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "loadShopCatalog",
+          "lineNumber": 11
+        },
+        {
+          "caller": "GET",
+          "callee": "NextResponse.json",
+          "lineNumber": 12
+        },
+        {
+          "caller": "GET",
+          "callee": "plans.map",
+          "lineNumber": 13
+        },
+        {
+          "caller": "GET",
+          "callee": "raiseAlert",
+          "lineNumber": 31
+        },
+        {
+          "caller": "GET",
+          "callee": "console.error",
+          "lineNumber": 37
+        },
+        {
+          "caller": "GET",
+          "callee": "JSON.stringify",
+          "lineNumber": 38
+        },
+        {
+          "caller": "GET",
+          "callee": "NextResponse.json",
+          "lineNumber": 43
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 3,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 41,
+      "nonEmptyLines": 36,
+      "functions": [
+        {
+          "name": "RootLayout",
+          "startLine": 31,
+          "endLine": 41,
+          "params": [
+            "{ children }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "viewport",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "RootLayout",
+          "line": 31,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "RootLayout",
+          "callee": "checkoutEnabled",
+          "lineNumber": 35
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 3,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/order/[token]/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 12,
+      "nonEmptyLines": 10,
+      "functions": [
+        {
+          "name": "OrderPage",
+          "startLine": 9,
+          "endLine": 12,
+          "params": [
+            "{ params }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "OrderPage",
+          "line": 9,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 51,
+      "nonEmptyLines": 44,
+      "functions": [
+        {
+          "name": "HomePage",
+          "startLine": 13,
+          "endLine": 51,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "dynamic",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "HomePage",
+          "line": 13,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "HomePage",
+          "callee": "loadShopCatalog",
+          "lineNumber": 18
+        },
+        {
+          "caller": "HomePage",
+          "callee": "console.error",
+          "lineNumber": 21
+        },
+        {
+          "caller": "HomePage",
+          "callee": "JSON.stringify",
+          "lineNumber": 22
+        },
+        {
+          "caller": "HomePage",
+          "callee": "checkoutEnabled",
+          "lineNumber": 29
+        }
+      ],
+      "metrics": {
+        "importCount": 9,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/CatalogueSection.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 58,
+      "nonEmptyLines": 55,
+      "functions": [
+        {
+          "name": "CatalogueSection",
+          "startLine": 16,
+          "endLine": 58,
+          "params": [
+            "{\n  index,\n  heading,\n  intro,\n  shop,\n  catalogueError,\n  checkoutOpen,\n  reloadHref = \"/\",\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CatalogueSection",
+          "line": 16,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "CatalogueSection",
+          "callee": "process.env.TURNSTILE_SITE_KEY?.trim",
+          "lineNumber": 52
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/Emblem.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 41,
+      "nonEmptyLines": 41,
+      "functions": [
+        {
+          "name": "Emblem",
+          "startLine": 1,
+          "endLine": 41,
+          "params": [
+            "{ className, title }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Emblem",
+          "line": 1,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/Faq.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 72,
+      "nonEmptyLines": 67,
+      "functions": [
+        {
+          "name": "Faq",
+          "startLine": 15,
+          "endLine": 72,
+          "params": [
+            "{ variant = \"home\", index, id = \"faq\", heading, intro }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Faq",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Faq",
+          "callee": "useState",
+          "lineNumber": 16
+        },
+        {
+          "caller": "Faq",
+          "callee": "items.map",
+          "lineNumber": 37
+        },
+        {
+          "caller": "Faq",
+          "callee": "setOpen",
+          "lineNumber": 49
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/FinalCta.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 18,
+      "functions": [
+        {
+          "name": "FinalCta",
+          "startLine": 1,
+          "endLine": 18,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "FinalCta",
+          "line": 1,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/Hero.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 88,
+      "nonEmptyLines": 83,
+      "functions": [
+        {
+          "name": "terminalPlan",
+          "startLine": 7,
+          "endLine": 18,
+          "params": [
+            "plan"
+          ]
+        },
+        {
+          "name": "Hero",
+          "startLine": 40,
+          "endLine": 88,
+          "params": [
+            "{\n  plan,\n  checkoutOpen,\n  kicker = \"WINDOWS RDP · LINUX VPS · NO KYC\",\n  title = (\n    <>\n      A remote desktop <span className=\"accent-line\">without the wait.</span>\n    </>\n  ),\n  lede = \"Full administrator access on Windows and Linux servers. No ID, no account: pay in USD crypto and connect when provisioning finishes.\",\n  primaryHref = \"#catalogue\",\n  primaryLabel = \"DEPLOY A SERVER\",\n  secondaryHref = \"/anonymous-vps\",\n  secondaryLabel = \"WHY ANONYMOUS\",\n  stats = DEFAULT_STATS,\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Hero",
+          "line": 40,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "terminalPlan",
+          "callee": "regionName",
+          "lineNumber": 11
+        },
+        {
+          "caller": "terminalPlan",
+          "callee": "Math.round",
+          "lineNumber": 13
+        },
+        {
+          "caller": "terminalPlan",
+          "callee": "formatUsd",
+          "lineNumber": 15
+        },
+        {
+          "caller": "Hero",
+          "callee": "stats.map",
+          "lineNumber": 71
+        },
+        {
+          "caller": "Hero",
+          "callee": "terminalPlan",
+          "lineNumber": 84
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/HowItWorks.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 56,
+      "nonEmptyLines": 53,
+      "functions": [
+        {
+          "name": "HowItWorks",
+          "startLine": 30,
+          "endLine": 56,
+          "params": [
+            "{ index = \"02\" }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "HowItWorks",
+          "line": 30,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "HowItWorks",
+          "callee": "STEPS.map",
+          "lineNumber": 45
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/LegalContact.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 7,
+      "functions": [
+        {
+          "name": "LegalContact",
+          "startLine": 3,
+          "endLine": 9,
+          "params": [
+            "{ kind = \"contact\" }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "LegalContact",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "LegalContact",
+          "callee": "mailto",
+          "lineNumber": 5
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/OrderConsole.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 385,
+      "nonEmptyLines": 347,
+      "functions": [
+        {
+          "name": "isRunning",
+          "startLine": 65,
+          "endLine": 67,
+          "params": [
+            "power"
+          ]
+        },
+        {
+          "name": "isStopped",
+          "startLine": 69,
+          "endLine": 71,
+          "params": [
+            "power"
+          ]
+        },
+        {
+          "name": "isTransitioning",
+          "startLine": 73,
+          "endLine": 75,
+          "params": [
+            "power"
+          ]
+        },
+        {
+          "name": "actionLabel",
+          "startLine": 77,
+          "endLine": 79,
+          "params": [
+            "action"
+          ]
+        },
+        {
+          "name": "OrderConsole",
+          "startLine": 81,
+          "endLine": 385,
+          "params": [
+            "{ token }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "OrderConsole",
+          "line": 81,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "isRunning",
+          "callee": "/^(running|on)$/i.test",
+          "lineNumber": 66
+        },
+        {
+          "caller": "isStopped",
+          "callee": "/^(stopped|off|powered_off)$/i.test",
+          "lineNumber": 70
+        },
+        {
+          "caller": "isTransitioning",
+          "callee": "/^(starting|stopping|rebooting|restarting|shutting_down)$/i.test",
+          "lineNumber": 74
+        },
+        {
+          "caller": "actionLabel",
+          "callee": "POWER_ACTIONS.find",
+          "lineNumber": 78
+        },
+        {
+          "caller": "actionLabel",
+          "callee": "action.toUpperCase",
+          "lineNumber": 78
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "useState",
+          "lineNumber": 82
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "useState",
+          "lineNumber": 83
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "useState",
+          "lineNumber": 84
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "useState",
+          "lineNumber": 85
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "useState",
+          "lineNumber": 86
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "useState",
+          "lineNumber": 87
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "useCallback",
+          "lineNumber": 92
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "fetch",
+          "lineNumber": 93
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "encodeURIComponent",
+          "lineNumber": 93
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "setMissing",
+          "lineNumber": 97
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "response.json",
+          "lineNumber": 100
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "setOrder",
+          "lineNumber": 101
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "useEffect",
+          "lineNumber": 104
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "load",
+          "lineNumber": 105
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "useEffect",
+          "lineNumber": 108
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "POLLABLE.has",
+          "lineNumber": 110
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "isTransitioning",
+          "lineNumber": 110
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "setInterval",
+          "lineNumber": 111
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "load",
+          "lineNumber": 111
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "clearInterval",
+          "lineNumber": 112
+        },
+        {
+          "caller": "copy",
+          "callee": "navigator.clipboard.writeText",
+          "lineNumber": 117
+        },
+        {
+          "caller": "copy",
+          "callee": "setCopied",
+          "lineNumber": 118
+        },
+        {
+          "caller": "copy",
+          "callee": "setTimeout",
+          "lineNumber": 119
+        },
+        {
+          "caller": "copy",
+          "callee": "setCopied",
+          "lineNumber": 119
+        },
+        {
+          "caller": "copy",
+          "callee": "setCopied",
+          "lineNumber": 121
+        },
+        {
+          "caller": "runAction",
+          "callee": "setPendingAction",
+          "lineNumber": 126
+        },
+        {
+          "caller": "runAction",
+          "callee": "setConfirming",
+          "lineNumber": 127
+        },
+        {
+          "caller": "runAction",
+          "callee": "setActionMessage",
+          "lineNumber": 128
+        },
+        {
+          "caller": "runAction",
+          "callee": "fetch",
+          "lineNumber": 131
+        },
+        {
+          "caller": "runAction",
+          "callee": "encodeURIComponent",
+          "lineNumber": 131
+        },
+        {
+          "caller": "runAction",
+          "callee": "JSON.stringify",
+          "lineNumber": 134
+        },
+        {
+          "caller": "runAction",
+          "callee": "response.json().catch",
+          "lineNumber": 136
+        },
+        {
+          "caller": "runAction",
+          "callee": "response.json",
+          "lineNumber": 136
+        },
+        {
+          "caller": "runAction",
+          "callee": "setActionMessage",
+          "lineNumber": 142
+        },
+        {
+          "caller": "runAction",
+          "callee": "load",
+          "lineNumber": 146
+        },
+        {
+          "caller": "runAction",
+          "callee": "setOrder",
+          "lineNumber": 150
+        },
+        {
+          "caller": "runAction",
+          "callee": "setActionMessage",
+          "lineNumber": 151
+        },
+        {
+          "caller": "runAction",
+          "callee": "actionLabel",
+          "lineNumber": 153
+        },
+        {
+          "caller": "runAction",
+          "callee": "window.setTimeout",
+          "lineNumber": 155
+        },
+        {
+          "caller": "runAction",
+          "callee": "load",
+          "lineNumber": 155
+        },
+        {
+          "caller": "runAction",
+          "callee": "setActionMessage",
+          "lineNumber": 157
+        },
+        {
+          "caller": "runAction",
+          "callee": "setPendingAction",
+          "lineNumber": 162
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "[\"PAID\", \"PROVISIONING\", \"ACTIVE\"].indexOf",
+          "lineNumber": 193
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "POLLABLE.has",
+          "lineNumber": 194
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "isTransitioning",
+          "lineNumber": 195
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "[\"PAID\", \"PROVISIONING\", \"ACTIVE\"].map",
+          "lineNumber": 215
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "formatMoney",
+          "lineNumber": 244
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "order.power?.toUpperCase",
+          "lineNumber": 255
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "POWER_ACTIONS.map",
+          "lineNumber": 260
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "setConfirming",
+          "lineNumber": 266
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "runAction",
+          "lineNumber": 266
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "isRunning",
+          "lineNumber": 271
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "isStopped",
+          "lineNumber": 271
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "load",
+          "lineNumber": 280
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "POWER_ACTIONS.find",
+          "lineNumber": 289
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "runAction",
+          "lineNumber": 294
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "setConfirming",
+          "lineNumber": 302
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "copy",
+          "lineNumber": 335
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "copy",
+          "lineNumber": 348
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "copy",
+          "lineNumber": 361
+        },
+        {
+          "caller": "OrderConsole",
+          "callee": "LEGAL_LINKS.map",
+          "lineNumber": 377
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/PlansConsole.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 353,
+      "nonEmptyLines": 325,
+      "functions": [
+        {
+          "name": "turnstileApi",
+          "startLine": 30,
+          "endLine": 33,
+          "params": []
+        },
+        {
+          "name": "cycleLabel",
+          "startLine": 37,
+          "endLine": 42,
+          "params": [
+            "cycle"
+          ]
+        },
+        {
+          "name": "PlansConsole",
+          "startLine": 44,
+          "endLine": 353,
+          "params": [
+            "{ plans, osTemplates, turnstileSiteKey, checkoutAvailable }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "PlansConsole",
+          "line": 44,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "PlansConsole",
+          "callee": "useState",
+          "lineNumber": 45
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "useState",
+          "lineNumber": 46
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "useState",
+          "lineNumber": 47
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "useState",
+          "lineNumber": 48
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "useState",
+          "lineNumber": 49
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "useState",
+          "lineNumber": 50
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "useState",
+          "lineNumber": 51
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "useEffect",
+          "lineNumber": 53
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "document.getElementById",
+          "lineNumber": 56
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "document.createElement",
+          "lineNumber": 57
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "document.head.appendChild",
+          "lineNumber": 62
+        },
+        {
+          "caller": "startCheckout",
+          "callee": "email.trim",
+          "lineNumber": 67
+        },
+        {
+          "caller": "startCheckout",
+          "callee": "setStatus",
+          "lineNumber": 68
+        },
+        {
+          "caller": "startCheckout",
+          "callee": "turnstileApi()?.getResponse",
+          "lineNumber": 72
+        },
+        {
+          "caller": "startCheckout",
+          "callee": "turnstileApi",
+          "lineNumber": 72
+        },
+        {
+          "caller": "startCheckout",
+          "callee": "setStatus",
+          "lineNumber": 74
+        },
+        {
+          "caller": "startCheckout",
+          "callee": "setBusySku",
+          "lineNumber": 78
+        },
+        {
+          "caller": "startCheckout",
+          "callee": "setStatus",
+          "lineNumber": 79
+        },
+        {
+          "caller": "startCheckout",
+          "callee": "fetch",
+          "lineNumber": 81
+        },
+        {
+          "caller": "startCheckout",
+          "callee": "JSON.stringify",
+          "lineNumber": 84
+        },
+        {
+          "caller": "startCheckout",
+          "callee": "email.trim",
+          "lineNumber": 88
+        },
+        {
+          "caller": "startCheckout",
+          "callee": "response.json().catch",
+          "lineNumber": 92
+        },
+        {
+          "caller": "startCheckout",
+          "callee": "response.json",
+          "lineNumber": 92
+        },
+        {
+          "caller": "startCheckout",
+          "callee": "turnstileApi()?.reset",
+          "lineNumber": 98
+        },
+        {
+          "caller": "startCheckout",
+          "callee": "turnstileApi",
+          "lineNumber": 98
+        },
+        {
+          "caller": "startCheckout",
+          "callee": "window.location.assign",
+          "lineNumber": 101
+        },
+        {
+          "caller": "startCheckout",
+          "callee": "setStatus",
+          "lineNumber": 103
+        },
+        {
+          "caller": "startCheckout",
+          "callee": "setBusySku",
+          "lineNumber": 104
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "useMemo",
+          "lineNumber": 108
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "osTemplates.find",
+          "lineNumber": 109
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "selectedOs?.family?.toUpperCase",
+          "lineNumber": 110
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "plans.filter",
+          "lineNumber": 111
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "plans.filter",
+          "lineNumber": 112
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "useMemo",
+          "lineNumber": 116
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "[...new Set(familyPlans.map((plan) => plan.region))].sort",
+          "lineNumber": 117
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "familyPlans.map",
+          "lineNumber": 117
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "locations.includes",
+          "lineNumber": 122
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "useMemo",
+          "lineNumber": 126
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "[\n        ...new Set(\n          familyPlans.filter((plan) => plan.region === activeLocation).map((plan) => plan.tier),\n        ),\n      ].sort",
+          "lineNumber": 128
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "familyPlans.filter((plan) => plan.region === activeLocation).map",
+          "lineNumber": 130
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "familyPlans.filter",
+          "lineNumber": 130
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "tiers.includes",
+          "lineNumber": 137
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "useMemo",
+          "lineNumber": 141
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "familyPlans.filter",
+          "lineNumber": 143
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "locations.map",
+          "lineNumber": 162
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "regionName",
+          "lineNumber": 168
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "setSelectedLocation",
+          "lineNumber": 169
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "regionCode",
+          "lineNumber": 171
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "tiers.map",
+          "lineNumber": 182
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "tierName",
+          "lineNumber": 188
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "setSelectedPerformance",
+          "lineNumber": 189
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "tierCode",
+          "lineNumber": 191
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "CYCLES.map",
+          "lineNumber": 201
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "setCycle",
+          "lineNumber": 207
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "cycleLabel",
+          "lineNumber": 209
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "setOs",
+          "lineNumber": 220
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "osTemplates.map",
+          "lineNumber": 224
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "setEmail",
+          "lineNumber": 242
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "LEGAL_LINKS.map",
+          "lineNumber": 255
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "regionName",
+          "lineNumber": 280
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "tierName",
+          "lineNumber": 280
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "regionName",
+          "lineNumber": 289
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "tierName",
+          "lineNumber": 289
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "visiblePlans.map",
+          "lineNumber": 303
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "Math.round",
+          "lineNumber": 305
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "tierName",
+          "lineNumber": 312
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "Math.round",
+          "lineNumber": 319
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "formatUsd",
+          "lineNumber": 325
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "formatUsd",
+          "lineNumber": 329
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "regionName",
+          "lineNumber": 338
+        },
+        {
+          "caller": "PlansConsole",
+          "callee": "startCheckout",
+          "lineNumber": 339
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 1,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/PrivacySection.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 58,
+      "nonEmptyLines": 54,
+      "functions": [
+        {
+          "name": "PrivacySection",
+          "startLine": 26,
+          "endLine": 58,
+          "params": [
+            "{ index = \"04\" }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "PrivacySection",
+          "line": 26,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "PrivacySection",
+          "callee": "PILLARS.map",
+          "lineNumber": 41
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/Reveal.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 41,
+      "nonEmptyLines": 35,
+      "functions": [
+        {
+          "name": "Reveal",
+          "startLine": 8,
+          "endLine": 41,
+          "params": [
+            "{ children, className }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Reveal",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Reveal",
+          "callee": "useRef",
+          "lineNumber": 9
+        },
+        {
+          "caller": "Reveal",
+          "callee": "useGSAP",
+          "lineNumber": 11
+        },
+        {
+          "caller": "Reveal",
+          "callee": "gsap.registerPlugin",
+          "lineNumber": 13
+        },
+        {
+          "caller": "Reveal",
+          "callee": "gsap.matchMedia",
+          "lineNumber": 14
+        },
+        {
+          "caller": "Reveal",
+          "callee": "mm.add",
+          "lineNumber": 16
+        },
+        {
+          "caller": "Reveal",
+          "callee": "gsap.from",
+          "lineNumber": 17
+        },
+        {
+          "caller": "Reveal",
+          "callee": "mm.revert",
+          "lineNumber": 31
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/SiteFooter.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 61,
+      "nonEmptyLines": 57,
+      "functions": [
+        {
+          "name": "SiteFooter",
+          "startLine": 4,
+          "endLine": 61,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "SiteFooter",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "SiteFooter",
+          "callee": "mailto",
+          "lineNumber": 5
+        },
+        {
+          "caller": "SiteFooter",
+          "callee": "LEGAL_LINKS.map",
+          "lineNumber": 39
+        },
+        {
+          "caller": "SiteFooter",
+          "callee": "new Date().getFullYear",
+          "lineNumber": 56
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/SiteHeader.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 61,
+      "nonEmptyLines": 56,
+      "functions": [
+        {
+          "name": "SiteHeader",
+          "startLine": 10,
+          "endLine": 61,
+          "params": [
+            "{ checkoutOpen }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "SiteHeader",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "SiteHeader",
+          "callee": "NAV.map",
+          "lineNumber": 35
+        },
+        {
+          "caller": "SiteHeader",
+          "callee": "NAV.map",
+          "lineNumber": 49
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/SpecSheet.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 74,
+      "nonEmptyLines": 71,
+      "functions": [
+        {
+          "name": "SpecSheet",
+          "startLine": 46,
+          "endLine": 74,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "SpecSheet",
+          "line": 46,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "SpecSheet",
+          "callee": "SPECS.map",
+          "lineNumber": 62
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/TerminalCard.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 120,
+      "nonEmptyLines": 111,
+      "functions": [
+        {
+          "name": "TerminalCard",
+          "startLine": 18,
+          "endLine": 120,
+          "params": [
+            "{ plan }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "TerminalCard",
+          "line": 18,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "TerminalCard",
+          "callee": "useRef",
+          "lineNumber": 19
+        },
+        {
+          "caller": "TerminalCard",
+          "callee": "useGSAP",
+          "lineNumber": 21
+        },
+        {
+          "caller": "TerminalCard",
+          "callee": "gsap.matchMedia",
+          "lineNumber": 23
+        },
+        {
+          "caller": "TerminalCard",
+          "callee": "mm.add",
+          "lineNumber": 25
+        },
+        {
+          "caller": "TerminalCard",
+          "callee": "gsap.from",
+          "lineNumber": 26
+        },
+        {
+          "caller": "TerminalCard",
+          "callee": "mm.revert",
+          "lineNumber": 36
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/faq-items.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 122,
+      "nonEmptyLines": 119,
+      "exports": [
+        {
+          "name": "HOME_FAQ_ITEMS",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "ANONYMOUS_FAQ_ITEMS",
+          "line": 76,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/catalog-labels.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 51,
+      "nonEmptyLines": 40,
+      "functions": [
+        {
+          "name": "regionName",
+          "startLine": 24,
+          "endLine": 26,
+          "params": [
+            "region"
+          ]
+        },
+        {
+          "name": "regionCode",
+          "startLine": 28,
+          "endLine": 30,
+          "params": [
+            "region"
+          ]
+        },
+        {
+          "name": "tierName",
+          "startLine": 32,
+          "endLine": 34,
+          "params": [
+            "tier"
+          ]
+        },
+        {
+          "name": "tierCode",
+          "startLine": 36,
+          "endLine": 38,
+          "params": [
+            "tier"
+          ]
+        },
+        {
+          "name": "orderIndex",
+          "startLine": 40,
+          "endLine": 43,
+          "params": [
+            "order",
+            "value"
+          ]
+        },
+        {
+          "name": "sortRegions",
+          "startLine": 45,
+          "endLine": 47,
+          "params": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "name": "sortTiers",
+          "startLine": 49,
+          "endLine": 51,
+          "params": [
+            "a",
+            "b"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "regionName",
+          "line": 24,
+          "isDefault": false
+        },
+        {
+          "name": "regionCode",
+          "line": 28,
+          "isDefault": false
+        },
+        {
+          "name": "tierName",
+          "line": 32,
+          "isDefault": false
+        },
+        {
+          "name": "tierCode",
+          "line": 36,
+          "isDefault": false
+        },
+        {
+          "name": "sortRegions",
+          "line": 45,
+          "isDefault": false
+        },
+        {
+          "name": "sortTiers",
+          "line": 49,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "regionCode",
+          "callee": "region.toUpperCase",
+          "lineNumber": 29
+        },
+        {
+          "caller": "tierCode",
+          "callee": "tier.toUpperCase",
+          "lineNumber": 37
+        },
+        {
+          "caller": "orderIndex",
+          "callee": "order.indexOf",
+          "lineNumber": 41
+        },
+        {
+          "caller": "sortRegions",
+          "callee": "orderIndex",
+          "lineNumber": 46
+        },
+        {
+          "caller": "sortRegions",
+          "callee": "orderIndex",
+          "lineNumber": 46
+        },
+        {
+          "caller": "sortTiers",
+          "callee": "orderIndex",
+          "lineNumber": 50
+        },
+        {
+          "caller": "sortTiers",
+          "callee": "orderIndex",
+          "lineNumber": 50
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 6,
+        "functionCount": 7,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/catalog.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 54,
+      "nonEmptyLines": 44,
+      "functions": [
+        {
+          "name": "loadShopCatalog",
+          "startLine": 19,
+          "endLine": 48,
+          "params": []
+        },
+        {
+          "name": "priceForCycle",
+          "startLine": 50,
+          "endLine": 54,
+          "params": [
+            "plan",
+            "cycle"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "loadShopCatalog",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "priceForCycle",
+          "line": 50,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "loadShopCatalog",
+          "callee": "getCatalog",
+          "lineNumber": 20
+        },
+        {
+          "caller": "loadShopCatalog",
+          "callee": "catalog.plans.map",
+          "lineNumber": 23
+        },
+        {
+          "caller": "loadShopCatalog",
+          "callee": "retailCents",
+          "lineNumber": 30
+        },
+        {
+          "caller": "loadShopCatalog",
+          "callee": "computeCost",
+          "lineNumber": 31
+        },
+        {
+          "caller": "loadShopCatalog",
+          "callee": "retailCents",
+          "lineNumber": 34
+        },
+        {
+          "caller": "loadShopCatalog",
+          "callee": "computeCost",
+          "lineNumber": 35
+        },
+        {
+          "caller": "loadShopCatalog",
+          "callee": "Math.round",
+          "lineNumber": 43
+        },
+        {
+          "caller": "priceForCycle",
+          "callee": "Math.round",
+          "lineNumber": 53
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/legal.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 28,
+      "nonEmptyLines": 24,
+      "functions": [
+        {
+          "name": "mailto",
+          "startLine": 26,
+          "endLine": 28,
+          "params": [
+            "email"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "LEGAL_LAST_UPDATED",
+          "line": 1,
+          "isDefault": false
+        },
+        {
+          "name": "LEGAL_ENTITY",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "BACKER",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "LEGAL_LINKS",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "mailto",
+          "line": 26,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "mailto",
+          "callee": "/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test",
+          "lineNumber": 27
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 5,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/pricing.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 48,
+      "nonEmptyLines": 39,
+      "functions": [
+        {
+          "name": "multiplier",
+          "startLine": 11,
+          "endLine": 14,
+          "params": []
+        },
+        {
+          "name": "retailCents",
+          "startLine": 16,
+          "endLine": 20,
+          "params": [
+            "listCents"
+          ]
+        },
+        {
+          "name": "costCents",
+          "startLine": 22,
+          "endLine": 24,
+          "params": [
+            "listCents",
+            "discountPercent"
+          ]
+        },
+        {
+          "name": "marginCents",
+          "startLine": 26,
+          "endLine": 28,
+          "params": [
+            "listCents",
+            "discountPercent"
+          ]
+        },
+        {
+          "name": "formatUsd",
+          "startLine": 30,
+          "endLine": 32,
+          "params": [
+            "cents"
+          ]
+        },
+        {
+          "name": "formatMoney",
+          "startLine": 34,
+          "endLine": 40,
+          "params": [
+            "minor",
+            "currency"
+          ]
+        },
+        {
+          "name": "perMonth",
+          "startLine": 42,
+          "endLine": 44,
+          "params": [
+            "cents",
+            "cycle"
+          ]
+        },
+        {
+          "name": "isCycle",
+          "startLine": 46,
+          "endLine": 48,
+          "params": [
+            "value"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CYCLES",
+          "line": 1,
+          "isDefault": false
+        },
+        {
+          "name": "CYCLE_MONTHS",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "multiplier",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "retailCents",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "costCents",
+          "line": 22,
+          "isDefault": false
+        },
+        {
+          "name": "marginCents",
+          "line": 26,
+          "isDefault": false
+        },
+        {
+          "name": "formatUsd",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "formatMoney",
+          "line": 34,
+          "isDefault": false
+        },
+        {
+          "name": "perMonth",
+          "line": 42,
+          "isDefault": false
+        },
+        {
+          "name": "isCycle",
+          "line": 46,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "multiplier",
+          "callee": "Number",
+          "lineNumber": 12
+        },
+        {
+          "caller": "multiplier",
+          "callee": "Number.isFinite",
+          "lineNumber": 13
+        },
+        {
+          "caller": "retailCents",
+          "callee": "multiplier",
+          "lineNumber": 17
+        },
+        {
+          "caller": "retailCents",
+          "callee": "Math.ceil",
+          "lineNumber": 18
+        },
+        {
+          "caller": "retailCents",
+          "callee": "Math.max",
+          "lineNumber": 19
+        },
+        {
+          "caller": "costCents",
+          "callee": "Math.round",
+          "lineNumber": 23
+        },
+        {
+          "caller": "marginCents",
+          "callee": "retailCents",
+          "lineNumber": 27
+        },
+        {
+          "caller": "marginCents",
+          "callee": "costCents",
+          "lineNumber": 27
+        },
+        {
+          "caller": "formatUsd",
+          "callee": "(cents / 100).toFixed",
+          "lineNumber": 31
+        },
+        {
+          "caller": "formatMoney",
+          "callee": "new Intl.NumberFormat(\"en-US\", { style: \"currency\", currency }).format",
+          "lineNumber": 36
+        },
+        {
+          "caller": "formatMoney",
+          "callee": "(minor / 100).toFixed",
+          "lineNumber": 38
+        },
+        {
+          "caller": "perMonth",
+          "callee": "formatUsd",
+          "lineNumber": 43
+        },
+        {
+          "caller": "perMonth",
+          "callee": "Math.round",
+          "lineNumber": 43
+        },
+        {
+          "caller": "isCycle",
+          "callee": "(CYCLES as readonly string[]).includes",
+          "lineNumber": 47
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 10,
+        "functionCount": 8,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/catalog-labels.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 33,
+      "nonEmptyLines": 30,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

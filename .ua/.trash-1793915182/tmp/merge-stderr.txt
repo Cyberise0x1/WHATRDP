@@ -1,0 +1,34 @@
+Found 17 batch files (14 logical batches, 3 multi-part):
+  batch-1-part-1.json: 33 nodes, 88 edges
+  batch-1-part-2.json: 29 nodes, 51 edges
+  batch-2-part-1.json: 36 nodes, 89 edges
+  batch-2-part-2.json: 27 nodes, 92 edges
+  batch-3.json: 39 nodes, 95 edges
+  batch-4-part-1.json: 18 nodes, 79 edges
+  batch-4-part-2.json: 23 nodes, 46 edges
+  batch-5.json: 11 nodes, 20 edges
+  batch-6.json: 10 nodes, 25 edges
+  batch-7.json: 17 nodes, 46 edges
+  batch-8.json: 4 nodes, 8 edges
+  batch-9.json: 4 nodes, 13 edges
+  batch-10.json: 7 nodes, 20 edges
+  batch-11.json: 3 nodes, 9 edges
+  batch-12.json: 7 nodes, 21 edges
+  batch-13.json: 11 nodes, 41 edges
+  batch-14.json: 21 nodes, 17 edges
+
+Input: 300 nodes, 760 edges
+
+Fixed (34 corrections):
+    34 × tested_by edges flipped (test → production became production → test)
+
+Tested-by linker:
+     0 × tested_by edges produced (path-convention supplement, production → test)
+    29 × production nodes tagged "tested"
+
+Output: 300 nodes, 760 edges
+
+Imports edge recovery:
+  Recovered 0 `imports` edges from importMap (147 entries scanned)
+
+Written to /home/runner/workspace/.ua/intermediate/assembled-graph.json (311 KB)

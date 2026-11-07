@@ -1,0 +1,911 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/lib/storage/schema.ts",
+      "type": "file",
+      "name": "schema.ts",
+      "filePath": "src/lib/storage/schema.ts",
+      "summary": "Exports the SQL bootstrap schema (orders, webhook_events, power_actions and backup_heartbeat tables plus their indexes) used to initialize a fresh local storefront database.",
+      "tags": ["database", "schema-definition", "sql", "bootstrap"],
+      "complexity": "moderate",
+      "languageNotes": "Historical databases are intentionally not rewritten here; only CREATE TABLE IF NOT EXISTS statements are executed."
+    },
+    {
+      "id": "file:src/lib/storage/types.ts",
+      "type": "file",
+      "name": "types.ts",
+      "filePath": "src/lib/storage/types.ts",
+      "summary": "Shared storage type definitions: the OrderStatus union, the Order row shape and the SqlStatement/SqlDatabase interfaces implemented by both the D1 binding and the Node SQLite driver.",
+      "tags": ["type-definition", "data-model", "database", "adapter"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/workflows/provision.ts",
+      "type": "file",
+      "name": "provision.ts",
+      "filePath": "src/workflows/provision.ts",
+      "summary": "Cloudflare Workflow entrypoint that installs the alert background scheduler and drives the shared provisioning flow for one order id.",
+      "tags": ["entry-point", "workflow", "cloudflare", "orchestration"],
+      "complexity": "simple",
+      "languageNotes": "Exported from custom-worker.ts; a deterministic instance id (`order-<id>`) makes duplicate dispatches harmless."
+    },
+    {
+      "id": "class:src/workflows/provision.ts:ProvisionWorkflow",
+      "type": "class",
+      "name": "ProvisionWorkflow",
+      "filePath": "src/workflows/provision.ts",
+      "lineRange": [19, 34],
+      "summary": "Durable WorkflowEntrypoint subclass whose run method wires ctx.waitUntil for alerts and delegates to runProvisionFlow with the real supplier dependencies.",
+      "tags": ["workflow", "orchestration", "cloudflare", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/integration/cloudflare.test.ts",
+      "type": "file",
+      "name": "cloudflare.test.ts",
+      "filePath": "tests/integration/cloudflare.test.ts",
+      "summary": "End-to-end integration test that boots the built worker in Miniflare over D1 with stubbed supplier and Zeno HTTP handlers, exercising checkout, webhooks, provisioning, power actions and order export.",
+      "tags": ["test", "integration", "cloudflare", "end-to-end"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tests/integration/cloudflare.test.ts:options",
+      "type": "function",
+      "name": "options",
+      "filePath": "tests/integration/cloudflare.test.ts",
+      "lineRange": [53, 144],
+      "summary": "Builds the Miniflare configuration: discovers the built worker assets, binds D1, injects fixture secrets and intercepts outbound supplier/Zeno HTTP calls with scripted responses.",
+      "tags": ["test", "fixture", "cloudflare", "integration"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tests/integration/cloudflare.test.ts:httpDatabase",
+      "type": "function",
+      "name": "httpDatabase",
+      "filePath": "tests/integration/cloudflare.test.ts",
+      "lineRange": [155, 174],
+      "summary": "Creates a SqlDatabase-compatible wrapper that proxies prepared SQL statements to the D1 binding running inside Miniflare.",
+      "tags": ["test", "fixture", "database", "adapter"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/cloudflare.test.ts:signedZeno",
+      "type": "function",
+      "name": "signedZeno",
+      "filePath": "tests/integration/cloudflare.test.ts",
+      "lineRange": [194, 204],
+      "summary": "Builds the timestamped Svix-style HMAC headers used to sign fake payment-gateway webhook deliveries in the integration test.",
+      "tags": ["test", "fixture", "security", "webhook"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/api-retries.test.ts",
+      "type": "file",
+      "name": "api-retries.test.ts",
+      "filePath": "tests/unit/api-retries.test.ts",
+      "summary": "Unit test that asserts the supplier API client's retry, backoff and error-classification behaviour against scripted fetch sequences.",
+      "tags": ["test", "unit", "retry", "api-client"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/unit/api-retries.test.ts:entry",
+      "type": "function",
+      "name": "entry",
+      "filePath": "tests/unit/api-retries.test.ts",
+      "lineRange": [45, 64],
+      "summary": "Builds a single scripted supplier API response entry (status, body, headers and optional delay) consumed by the retry scenarios.",
+      "tags": ["test", "fixture", "api-client"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/checkout.test.ts",
+      "type": "file",
+      "name": "checkout.test.ts",
+      "filePath": "tests/unit/checkout.test.ts",
+      "summary": "Unit tests for the checkout flow that stub the payment gateway and exercise order creation, quote handling and payment-claim behaviour against a local repository.",
+      "tags": ["test", "unit", "checkout", "payments"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tests/unit/checkout.test.ts:stubGateway",
+      "type": "function",
+      "name": "stubGateway",
+      "filePath": "tests/unit/checkout.test.ts",
+      "lineRange": [48, 120],
+      "summary": "Installs a fake fetch implementing the Zeno gateway endpoints (capacity quotes, checkout sessions, status lookups) and records the calls the assertions inspect.",
+      "tags": ["test", "fixture", "payments", "mock"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/email.test.ts",
+      "type": "file",
+      "name": "email.test.ts",
+      "filePath": "tests/unit/email.test.ts",
+      "summary": "Unit tests for credentials-email rendering and delivery, covering claim and retry limits, HTML escaping, duplicate suppression and alerts when email is unconfigured.",
+      "tags": ["test", "unit", "email", "delivery"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tests/unit/email.test.ts:activeOrder",
+      "type": "function",
+      "name": "activeOrder",
+      "filePath": "tests/unit/email.test.ts",
+      "lineRange": [23, 37],
+      "summary": "Creates an ACTIVE order fixture with encrypted credentials through the repository for the delivery tests.",
+      "tags": ["test", "fixture", "data-model"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/unit/email.test.ts:configured",
+      "type": "function",
+      "name": "configured",
+      "filePath": "tests/unit/email.test.ts",
+      "lineRange": [39, 51],
+      "summary": "Builds an EmailEnv fixture whose Email Service binding records every delivered message.",
+      "tags": ["test", "fixture", "email"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/unit/email.test.ts:captureAlerts",
+      "type": "function",
+      "name": "captureAlerts",
+      "filePath": "tests/unit/email.test.ts",
+      "lineRange": [53, 80],
+      "summary": "Captures the alert payloads emitted during delivery by intercepting structured log output.",
+      "tags": ["test", "fixture", "monitoring"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/monitoring-wiring.test.ts",
+      "type": "file",
+      "name": "monitoring-wiring.test.ts",
+      "filePath": "tests/unit/monitoring-wiring.test.ts",
+      "summary": "Unit test verifying that operational alerts raised by the provisioning and supplier API paths actually surface as structured log lines through the monitoring wiring.",
+      "tags": ["test", "unit", "monitoring", "alerting"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/unit/monitoring-wiring.test.ts:captureConsole",
+      "type": "function",
+      "name": "captureConsole",
+      "filePath": "tests/unit/monitoring-wiring.test.ts",
+      "lineRange": [10, 27],
+      "summary": "Replaces console methods so every structured log line emitted during the test is collected and can be restored afterwards.",
+      "tags": ["test", "fixture", "logging"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/unit/monitoring-wiring.test.ts:operationalAlerts",
+      "type": "function",
+      "name": "operationalAlerts",
+      "filePath": "tests/unit/monitoring-wiring.test.ts",
+      "lineRange": [29, 46],
+      "summary": "Parses the collected log lines and filters out the operational alert events emitted by the code under test.",
+      "tags": ["test", "utility", "monitoring", "parsing"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/node-driver.test.ts",
+      "type": "file",
+      "name": "node-driver.test.ts",
+      "filePath": "tests/unit/node-driver.test.ts",
+      "summary": "Unit tests for the Node SQLite driver and OrderRepository, checking schema bootstrap on an isolated temp database plus idempotent payment/provision claims and bounded credential-email attempts.",
+      "tags": ["test", "unit", "database", "sqlite"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/provision-workflow.test.ts",
+      "type": "file",
+      "name": "provision-workflow.test.ts",
+      "filePath": "tests/unit/provision-workflow.test.ts",
+      "summary": "Unit tests for the shared provisioning flow driven by an immediate WorkflowStep stub, covering disabled provisioning, creation failure classification, polling and credential delivery.",
+      "tags": ["test", "unit", "workflow", "provisioning"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tests/unit/provision-workflow.test.ts:immediateStep",
+      "type": "function",
+      "name": "immediateStep",
+      "filePath": "tests/unit/provision-workflow.test.ts",
+      "lineRange": [24, 33],
+      "summary": "Returns a WorkflowStep stub that executes do and sleep work immediately instead of durably.",
+      "tags": ["test", "fixture", "workflow"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/unit/provision-workflow.test.ts:server",
+      "type": "function",
+      "name": "server",
+      "filePath": "tests/unit/provision-workflow.test.ts",
+      "lineRange": [35, 54],
+      "summary": "Builds a supplier Server fixture with a given status and IP used by the provisioning scenarios.",
+      "tags": ["test", "fixture", "data-model"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/unit/provision-workflow.test.ts:paidOrder",
+      "type": "function",
+      "name": "paidOrder",
+      "filePath": "tests/unit/provision-workflow.test.ts",
+      "lineRange": [56, 67],
+      "summary": "Creates a PAID order fixture in the repository for the provisioning flow tests.",
+      "tags": ["test", "fixture", "data-model"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/reconcile.test.ts",
+      "type": "file",
+      "name": "reconcile.test.ts",
+      "filePath": "tests/unit/reconcile.test.ts",
+      "summary": "Unit tests for the reconciliation job covering stale-order workflow dispatch, status sync, missing-server cancellation, interrupted-claim review and credential-email sweeping.",
+      "tags": ["test", "unit", "reconciliation", "scheduler"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tests/unit/reconcile.test.ts:server",
+      "type": "function",
+      "name": "server",
+      "filePath": "tests/unit/reconcile.test.ts",
+      "lineRange": [20, 39],
+      "summary": "Builds a supplier Server fixture with the chosen status for the reconciliation scenarios.",
+      "tags": ["test", "fixture", "data-model"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/unit/reconcile.test.ts:makeOrder",
+      "type": "function",
+      "name": "makeOrder",
+      "filePath": "tests/unit/reconcile.test.ts",
+      "lineRange": [49, 62],
+      "summary": "Creates an order fixture with a given status and optional service id, backdating it so the reconciler treats it as stale.",
+      "tags": ["test", "fixture", "data-model"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/workflows/provision.ts",
+      "target": "file:src/lib/alerts.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/workflows/provision.ts",
+      "target": "file:src/lib/crypto.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/workflows/provision.ts",
+      "target": "file:src/lib/provision-flow.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/workflows/provision.ts",
+      "target": "file:src/lib/rdpmonster.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/workflows/provision.ts",
+      "target": "file:src/lib/storage/repository.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/workflows/provision.ts",
+      "target": "file:src/lib/storage/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/cloudflare.test.ts",
+      "target": "file:scripts/export-orders.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/cloudflare.test.ts",
+      "target": "file:src/lib/crypto.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/cloudflare.test.ts",
+      "target": "file:src/lib/payments.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/cloudflare.test.ts",
+      "target": "file:src/lib/provisioning.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/cloudflare.test.ts",
+      "target": "file:src/lib/rdpmonster.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/cloudflare.test.ts",
+      "target": "file:src/lib/storage/repository.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/cloudflare.test.ts",
+      "target": "file:src/lib/storage/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/cloudflare.test.ts",
+      "target": "file:src/lib/storage/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/api-retries.test.ts",
+      "target": "file:src/lib/rdpmonster.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/checkout.test.ts",
+      "target": "file:src/lib/checkout.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/checkout.test.ts",
+      "target": "file:src/lib/database.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/checkout.test.ts",
+      "target": "file:src/lib/storage/repository.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/email.test.ts",
+      "target": "file:src/lib/crypto.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/email.test.ts",
+      "target": "file:src/lib/database.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/email.test.ts",
+      "target": "file:src/lib/email.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/email.test.ts",
+      "target": "file:src/lib/storage/repository.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/email.test.ts",
+      "target": "file:src/lib/storage/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/monitoring-wiring.test.ts",
+      "target": "file:src/lib/alerts.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/monitoring-wiring.test.ts",
+      "target": "file:src/lib/provisioning.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/monitoring-wiring.test.ts",
+      "target": "file:src/lib/rdpmonster.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/monitoring-wiring.test.ts",
+      "target": "file:src/lib/storage/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/node-driver.test.ts",
+      "target": "file:src/lib/database.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/node-driver.test.ts",
+      "target": "file:src/lib/storage/repository.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/provision-workflow.test.ts",
+      "target": "file:src/lib/crypto.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/provision-workflow.test.ts",
+      "target": "file:src/lib/database.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/provision-workflow.test.ts",
+      "target": "file:src/lib/provision-flow.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/provision-workflow.test.ts",
+      "target": "file:src/lib/rdpmonster.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/provision-workflow.test.ts",
+      "target": "file:src/lib/storage/repository.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/reconcile.test.ts",
+      "target": "file:src/lib/crypto.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/reconcile.test.ts",
+      "target": "file:src/lib/database.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/reconcile.test.ts",
+      "target": "file:src/lib/rdpmonster.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/reconcile.test.ts",
+      "target": "file:src/lib/reconcile.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/reconcile.test.ts",
+      "target": "file:src/lib/storage/repository.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/reconcile.test.ts",
+      "target": "file:src/lib/storage/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/workflows/provision.ts",
+      "target": "class:src/workflows/provision.ts:ProvisionWorkflow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/integration/cloudflare.test.ts",
+      "target": "function:tests/integration/cloudflare.test.ts:options",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/integration/cloudflare.test.ts",
+      "target": "function:tests/integration/cloudflare.test.ts:httpDatabase",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/integration/cloudflare.test.ts",
+      "target": "function:tests/integration/cloudflare.test.ts:signedZeno",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/unit/api-retries.test.ts",
+      "target": "function:tests/unit/api-retries.test.ts:entry",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/unit/checkout.test.ts",
+      "target": "function:tests/unit/checkout.test.ts:stubGateway",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/unit/email.test.ts",
+      "target": "function:tests/unit/email.test.ts:activeOrder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/unit/email.test.ts",
+      "target": "function:tests/unit/email.test.ts:configured",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/unit/email.test.ts",
+      "target": "function:tests/unit/email.test.ts:captureAlerts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/unit/monitoring-wiring.test.ts",
+      "target": "function:tests/unit/monitoring-wiring.test.ts:captureConsole",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/unit/monitoring-wiring.test.ts",
+      "target": "function:tests/unit/monitoring-wiring.test.ts:operationalAlerts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/unit/provision-workflow.test.ts",
+      "target": "function:tests/unit/provision-workflow.test.ts:immediateStep",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/unit/provision-workflow.test.ts",
+      "target": "function:tests/unit/provision-workflow.test.ts:server",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/unit/provision-workflow.test.ts",
+      "target": "function:tests/unit/provision-workflow.test.ts:paidOrder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/unit/reconcile.test.ts",
+      "target": "function:tests/unit/reconcile.test.ts:server",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/unit/reconcile.test.ts",
+      "target": "function:tests/unit/reconcile.test.ts:makeOrder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/workflows/provision.ts",
+      "target": "class:src/workflows/provision.ts:ProvisionWorkflow",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/integration/cloudflare.test.ts",
+      "target": "file:scripts/export-orders.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/integration/cloudflare.test.ts",
+      "target": "file:src/lib/crypto.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/integration/cloudflare.test.ts",
+      "target": "file:src/lib/payments.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/integration/cloudflare.test.ts",
+      "target": "file:src/lib/provisioning.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/integration/cloudflare.test.ts",
+      "target": "file:src/lib/rdpmonster.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/integration/cloudflare.test.ts",
+      "target": "file:src/lib/storage/repository.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/integration/cloudflare.test.ts",
+      "target": "file:src/lib/storage/schema.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/integration/cloudflare.test.ts",
+      "target": "file:src/lib/storage/types.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/api-retries.test.ts",
+      "target": "file:src/lib/rdpmonster.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/checkout.test.ts",
+      "target": "file:src/lib/checkout.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/checkout.test.ts",
+      "target": "file:src/lib/database.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/checkout.test.ts",
+      "target": "file:src/lib/storage/repository.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/email.test.ts",
+      "target": "file:src/lib/crypto.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/email.test.ts",
+      "target": "file:src/lib/database.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/email.test.ts",
+      "target": "file:src/lib/email.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/email.test.ts",
+      "target": "file:src/lib/storage/repository.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/email.test.ts",
+      "target": "file:src/lib/storage/types.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/monitoring-wiring.test.ts",
+      "target": "file:src/lib/alerts.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/monitoring-wiring.test.ts",
+      "target": "file:src/lib/provisioning.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/monitoring-wiring.test.ts",
+      "target": "file:src/lib/rdpmonster.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/monitoring-wiring.test.ts",
+      "target": "file:src/lib/storage/types.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/node-driver.test.ts",
+      "target": "file:src/lib/database.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/node-driver.test.ts",
+      "target": "file:src/lib/storage/repository.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/provision-workflow.test.ts",
+      "target": "file:src/lib/crypto.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/provision-workflow.test.ts",
+      "target": "file:src/lib/database.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/provision-workflow.test.ts",
+      "target": "file:src/lib/provision-flow.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/provision-workflow.test.ts",
+      "target": "file:src/lib/rdpmonster.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/provision-workflow.test.ts",
+      "target": "file:src/lib/storage/repository.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/reconcile.test.ts",
+      "target": "file:src/lib/crypto.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/reconcile.test.ts",
+      "target": "file:src/lib/database.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/reconcile.test.ts",
+      "target": "file:src/lib/rdpmonster.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/reconcile.test.ts",
+      "target": "file:src/lib/reconcile.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/reconcile.test.ts",
+      "target": "file:src/lib/storage/repository.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/reconcile.test.ts",
+      "target": "file:src/lib/storage/types.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "class:src/workflows/provision.ts:ProvisionWorkflow",
+      "target": "function:src/lib/provision-flow.ts:runProvisionFlow",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

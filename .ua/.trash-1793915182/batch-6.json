@@ -1,0 +1,279 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/api/checkout/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/checkout/route.ts",
+      "summary": "POST /api/checkout route handler that fails closed before catalogue access: it gates on the checkout master switch and ZENO_API_KEY, applies Cloudflare edge rate limiting, then delegates order creation to createOrderCheckout and translates CheckoutError into HTTP responses.",
+      "tags": ["api-handler", "entry-point", "checkout", "validation", "payments"],
+      "complexity": "moderate",
+      "languageNotes": "Next.js App Router route module pinned to the Node runtime with `dynamic = \"force-dynamic\"`, pulling Cloudflare bindings lazily via getCloudflareContext so the module stays importable in Node dev and tests."
+    },
+    {
+      "id": "file:src/lib/abuse.ts",
+      "type": "file",
+      "name": "abuse.ts",
+      "filePath": "src/lib/abuse.ts",
+      "summary": "Abuse-prevention helpers for the checkout endpoint: resolves a best-effort client key from proxy headers and applies the Cloudflare rate-limiter binding with an explicit fail-open policy.",
+      "tags": ["utility", "security", "rate-limiting", "validation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/checkout-config.ts",
+      "type": "file",
+      "name": "checkout-config.ts",
+      "filePath": "src/lib/checkout-config.ts",
+      "summary": "Client-safe checkout feature flags holding the CHECKOUT_AVAILABLE master switch and the user-facing unavailable message, kept separate from checkout.ts so the browser bundle never pulls in server-only orchestration.",
+      "tags": ["configuration", "feature-flag", "checkout", "client-safe"],
+      "complexity": "simple",
+      "languageNotes": "The flag is a hardcoded constant rather than an environment toggle, so flipping it is the single application change required to enable paid checkout."
+    },
+    {
+      "id": "file:src/lib/checkout-policy.ts",
+      "type": "file",
+      "name": "checkout-policy.ts",
+      "filePath": "src/lib/checkout-policy.ts",
+      "summary": "Server-only checkout policy module exposing checkoutEnabled(), which reports availability based solely on the CHECKOUT_AVAILABLE master switch after the production-only deployment guard was removed.",
+      "tags": ["utility", "policy", "checkout", "feature-flag"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/abuse.test.ts",
+      "type": "file",
+      "name": "abuse.test.ts",
+      "filePath": "tests/unit/abuse.test.ts",
+      "summary": "Node test suite for the checkout abuse helpers, covering client key derivation from proxy headers, fail-open behaviour without a limiter binding, denial by an exhausted limiter, and fail-open on limiter errors.",
+      "tags": ["test", "security", "rate-limiting", "unit-test"],
+      "complexity": "simple",
+      "languageNotes": "Uses the built-in node:test runner and node:assert/strict with no external test framework."
+    },
+    {
+      "id": "file:tests/unit/checkout-policy.test.ts",
+      "type": "file",
+      "name": "checkout-policy.test.ts",
+      "filePath": "tests/unit/checkout-policy.test.ts",
+      "summary": "Node test suite asserting checkout availability tracks the CHECKOUT_AVAILABLE master switch in every environment and that a removed production guard cannot be reintroduced via DEPLOYMENT_TARGET.",
+      "tags": ["test", "policy", "checkout", "unit-test"],
+      "complexity": "simple",
+      "languageNotes": "Mutates and restores process.env.DEPLOYMENT_TARGET in a try/finally block to prove the deployment target no longer influences the policy."
+    },
+    {
+      "id": "function:src/app/api/checkout/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/checkout/route.ts",
+      "lineRange": [36, 88],
+      "summary": "Exported POST handler that refuses checkout when the feature switch is off or ZENO_API_KEY is missing (raising a critical alert), returns 429 when the rate limiter denies the request, validates the JSON body, and finally calls createOrderCheckout, mapping CheckoutError codes and statuses to the response.",
+      "tags": ["api-handler", "checkout", "validation", "error-handling"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/abuse.ts:clientKey",
+      "type": "function",
+      "name": "clientKey",
+      "filePath": "src/lib/abuse.ts",
+      "lineRange": [9, 14],
+      "summary": "Derives a best-effort client identity for the checkout rate limiter by preferring the Cloudflare cf-connecting-ip header, falling back to the first entry of x-forwarded-for, and finally to the literal \"unknown\".",
+      "tags": ["utility", "rate-limiting", "security"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/abuse.ts:allowCheckout",
+      "type": "function",
+      "name": "allowCheckout",
+      "filePath": "src/lib/abuse.ts",
+      "lineRange": [23, 33],
+      "summary": "Async guard that asks the Cloudflare rate-limiter binding whether the request's client key may proceed; it deliberately fails open when the binding is absent (Node dev/tests) or when the limiter throws, so a limiter outage never takes sales down.",
+      "tags": ["rate-limiting", "security", "async", "fail-open"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/checkout-policy.ts:checkoutEnabled",
+      "type": "function",
+      "name": "checkoutEnabled",
+      "filePath": "src/lib/checkout-policy.ts",
+      "lineRange": [12, 14],
+      "summary": "Server-side policy predicate returning the CHECKOUT_AVAILABLE master switch, which after removal of the production-specific guard now decides paid checkout availability uniformly across all environments.",
+      "tags": ["policy", "feature-flag", "checkout", "server-only"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/api/checkout/route.ts",
+      "target": "file:src/lib/abuse.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/checkout/route.ts",
+      "target": "file:src/lib/alerts.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/checkout/route.ts",
+      "target": "file:src/lib/checkout-config.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/checkout/route.ts",
+      "target": "file:src/lib/checkout-policy.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/checkout/route.ts",
+      "target": "file:src/lib/checkout.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/checkout-policy.ts",
+      "target": "file:src/lib/checkout-config.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/abuse.test.ts",
+      "target": "file:src/lib/abuse.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/checkout-policy.test.ts",
+      "target": "file:src/lib/checkout-config.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/checkout-policy.test.ts",
+      "target": "file:src/lib/checkout-policy.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/checkout/route.ts",
+      "target": "function:src/app/api/checkout/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/abuse.ts",
+      "target": "function:src/lib/abuse.ts:clientKey",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/abuse.ts",
+      "target": "function:src/lib/abuse.ts:allowCheckout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/checkout-policy.ts",
+      "target": "function:src/lib/checkout-policy.ts:checkoutEnabled",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/api/checkout/route.ts",
+      "target": "function:src/app/api/checkout/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/abuse.ts",
+      "target": "function:src/lib/abuse.ts:clientKey",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/abuse.ts",
+      "target": "function:src/lib/abuse.ts:allowCheckout",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/checkout-policy.ts",
+      "target": "function:src/lib/checkout-policy.ts:checkoutEnabled",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/api/checkout/route.ts:POST",
+      "target": "function:src/lib/checkout-policy.ts:checkoutEnabled",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/api/checkout/route.ts:POST",
+      "target": "function:src/lib/abuse.ts:allowCheckout",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/api/checkout/route.ts:POST",
+      "target": "function:src/lib/checkout.ts:createOrderCheckout",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/api/checkout/route.ts:POST",
+      "target": "function:src/lib/alerts.ts:raiseAlert",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/abuse.ts:allowCheckout",
+      "target": "function:src/lib/abuse.ts:clientKey",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/abuse.ts",
+      "target": "file:tests/unit/abuse.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/checkout-policy.ts",
+      "target": "file:tests/unit/checkout-policy.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/checkout-config.ts",
+      "target": "file:tests/unit/checkout-policy.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

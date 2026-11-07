@@ -1,0 +1,97 @@
+{
+  "nodes": [
+    {
+      "id": "document:.agents/memory/MEMORY.md",
+      "type": "document",
+      "name": "MEMORY.md",
+      "filePath": ".agents/memory/MEMORY.md",
+      "summary": "Two-line index of the agent memory directory that links the append-only decisions log and the reseller launch-scope note, acting as the entry point for anything reading persistent project intent.",
+      "tags": ["documentation", "entry-point", "index", "memory"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/memory/decisions.md",
+      "type": "document",
+      "name": "decisions.md",
+      "filePath": ".agents/memory/decisions.md",
+      "summary": "Append-only log of 43 numbered business and technical decisions (D-001 through D-043) that govern the WHATRDP storefront, covering Cloudflare Workers/D1 hosting, the Zeno crypto payment gateway, checkout and provisioning gates, Power-control endpoints, backups, alerting and gate-reviewed production releases.",
+      "tags": ["documentation", "decisions", "architecture", "changelog", "project-governance"],
+      "complexity": "complex",
+      "languageNotes": "Fixed decision-entry format `- **D-00N · YYYY-MM-DD · <decider>** — <decision>. <why / consequence>`; entries are immutable and are superseded by naming the older ID rather than being edited, so readers must scan newest-last to resolve the current rule."
+    },
+    {
+      "id": "document:.agents/memory/reseller-launch-scope.md",
+      "type": "document",
+      "name": "reseller-launch-scope.md",
+      "filePath": ".agents/memory/reseller-launch-scope.md",
+      "summary": "Records the user-stated launch scope for the reseller business: Nigerian and international customers, NGN and USD shown at checkout, and a direction to host frontend and backend entirely on Cloudflare; explicitly annotated as superseded by later decisions.",
+      "tags": ["documentation", "requirements", "product-scope", "memory"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:.agents/memory/MEMORY.md",
+      "target": "document:.agents/memory/decisions.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.agents/memory/MEMORY.md",
+      "target": "document:.agents/memory/reseller-launch-scope.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.agents/memory/reseller-launch-scope.md",
+      "target": "document:.agents/memory/decisions.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.agents/memory/decisions.md",
+      "target": "file:src/lib/payments.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.agents/memory/decisions.md",
+      "target": "file:src/lib/checkout-config.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.agents/memory/decisions.md",
+      "target": "file:src/lib/checkout-policy.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.agents/memory/decisions.md",
+      "target": "file:src/lib/supplier-events.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.agents/memory/decisions.md",
+      "target": "file:custom-worker.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.agents/memory/decisions.md",
+      "target": "file:scripts/lib/deployment.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

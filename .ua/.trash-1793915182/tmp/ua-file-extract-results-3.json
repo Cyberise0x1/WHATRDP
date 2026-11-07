@@ -1,0 +1,1691 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 13,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 13,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 13,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "custom-worker.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 33,
+      "nonEmptyLines": 29,
+      "exports": [
+        {
+          "name": "ProvisionWorkflow",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "DOQueueHandler",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "DOShardedTagCache",
+          "line": 17,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "fetch",
+          "callee": "setAlertBackgroundScheduler",
+          "lineNumber": 25
+        },
+        {
+          "caller": "fetch",
+          "callee": "ctx.waitUntil",
+          "lineNumber": 25
+        },
+        {
+          "caller": "fetch",
+          "callee": "handler.fetch",
+          "lineNumber": 26
+        },
+        {
+          "caller": "scheduled",
+          "callee": "setAlertBackgroundScheduler",
+          "lineNumber": 29
+        },
+        {
+          "caller": "scheduled",
+          "callee": "ctx.waitUntil",
+          "lineNumber": 29
+        },
+        {
+          "caller": "scheduled",
+          "callee": "ctx.waitUntil",
+          "lineNumber": 30
+        },
+        {
+          "caller": "scheduled",
+          "callee": "reconcileOrders",
+          "lineNumber": 30
+        },
+        {
+          "caller": "scheduled",
+          "callee": "ctx.waitUntil",
+          "lineNumber": 31
+        },
+        {
+          "caller": "scheduled",
+          "callee": "checkBackupFreshness",
+          "lineNumber": 31
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 3,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/webhooks/zenobank/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 147,
+      "nonEmptyLines": 134,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 14,
+          "endLine": 147,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "runtime",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "dynamic",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "POST",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "process.env.ZENO_WEBHOOK_SECRET?.trim",
+          "lineNumber": 15
+        },
+        {
+          "caller": "POST",
+          "callee": "raiseAlert",
+          "lineNumber": 17
+        },
+        {
+          "caller": "POST",
+          "callee": "NextResponse.json",
+          "lineNumber": 23
+        },
+        {
+          "caller": "POST",
+          "callee": "request.text",
+          "lineNumber": 26
+        },
+        {
+          "caller": "POST",
+          "callee": "verifyZenoWebhook",
+          "lineNumber": 27
+        },
+        {
+          "caller": "POST",
+          "callee": "NextResponse.json",
+          "lineNumber": 28
+        },
+        {
+          "caller": "POST",
+          "callee": "JSON.parse",
+          "lineNumber": 33
+        },
+        {
+          "caller": "POST",
+          "callee": "raiseAlert",
+          "lineNumber": 35
+        },
+        {
+          "caller": "POST",
+          "callee": "NextResponse.json",
+          "lineNumber": 41
+        },
+        {
+          "caller": "POST",
+          "callee": "request.headers.get",
+          "lineNumber": 45
+        },
+        {
+          "caller": "POST",
+          "callee": "raiseAlert",
+          "lineNumber": 47
+        },
+        {
+          "caller": "POST",
+          "callee": "NextResponse.json",
+          "lineNumber": 53
+        },
+        {
+          "caller": "POST",
+          "callee": "orderRepository",
+          "lineNumber": 57
+        },
+        {
+          "caller": "POST",
+          "callee": "store.hasWebhookEvent",
+          "lineNumber": 58
+        },
+        {
+          "caller": "POST",
+          "callee": "NextResponse.json",
+          "lineNumber": 59
+        },
+        {
+          "caller": "POST",
+          "callee": "store.recordWebhookEvent",
+          "lineNumber": 65
+        },
+        {
+          "caller": "POST",
+          "callee": "NextResponse.json",
+          "lineNumber": 66
+        },
+        {
+          "caller": "POST",
+          "callee": "toMinorUnits",
+          "lineNumber": 72
+        },
+        {
+          "caller": "POST",
+          "callee": "raiseAlert",
+          "lineNumber": 74
+        },
+        {
+          "caller": "POST",
+          "callee": "NextResponse.json",
+          "lineNumber": 80
+        },
+        {
+          "caller": "POST",
+          "callee": "store.byPaymentReference",
+          "lineNumber": 83
+        },
+        {
+          "caller": "POST",
+          "callee": "raiseAlert",
+          "lineNumber": 87
+        },
+        {
+          "caller": "POST",
+          "callee": "store.recordWebhookEvent",
+          "lineNumber": 97
+        },
+        {
+          "caller": "POST",
+          "callee": "NextResponse.json",
+          "lineNumber": 98
+        },
+        {
+          "caller": "POST",
+          "callee": "acceptVerifiedPayment",
+          "lineNumber": 101
+        },
+        {
+          "caller": "POST",
+          "callee": "raiseAlert",
+          "lineNumber": 111
+        },
+        {
+          "caller": "POST",
+          "callee": "startProvisionWorkflow",
+          "lineNumber": 130
+        },
+        {
+          "caller": "POST",
+          "callee": "store.recordWebhookEvent",
+          "lineNumber": 136
+        },
+        {
+          "caller": "POST",
+          "callee": "NextResponse.json",
+          "lineNumber": 137
+        },
+        {
+          "caller": "POST",
+          "callee": "raiseAlert",
+          "lineNumber": 139
+        },
+        {
+          "caller": "POST",
+          "callee": "NextResponse.json",
+          "lineNumber": 145
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 3,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/alerts.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 221,
+      "nonEmptyLines": 196,
+      "functions": [
+        {
+          "name": "setAlertBackgroundScheduler",
+          "startLine": 54,
+          "endLine": 56,
+          "params": [
+            "next"
+          ]
+        },
+        {
+          "name": "resetAlertThrottle",
+          "startLine": 59,
+          "endLine": 61,
+          "params": []
+        },
+        {
+          "name": "scrub",
+          "startLine": 63,
+          "endLine": 68,
+          "params": [
+            "value",
+            "limit"
+          ]
+        },
+        {
+          "name": "sanitizeContext",
+          "startLine": 70,
+          "endLine": 83,
+          "params": [
+            "context"
+          ]
+        },
+        {
+          "name": "normalizeAlert",
+          "startLine": 85,
+          "endLine": 94,
+          "params": [
+            "input",
+            "now"
+          ]
+        },
+        {
+          "name": "logAlert",
+          "startLine": 96,
+          "endLine": 105,
+          "params": [
+            "alert"
+          ]
+        },
+        {
+          "name": "alertText",
+          "startLine": 107,
+          "endLine": 114,
+          "params": [
+            "alert"
+          ]
+        },
+        {
+          "name": "safeHost",
+          "startLine": 116,
+          "endLine": 122,
+          "params": [
+            "url"
+          ]
+        },
+        {
+          "name": "buildAlertPayload",
+          "startLine": 134,
+          "endLine": 156,
+          "params": [
+            "url",
+            "alert"
+          ]
+        },
+        {
+          "name": "deliverAlert",
+          "startLine": 158,
+          "endLine": 180,
+          "params": [
+            "url",
+            "alert",
+            "fetchImpl"
+          ]
+        },
+        {
+          "name": "throttled",
+          "startLine": 182,
+          "endLine": 188,
+          "params": [
+            "code",
+            "cooldownMs",
+            "nowMs"
+          ]
+        },
+        {
+          "name": "raiseAlert",
+          "startLine": 196,
+          "endLine": 221,
+          "params": [
+            "input",
+            "options"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "setAlertBackgroundScheduler",
+          "line": 54,
+          "isDefault": false
+        },
+        {
+          "name": "resetAlertThrottle",
+          "line": 59,
+          "isDefault": false
+        },
+        {
+          "name": "normalizeAlert",
+          "line": 85,
+          "isDefault": false
+        },
+        {
+          "name": "buildAlertPayload",
+          "line": 134,
+          "isDefault": false
+        },
+        {
+          "name": "deliverAlert",
+          "line": 158,
+          "isDefault": false
+        },
+        {
+          "name": "raiseAlert",
+          "line": 196,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "resetAlertThrottle",
+          "callee": "lastDelivered.clear",
+          "lineNumber": 60
+        },
+        {
+          "caller": "scrub",
+          "callee": "value\n    .replace(EMAIL, \"[redacted-email]\")\n    .replace(PREFIXED_SECRET, \"[redacted]\")\n    .slice",
+          "lineNumber": 64
+        },
+        {
+          "caller": "scrub",
+          "callee": "value\n    .replace(EMAIL, \"[redacted-email]\")\n    .replace",
+          "lineNumber": 64
+        },
+        {
+          "caller": "scrub",
+          "callee": "value\n    .replace",
+          "lineNumber": 64
+        },
+        {
+          "caller": "sanitizeContext",
+          "callee": "Object.entries",
+          "lineNumber": 74
+        },
+        {
+          "caller": "sanitizeContext",
+          "callee": "SENSITIVE_KEY.test",
+          "lineNumber": 75
+        },
+        {
+          "caller": "sanitizeContext",
+          "callee": "scrub",
+          "lineNumber": 79
+        },
+        {
+          "caller": "normalizeAlert",
+          "callee": "scrub",
+          "lineNumber": 88
+        },
+        {
+          "caller": "normalizeAlert",
+          "callee": "scrub",
+          "lineNumber": 90
+        },
+        {
+          "caller": "normalizeAlert",
+          "callee": "sanitizeContext",
+          "lineNumber": 91
+        },
+        {
+          "caller": "normalizeAlert",
+          "callee": "now.toISOString",
+          "lineNumber": 92
+        },
+        {
+          "caller": "logAlert",
+          "callee": "JSON.stringify",
+          "lineNumber": 99
+        },
+        {
+          "caller": "logAlert",
+          "callee": "console.error",
+          "lineNumber": 100
+        },
+        {
+          "caller": "logAlert",
+          "callee": "console.warn",
+          "lineNumber": 101
+        },
+        {
+          "caller": "alertText",
+          "callee": "Object.entries(alert.context)\n    .map(([key, value]) => `${key}=${value}`)\n    .join",
+          "lineNumber": 108
+        },
+        {
+          "caller": "alertText",
+          "callee": "Object.entries(alert.context)\n    .map",
+          "lineNumber": 108
+        },
+        {
+          "caller": "alertText",
+          "callee": "Object.entries",
+          "lineNumber": 108
+        },
+        {
+          "caller": "alertText",
+          "callee": "alert.severity.toUpperCase",
+          "lineNumber": 111
+        },
+        {
+          "caller": "safeHost",
+          "callee": "new URL(url).hostname.toLowerCase",
+          "lineNumber": 118
+        },
+        {
+          "caller": "buildAlertPayload",
+          "callee": "alertText(alert).slice",
+          "lineNumber": 135
+        },
+        {
+          "caller": "buildAlertPayload",
+          "callee": "alertText",
+          "lineNumber": 135
+        },
+        {
+          "caller": "buildAlertPayload",
+          "callee": "safeHost",
+          "lineNumber": 136
+        },
+        {
+          "caller": "buildAlertPayload",
+          "callee": "host.endsWith",
+          "lineNumber": 138
+        },
+        {
+          "caller": "buildAlertPayload",
+          "callee": "host.endsWith",
+          "lineNumber": 141
+        },
+        {
+          "caller": "buildAlertPayload",
+          "callee": "host.endsWith",
+          "lineNumber": 141
+        },
+        {
+          "caller": "buildAlertPayload",
+          "callee": "text.slice",
+          "lineNumber": 142
+        },
+        {
+          "caller": "buildAlertPayload",
+          "callee": "new URL(url).searchParams.get",
+          "lineNumber": 147
+        },
+        {
+          "caller": "deliverAlert",
+          "callee": "buildAlertPayload",
+          "lineNumber": 163
+        },
+        {
+          "caller": "deliverAlert",
+          "callee": "fetchImpl",
+          "lineNumber": 167
+        },
+        {
+          "caller": "deliverAlert",
+          "callee": "JSON.stringify",
+          "lineNumber": 170
+        },
+        {
+          "caller": "deliverAlert",
+          "callee": "AbortSignal.timeout",
+          "lineNumber": 172
+        },
+        {
+          "caller": "deliverAlert",
+          "callee": "response.text().catch",
+          "lineNumber": 175
+        },
+        {
+          "caller": "deliverAlert",
+          "callee": "response.text",
+          "lineNumber": 175
+        },
+        {
+          "caller": "throttled",
+          "callee": "lastDelivered.get",
+          "lineNumber": 184
+        },
+        {
+          "caller": "throttled",
+          "callee": "lastDelivered.set",
+          "lineNumber": 186
+        },
+        {
+          "caller": "raiseAlert",
+          "callee": "normalizeAlert",
+          "lineNumber": 201
+        },
+        {
+          "caller": "raiseAlert",
+          "callee": "logAlert",
+          "lineNumber": 202
+        },
+        {
+          "caller": "raiseAlert",
+          "callee": "process.env.ALERT_WEBHOOK_URL?.trim",
+          "lineNumber": 204
+        },
+        {
+          "caller": "raiseAlert",
+          "callee": "throttled",
+          "lineNumber": 206
+        },
+        {
+          "caller": "raiseAlert",
+          "callee": "now.getTime",
+          "lineNumber": 206
+        },
+        {
+          "caller": "raiseAlert",
+          "callee": "deliverAlert",
+          "lineNumber": 210
+        },
+        {
+          "caller": "raiseAlert",
+          "callee": "scheduler",
+          "lineNumber": 213
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 6,
+        "functionCount": 12,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/backup-freshness.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 98,
+      "nonEmptyLines": 87,
+      "functions": [
+        {
+          "name": "backupEnvironment",
+          "startLine": 15,
+          "endLine": 19,
+          "params": [
+            "target"
+          ]
+        },
+        {
+          "name": "checkBackupFreshness",
+          "startLine": 28,
+          "endLine": 98,
+          "params": [
+            "db",
+            "target",
+            "deps"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "BACKUP_MAX_AGE_MS",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "backupEnvironment",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "checkBackupFreshness",
+          "line": 28,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "checkBackupFreshness",
+          "callee": "backupEnvironment",
+          "lineNumber": 33
+        },
+        {
+          "caller": "checkBackupFreshness",
+          "callee": "raiseAlert",
+          "lineNumber": 36
+        },
+        {
+          "caller": "checkBackupFreshness",
+          "callee": "await db\n      .prepare(\n        \"SELECT exported_at FROM backup_heartbeat WHERE environment = ? ORDER BY exported_at DESC LIMIT 1\",\n      )\n      .bind(environment)\n      .first",
+          "lineNumber": 41
+        },
+        {
+          "caller": "checkBackupFreshness",
+          "callee": "db\n      .prepare(\n        \"SELECT exported_at FROM backup_heartbeat WHERE environment = ? ORDER BY exported_at DESC LIMIT 1\",\n      )\n      .bind",
+          "lineNumber": 41
+        },
+        {
+          "caller": "checkBackupFreshness",
+          "callee": "db\n      .prepare",
+          "lineNumber": 41
+        },
+        {
+          "caller": "checkBackupFreshness",
+          "callee": "alert",
+          "lineNumber": 48
+        },
+        {
+          "caller": "checkBackupFreshness",
+          "callee": "alert",
+          "lineNumber": 59
+        },
+        {
+          "caller": "checkBackupFreshness",
+          "callee": "Date.parse",
+          "lineNumber": 69
+        },
+        {
+          "caller": "checkBackupFreshness",
+          "callee": "Number.isFinite",
+          "lineNumber": 70
+        },
+        {
+          "caller": "checkBackupFreshness",
+          "callee": "alert",
+          "lineNumber": 71
+        },
+        {
+          "caller": "checkBackupFreshness",
+          "callee": "now.getTime",
+          "lineNumber": 81
+        },
+        {
+          "caller": "checkBackupFreshness",
+          "callee": "alert",
+          "lineNumber": 83
+        },
+        {
+          "caller": "checkBackupFreshness",
+          "callee": "Math.floor",
+          "lineNumber": 89
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/checkout.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 250,
+      "nonEmptyLines": 223,
+      "functions": [
+        {
+          "name": "renewalReserveCents",
+          "startLine": 41,
+          "endLine": 44,
+          "params": [
+            "raw"
+          ]
+        },
+        {
+          "name": "parseCheckoutInput",
+          "startLine": 49,
+          "endLine": 94,
+          "params": [
+            "payload"
+          ]
+        },
+        {
+          "name": "formatAmount",
+          "startLine": 97,
+          "endLine": 102,
+          "params": [
+            "cents"
+          ]
+        },
+        {
+          "name": "createOrderCheckout",
+          "startLine": 111,
+          "endLine": 250,
+          "params": [
+            "payload",
+            "options"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "CheckoutError",
+          "startLine": 25,
+          "endLine": 34,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CheckoutError",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "renewalReserveCents",
+          "line": 41,
+          "isDefault": false
+        },
+        {
+          "name": "parseCheckoutInput",
+          "line": 49,
+          "isDefault": false
+        },
+        {
+          "name": "formatAmount",
+          "line": 97,
+          "isDefault": false
+        },
+        {
+          "name": "createOrderCheckout",
+          "line": 111,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 31
+        },
+        {
+          "caller": "renewalReserveCents",
+          "callee": "Number",
+          "lineNumber": 42
+        },
+        {
+          "caller": "renewalReserveCents",
+          "callee": "Number.isInteger",
+          "lineNumber": 43
+        },
+        {
+          "caller": "parseCheckoutInput",
+          "callee": "Array.isArray",
+          "lineNumber": 50
+        },
+        {
+          "caller": "parseCheckoutInput",
+          "callee": "record.sku.trim",
+          "lineNumber": 55
+        },
+        {
+          "caller": "parseCheckoutInput",
+          "callee": "record.os.trim",
+          "lineNumber": 58
+        },
+        {
+          "caller": "parseCheckoutInput",
+          "callee": "isCycle",
+          "lineNumber": 62
+        },
+        {
+          "caller": "parseCheckoutInput",
+          "callee": "record.email.trim().toLowerCase",
+          "lineNumber": 72
+        },
+        {
+          "caller": "parseCheckoutInput",
+          "callee": "record.email.trim",
+          "lineNumber": 72
+        },
+        {
+          "caller": "parseCheckoutInput",
+          "callee": "EMAIL.test",
+          "lineNumber": 73
+        },
+        {
+          "caller": "parseCheckoutInput",
+          "callee": "record.turnstileToken.trim",
+          "lineNumber": 90
+        },
+        {
+          "caller": "formatAmount",
+          "callee": "Number.isInteger",
+          "lineNumber": 98
+        },
+        {
+          "caller": "formatAmount",
+          "callee": "(cents / 100).toFixed",
+          "lineNumber": 101
+        },
+        {
+          "caller": "createOrderCheckout",
+          "callee": "parseCheckoutInput",
+          "lineNumber": 115
+        },
+        {
+          "caller": "createOrderCheckout",
+          "callee": "verifyTurnstile",
+          "lineNumber": 120
+        },
+        {
+          "caller": "createOrderCheckout",
+          "callee": "verification.codes.includes",
+          "lineNumber": 122
+        },
+        {
+          "caller": "createOrderCheckout",
+          "callee": "loadShopCatalog",
+          "lineNumber": 135
+        },
+        {
+          "caller": "createOrderCheckout",
+          "callee": "raiseAlert",
+          "lineNumber": 138
+        },
+        {
+          "caller": "createOrderCheckout",
+          "callee": "shop.plans.find",
+          "lineNumber": 147
+        },
+        {
+          "caller": "createOrderCheckout",
+          "callee": "shop.catalog.os.some",
+          "lineNumber": 149
+        },
+        {
+          "caller": "createOrderCheckout",
+          "callee": "priceForCycle",
+          "lineNumber": 153
+        },
+        {
+          "caller": "createOrderCheckout",
+          "callee": "getAccount",
+          "lineNumber": 164
+        },
+        {
+          "caller": "createOrderCheckout",
+          "callee": "raiseAlert",
+          "lineNumber": 169
+        },
+        {
+          "caller": "createOrderCheckout",
+          "callee": "renewalReserveCents",
+          "lineNumber": 182
+        },
+        {
+          "caller": "createOrderCheckout",
+          "callee": "raiseAlert",
+          "lineNumber": 186
+        },
+        {
+          "caller": "createOrderCheckout",
+          "callee": "quoteServerCapacity",
+          "lineNumber": 205
+        },
+        {
+          "caller": "createOrderCheckout",
+          "callee": "raiseAlert",
+          "lineNumber": 209
+        },
+        {
+          "caller": "createOrderCheckout",
+          "callee": "createOrder",
+          "lineNumber": 222
+        },
+        {
+          "caller": "createOrderCheckout",
+          "callee": "options.origin?.replace",
+          "lineNumber": 232
+        },
+        {
+          "caller": "createOrderCheckout",
+          "callee": "createCheckout",
+          "lineNumber": 235
+        },
+        {
+          "caller": "createOrderCheckout",
+          "callee": "String",
+          "lineNumber": 236
+        },
+        {
+          "caller": "createOrderCheckout",
+          "callee": "formatAmount",
+          "lineNumber": 237
+        },
+        {
+          "caller": "createOrderCheckout",
+          "callee": "updateOrder",
+          "lineNumber": 242
+        },
+        {
+          "caller": "createOrderCheckout",
+          "callee": "updateOrder",
+          "lineNumber": 248
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 5,
+        "functionCount": 4,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/lib/payments.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 38,
+      "nonEmptyLines": 36,
+      "functions": [
+        {
+          "name": "acceptVerifiedPayment",
+          "startLine": 15,
+          "endLine": 38,
+          "params": [
+            "store",
+            "payment"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "acceptVerifiedPayment",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "acceptVerifiedPayment",
+          "callee": "store.byPaymentReference",
+          "lineNumber": 16
+        },
+        {
+          "caller": "acceptVerifiedPayment",
+          "callee": "store.claimPayment",
+          "lineNumber": 31
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/turnstile.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 35,
+      "nonEmptyLines": 31,
+      "functions": [
+        {
+          "name": "verifyTurnstile",
+          "startLine": 12,
+          "endLine": 35,
+          "params": [
+            "token",
+            "remoteIp",
+            "secret",
+            "endpoint"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "verifyTurnstile",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "verifyTurnstile",
+          "callee": "body.set",
+          "lineNumber": 22
+        },
+        {
+          "caller": "verifyTurnstile",
+          "callee": "fetch",
+          "lineNumber": 25
+        },
+        {
+          "caller": "verifyTurnstile",
+          "callee": "response.json",
+          "lineNumber": 27
+        },
+        {
+          "caller": "verifyTurnstile",
+          "callee": "Boolean",
+          "lineNumber": 31
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/workflow-dispatch.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 33,
+      "nonEmptyLines": 29,
+      "functions": [
+        {
+          "name": "startProvisionWorkflow",
+          "startLine": 14,
+          "endLine": 33,
+          "params": [
+            "orderId"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "startProvisionWorkflow",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "startProvisionWorkflow",
+          "callee": "getCloudflareContext",
+          "lineNumber": 18
+        },
+        {
+          "caller": "startProvisionWorkflow",
+          "callee": "binding.create",
+          "lineNumber": 24
+        },
+        {
+          "caller": "startProvisionWorkflow",
+          "callee": "/already exists|duplicate/i.test",
+          "lineNumber": 27
+        },
+        {
+          "caller": "startProvisionWorkflow",
+          "callee": "String",
+          "lineNumber": 27
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/zenobank.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 163,
+      "nonEmptyLines": 148,
+      "functions": [
+        {
+          "name": "baseUrl",
+          "startLine": 45,
+          "endLine": 48,
+          "params": []
+        },
+        {
+          "name": "apiKey",
+          "startLine": 50,
+          "endLine": 61,
+          "params": []
+        },
+        {
+          "name": "createCheckout",
+          "startLine": 63,
+          "endLine": 93,
+          "params": [
+            "input"
+          ]
+        },
+        {
+          "name": "toMinorUnits",
+          "startLine": 96,
+          "endLine": 100,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "decodeBase64",
+          "startLine": 102,
+          "endLine": 110,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "constantTimeEqual",
+          "startLine": 112,
+          "endLine": 121,
+          "params": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "name": "verifyZenoWebhook",
+          "startLine": 128,
+          "endLine": 163,
+          "params": [
+            "rawBody",
+            "headers",
+            "secret"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "createCheckout",
+          "line": 63,
+          "isDefault": false
+        },
+        {
+          "name": "toMinorUnits",
+          "line": 96,
+          "isDefault": false
+        },
+        {
+          "name": "verifyZenoWebhook",
+          "line": 128,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "baseUrl",
+          "callee": "process.env.ZENO_BASE_URL?.trim",
+          "lineNumber": 46
+        },
+        {
+          "caller": "baseUrl",
+          "callee": "raw.replace",
+          "lineNumber": 47
+        },
+        {
+          "caller": "apiKey",
+          "callee": "process.env.ZENO_API_KEY?.trim",
+          "lineNumber": 51
+        },
+        {
+          "caller": "apiKey",
+          "callee": "raiseAlert",
+          "lineNumber": 53
+        },
+        {
+          "caller": "createCheckout",
+          "callee": "apiKey",
+          "lineNumber": 64
+        },
+        {
+          "caller": "createCheckout",
+          "callee": "fetch",
+          "lineNumber": 67
+        },
+        {
+          "caller": "createCheckout",
+          "callee": "baseUrl",
+          "lineNumber": 67
+        },
+        {
+          "caller": "createCheckout",
+          "callee": "JSON.stringify",
+          "lineNumber": 70
+        },
+        {
+          "caller": "createCheckout",
+          "callee": "AbortSignal.timeout",
+          "lineNumber": 71
+        },
+        {
+          "caller": "createCheckout",
+          "callee": "raiseAlert",
+          "lineNumber": 74
+        },
+        {
+          "caller": "createCheckout",
+          "callee": "raiseAlert",
+          "lineNumber": 84
+        },
+        {
+          "caller": "createCheckout",
+          "callee": "response.json",
+          "lineNumber": 92
+        },
+        {
+          "caller": "toMinorUnits",
+          "callee": "/^\\d+(\\.\\d{1,2})?$/.test",
+          "lineNumber": 97
+        },
+        {
+          "caller": "toMinorUnits",
+          "callee": "value.split",
+          "lineNumber": 98
+        },
+        {
+          "caller": "toMinorUnits",
+          "callee": "Number",
+          "lineNumber": 99
+        },
+        {
+          "caller": "toMinorUnits",
+          "callee": "Number",
+          "lineNumber": 99
+        },
+        {
+          "caller": "toMinorUnits",
+          "callee": "(fraction + \"00\").slice",
+          "lineNumber": 99
+        },
+        {
+          "caller": "decodeBase64",
+          "callee": "\"=\".repeat",
+          "lineNumber": 103
+        },
+        {
+          "caller": "decodeBase64",
+          "callee": "atob",
+          "lineNumber": 104
+        },
+        {
+          "caller": "decodeBase64",
+          "callee": "binary.charCodeAt",
+          "lineNumber": 107
+        },
+        {
+          "caller": "constantTimeEqual",
+          "callee": "new TextEncoder().encode",
+          "lineNumber": 113
+        },
+        {
+          "caller": "constantTimeEqual",
+          "callee": "new TextEncoder().encode",
+          "lineNumber": 114
+        },
+        {
+          "caller": "verifyZenoWebhook",
+          "callee": "headers.get",
+          "lineNumber": 133
+        },
+        {
+          "caller": "verifyZenoWebhook",
+          "callee": "headers.get",
+          "lineNumber": 134
+        },
+        {
+          "caller": "verifyZenoWebhook",
+          "callee": "headers.get",
+          "lineNumber": 135
+        },
+        {
+          "caller": "verifyZenoWebhook",
+          "callee": "Math.abs",
+          "lineNumber": 138
+        },
+        {
+          "caller": "verifyZenoWebhook",
+          "callee": "Date.now",
+          "lineNumber": 138
+        },
+        {
+          "caller": "verifyZenoWebhook",
+          "callee": "Number",
+          "lineNumber": 138
+        },
+        {
+          "caller": "verifyZenoWebhook",
+          "callee": "Number.isFinite",
+          "lineNumber": 139
+        },
+        {
+          "caller": "verifyZenoWebhook",
+          "callee": "secret.startsWith",
+          "lineNumber": 141
+        },
+        {
+          "caller": "verifyZenoWebhook",
+          "callee": "secret.slice",
+          "lineNumber": 141
+        },
+        {
+          "caller": "verifyZenoWebhook",
+          "callee": "crypto.subtle.importKey",
+          "lineNumber": 142
+        },
+        {
+          "caller": "verifyZenoWebhook",
+          "callee": "decodeBase64",
+          "lineNumber": 144
+        },
+        {
+          "caller": "verifyZenoWebhook",
+          "callee": "crypto.subtle.sign",
+          "lineNumber": 150
+        },
+        {
+          "caller": "verifyZenoWebhook",
+          "callee": "new TextEncoder().encode",
+          "lineNumber": 153
+        },
+        {
+          "caller": "verifyZenoWebhook",
+          "callee": "btoa",
+          "lineNumber": 156
+        },
+        {
+          "caller": "verifyZenoWebhook",
+          "callee": "String.fromCharCode",
+          "lineNumber": 156
+        },
+        {
+          "caller": "verifyZenoWebhook",
+          "callee": "signatureHeader.split(\" \").some",
+          "lineNumber": 159
+        },
+        {
+          "caller": "verifyZenoWebhook",
+          "callee": "signatureHeader.split",
+          "lineNumber": 159
+        },
+        {
+          "caller": "verifyZenoWebhook",
+          "callee": "entry.split",
+          "lineNumber": 160
+        },
+        {
+          "caller": "verifyZenoWebhook",
+          "callee": "Boolean",
+          "lineNumber": 161
+        },
+        {
+          "caller": "verifyZenoWebhook",
+          "callee": "constantTimeEqual",
+          "lineNumber": 161
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 3,
+        "functionCount": 7,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/alerts.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 196,
+      "nonEmptyLines": 182,
+      "functions": [
+        {
+          "name": "sample",
+          "startLine": 13,
+          "endLine": 23,
+          "params": [
+            "overrides"
+          ]
+        },
+        {
+          "name": "captureConsole",
+          "startLine": 25,
+          "endLine": 42,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "captureConsole",
+          "callee": "lines.push",
+          "lineNumber": 30
+        },
+        {
+          "caller": "captureConsole",
+          "callee": "args.map((value) => String(value)).join",
+          "lineNumber": 30
+        },
+        {
+          "caller": "captureConsole",
+          "callee": "args.map",
+          "lineNumber": 30
+        },
+        {
+          "caller": "captureConsole",
+          "callee": "String",
+          "lineNumber": 30
+        },
+        {
+          "caller": "captureConsole",
+          "callee": "lines.push",
+          "lineNumber": 33
+        },
+        {
+          "caller": "captureConsole",
+          "callee": "args.map((value) => String(value)).join",
+          "lineNumber": 33
+        },
+        {
+          "caller": "captureConsole",
+          "callee": "args.map",
+          "lineNumber": 33
+        },
+        {
+          "caller": "captureConsole",
+          "callee": "String",
+          "lineNumber": 33
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/backup-freshness.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 108,
+      "nonEmptyLines": 99,
+      "functions": [
+        {
+          "name": "database",
+          "startLine": 13,
+          "endLine": 27,
+          "params": [
+            "row",
+            "throws"
+          ]
+        },
+        {
+          "name": "recorder",
+          "startLine": 29,
+          "endLine": 37,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "recorder",
+          "callee": "alerts.push",
+          "lineNumber": 34
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/turnstile.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 63,
+      "nonEmptyLines": 57,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/zenobank.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 100,
+      "nonEmptyLines": 92,
+      "functions": [
+        {
+          "name": "now",
+          "startLine": 8,
+          "endLine": 8,
+          "params": []
+        },
+        {
+          "name": "signature",
+          "startLine": 10,
+          "endLine": 14,
+          "params": [
+            "body",
+            "id",
+            "timestamp"
+          ]
+        },
+        {
+          "name": "headers",
+          "startLine": 16,
+          "endLine": 27,
+          "params": [
+            "body",
+            "options"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "now",
+          "callee": "Math.floor",
+          "lineNumber": 8
+        },
+        {
+          "caller": "now",
+          "callee": "Date.now",
+          "lineNumber": 8
+        },
+        {
+          "caller": "signature",
+          "callee": "now",
+          "lineNumber": 10
+        },
+        {
+          "caller": "signature",
+          "callee": "createHmac(\"sha256\", Buffer.from(signingKey))\n    .update(`${id}.${timestamp}.${body}`)\n    .digest",
+          "lineNumber": 11
+        },
+        {
+          "caller": "signature",
+          "callee": "createHmac(\"sha256\", Buffer.from(signingKey))\n    .update",
+          "lineNumber": 11
+        },
+        {
+          "caller": "signature",
+          "callee": "createHmac",
+          "lineNumber": 11
+        },
+        {
+          "caller": "signature",
+          "callee": "Buffer.from",
+          "lineNumber": 11
+        },
+        {
+          "caller": "headers",
+          "callee": "now",
+          "lineNumber": 21
+        },
+        {
+          "caller": "headers",
+          "callee": "String",
+          "lineNumber": 24
+        },
+        {
+          "caller": "headers",
+          "callee": "signature",
+          "lineNumber": 25
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    }
+  ]
+}

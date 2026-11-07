@@ -1,0 +1,165 @@
+[
+  {
+    "order": 1,
+    "title": "Project Overview and Architecture",
+    "description": "Start here: the README introduces the controlled RDP.monster reseller pilot — a single Next.js 15 / React 19 app that resells provider-managed servers, deployed to Cloudflare Workers through OpenNext with D1 storage and a Zeno crypto checkout. docs/ARCHITECTURE.md then names the moving parts you will meet step by step: custom-worker.ts as the entry, the conditional-claim OrderRepository, the Zeno payment seam, and durable provisioning through the provision Workflow. docs/PRODUCT.md separates what is actually shipped from what is still intended, and the append-only decisions log explains why the pilot's gates exist.",
+    "nodeIds": [
+      "document:README.md",
+      "document:docs/ARCHITECTURE.md",
+      "document:docs/PRODUCT.md",
+      "document:.agents/memory/decisions.md"
+    ]
+  },
+  {
+    "order": 2,
+    "title": "Storefront Shell and Route Pages",
+    "description": "The App Router root layout loads the display and mono Google fonts, declares site metadata/viewport, and composes the global header, the main slot and the footer around every route. The home page loads the live shop catalogue and renders the hero, catalogue, how-it-works, spec-sheet, privacy, FAQ and closing CTA sections, while globals.css implements the whole design system as an OKLCH custom-property palette. SiteHeader and SiteFooter are the shared chrome, including the checkout-aware call to action and the legal policy links that appear on every page.",
+    "nodeIds": [
+      "file:src/app/layout.tsx",
+      "file:src/app/page.tsx",
+      "file:src/app/globals.css",
+      "file:src/components/SiteHeader.tsx",
+      "file:src/components/SiteFooter.tsx"
+    ]
+  },
+  {
+    "order": 3,
+    "title": "Marketing and Plans UI Components",
+    "description": "These client and server components turn the catalogue data from the previous step into a shoppable page. CatalogueSection frames the plans console with a numbered heading, intro copy and a catalogue error state, passing the Turnstile site key down, while PlansConsole is the interactive configurator with location, tier, OS and billing-cycle pickers, live USD pricing and a redirect into Zeno hosted checkout. Hero and TerminalCard supply the marketing proof — the hero derives a terminal preview from the first catalogue plan, and Faq keeps a single answer open at a time from the shared question sets.",
+    "nodeIds": [
+      "file:src/components/CatalogueSection.tsx",
+      "file:src/components/PlansConsole.tsx",
+      "file:src/components/Hero.tsx",
+      "file:src/components/TerminalCard.tsx",
+      "file:src/components/Faq.tsx"
+    ]
+  },
+  {
+    "order": 4,
+    "title": "Catalogue Assembly, Pricing and Supplier Client",
+    "description": "Here is the domain work behind the price tags you just saw. catalog.ts assembles the shop catalogue from the reseller API, applying the retail markup and reseller discount across every billing cycle and deriving each plan's monthly retail and margin; pricing.ts holds the primitives (billing cycles and month counts, RETAIL_MULTIPLIER retail price, supplier cost and margin maths, currency formatting). rdpmonster.ts is the typed supplier client — catalog, account, server lookup and creation, capacity quotes, credentials, power actions and deletion — with retries, timeouts, alerting and ApiError mapping, and the catalog route exposes the trimmed plan fields plus the reseller discount as JSON while raising a warning alert if assembly fails.",
+    "nodeIds": [
+      "file:src/lib/catalog.ts",
+      "file:src/lib/pricing.ts",
+      "file:src/lib/rdpmonster.ts",
+      "file:src/app/api/catalog/route.ts",
+      "file:src/lib/catalog-labels.ts"
+    ]
+  },
+  {
+    "order": 5,
+    "title": "Checkout Orchestration and Abuse Controls",
+    "description": "The POST /api/checkout handler fails closed before it ever touches the catalogue: it checks the checkout master switch and ZENO_API_KEY, then applies Cloudflare edge rate limiting via abuse.ts before delegating to createOrderCheckout and translating CheckoutError into HTTP responses. checkout.ts is the orchestration itself — validate input, verify Turnstile, price the plan, quote provider capacity, create the order, and open a Zeno Bank payment session — so a single function owns the whole purchase funnel. checkout-config.ts deliberately holds only the client-safe flags (CHECKOUT_AVAILABLE and the unavailable message) so the browser bundle never imports the server-only orchestration.",
+    "nodeIds": [
+      "file:src/app/api/checkout/route.ts",
+      "file:src/lib/checkout.ts",
+      "file:src/lib/turnstile.ts",
+      "file:src/lib/abuse.ts",
+      "file:src/lib/checkout-config.ts"
+    ]
+  },
+  {
+    "order": 6,
+    "title": "Payment Settlement and Zeno Webhooks",
+    "description": "Payment is the seam between the storefront and the outside world. zenobank.ts creates checkout sessions and verifies inbound webhook signatures with constant-time HMAC-SHA256 comparison, signature.ts provides the shared timing-safe verification that also accepts base64 and hex candidate signatures and enforces timestamp freshness, and payments.ts accepts a verified payment by resolving the matching order and atomically claiming it so provisioning proceeds exactly once. The Zeno webhook route ties it together: verify the signature, deduplicate the event, match the order, and dispatch the provisioning workflow on accepted payment — turning an external callback into an exactly-once internal command.",
+    "nodeIds": [
+      "file:src/lib/zenobank.ts",
+      "file:src/lib/payments.ts",
+      "file:src/app/api/webhooks/zenobank/route.ts",
+      "file:src/lib/signature.ts"
+    ]
+  },
+  {
+    "order": 7,
+    "title": "D1 Data Access Layer",
+    "description": "Now that orders exist, look at where they live. storage/types.ts defines the shared vocabulary — the OrderStatus union, the Order row shape, and the SqlStatement/SqlDatabase interfaces that both drivers implement, which is why the same repository works in Node and on Workers. database.cloudflare.ts resolves the request-scoped D1 binding through getCloudflareContext, database.ts opens the local SQLite store for Node, and storage/repository.ts layers order CRUD plus the atomic single-winner claims for payments, provisioning, power actions, credentials and credential emails on top. store.ts is the thin async facade the API routes and domain logic actually call.",
+    "nodeIds": [
+      "file:src/lib/storage/types.ts",
+      "file:src/lib/storage/repository.ts",
+      "file:src/lib/store.ts",
+      "file:src/lib/database.cloudflare.ts",
+      "file:src/lib/database.ts"
+    ]
+  },
+  {
+    "order": 8,
+    "title": "Schema and Forward Migrations",
+    "description": "The numbered migrations define the persistence the repository relies on. 0001_orders.sql is the immutable baseline orders table (token, plan SKU, OS, cycle, amount, status, email, provider service_id, encrypted credentials, payment session) with indexes on service_id and the payment session; every later file is additive. 0004 adds webhook_events keyed by the Svix delivery id so at-least-once Zeno replays stay settlement-idempotent, 0006 adds per-order credential-email tracking, 0007 adds cached power state plus the power_actions audit/throttle table, and 0005 creates backup_heartbeat so the scheduled Worker can alert on stale backups.",
+    "nodeIds": [
+      "table:migrations/0001_orders.sql:orders",
+      "table:migrations/0004_webhook_events.sql:webhook_events",
+      "table:migrations/0006_credentials_email.sql:orders",
+      "table:migrations/0007_power_control.sql:power_actions",
+      "table:migrations/0005_backup_heartbeat.sql:backup_heartbeat"
+    ]
+  },
+  {
+    "order": 9,
+    "title": "Durable Provisioning Workflows",
+    "description": "Once a payment is claimed, fulfilment must survive timeouts and retries. The provision Workflow entrypoint drives the shared, step-based provision-flow.ts sequence for one order id: claim intent, create the supplier server, poll for IP and status, store encrypted credentials, and deliver the email — each stage a durable Workflow step that can be retried without repeating earlier side effects. provisioning.ts is the inline fallback for environments without Workflows and classifies creation failures as certain rejections or review-required outcomes, workflow-dispatch.ts sends the order to the Workflow while tolerating already-exists errors, and email.ts renders and sends the server-ready message at most once per successful claim with bounded retries and alerting.",
+    "nodeIds": [
+      "file:src/workflows/provision.ts",
+      "file:src/lib/provision-flow.ts",
+      "file:src/lib/provisioning.ts",
+      "file:src/lib/workflow-dispatch.ts",
+      "file:src/lib/email.ts"
+    ]
+  },
+  {
+    "order": 10,
+    "title": "Order Lifecycle, Supplier Webhooks and Power Control",
+    "description": "This step covers everything that happens after provisioning. supplier-events.ts classifies raw RDP Monster webhook payloads into typed events (server status, credentials, capacity) so the signed webhook route can handle each kind explicitly instead of guessing. orders.ts projects the client-safe order view, refreshes supplier status and encrypted credentials, and cancels orders whose servers vanished upstream, while order-actions.ts claims a power action to prevent duplicate submissions, calls the supplier power endpoint and records the outcome. The bearer-token route plus OrderConsole.tsx close the loop for the customer: the route hands the URL token to the client console, which polls status, shows credentials with copy buttons and submits start, reboot, shutdown and stop.",
+    "nodeIds": [
+      "file:src/lib/supplier-events.ts",
+      "file:src/lib/orders.ts",
+      "file:src/lib/order-actions.ts",
+      "file:src/app/api/orders/[token]/route.ts",
+      "file:src/components/OrderConsole.tsx"
+    ]
+  },
+  {
+    "order": 11,
+    "title": "Credential Encryption and Security Boundaries",
+    "description": "Customer server passwords are the most sensitive data in the system. crypto.ts encrypts and decrypts them with AES-256-GCM using a key derived from APP_SECRET via scrypt, so ciphertext stored in D1 is useless without the runtime secret. docs/SECURITY.md documents the resulting posture and its known limits — the bearer-link access model, credential-email handling, runtime secrets and stored data, and the scoped GitHub Actions permissions. config:.env.example is the companion contract, listing the non-secret variable names the runtime expects for supplier access, retail markup, encryption, Turnstile, Zeno and alerts without ever containing values.",
+    "nodeIds": [
+      "file:src/lib/crypto.ts",
+      "document:docs/SECURITY.md",
+      "config:.env.example"
+    ]
+  },
+  {
+    "order": 12,
+    "title": "Reconciliation, Alerting and Backup Assurance",
+    "description": "Not every order finishes on the happy path, so the system self-heals and reports. reconcile.ts is the bounded reconciliation job that re-dispatches paid orders to the provisioning Workflow, syncs PROVISIONING orders with the supplier, cancels missing servers and sweeps pending credential emails. alerts.ts normalizes, redacts, throttles and delivers operational alerts to an external webhook with a pluggable background scheduler, and backup-freshness.ts reads the newest backup heartbeat in D1 to alert on missing, unparsable or stale backups. docs/MONITORING.md documents the full event catalogue, and the scheduled backup workflow runs the fail-safe D1-to-R2 export that writes those heartbeats.",
+    "nodeIds": [
+      "file:src/lib/reconcile.ts",
+      "file:src/lib/alerts.ts",
+      "file:src/lib/backup-freshness.ts",
+      "document:docs/MONITORING.md",
+      "pipeline:.github/workflows/backup-d1.yml"
+    ]
+  },
+  {
+    "order": 13,
+    "title": "Platform Runtime and Delivery Pipeline",
+    "description": "This step shows how the app actually ships to Cloudflare. custom-worker.ts is the Workers entry that wraps the OpenNext handler, installs the alert background scheduler and, on scheduled events, runs order reconciliation and backup-freshness checks; cloudflare-env.d.ts declares the hand-maintained bindings those handlers rely on (D1, the provisioning Workflow, the checkout rate limiter, Email Service, alert webhook and provider secrets). wrangler.jsonc points main at the custom worker and binds the database, assets, rate limits, cron triggers and variables, while scripts/lib/deployment.ts builds the environment-specific configuration for staging and production. The production deploy workflow reuses CI as a mandatory check job, requires a typed DEPLOY confirmation, verifies required-reviewer protection, checks remote migrations and only then runs wrangler deploy.",
+    "nodeIds": [
+      "file:custom-worker.ts",
+      "file:cloudflare-env.d.ts",
+      "config:wrangler.jsonc",
+      "file:scripts/lib/deployment.ts",
+      "pipeline:.github/workflows/deploy-production.yml"
+    ]
+  },
+  {
+    "order": 14,
+    "title": "Verification Suite and CI Gate",
+    "description": "Finish by seeing how all of the above is proven. tests/integration/cloudflare.test.ts boots the built worker in Miniflare over a real D1 database with stubbed supplier and Zeno HTTP handlers, exercising checkout, webhooks, provisioning, power actions and order export end to end — the closest thing to production without network egress. docs/TEST_PLAN.md explains what npm run ci covers and which external boundaries still need manual approval, package.json defines that whole chain (lint, format check, typecheck, unit tests, Next build, OpenNext/Cloudflare build, integration tests, bundle check), and the ci.yml pipeline runs it on every pull request and main push before uploading credential-free failure logs.",
+    "nodeIds": [
+      "file:tests/integration/cloudflare.test.ts",
+      "document:docs/TEST_PLAN.md",
+      "config:package.json",
+      "pipeline:.github/workflows/ci.yml"
+    ]
+  }
+]

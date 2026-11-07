@@ -1,0 +1,6095 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "3ff2468f8417b70b28eb96b69724c077b275e402",
+  "generatedAt": "2026-11-05T21:46:05.748Z",
+  "files": {
+    ".agents/agent_assets_metadata.toml": {
+      "filePath": ".agents/agent_assets_metadata.toml",
+      "contentHash": "2714bbf4b82caa3742949ef833815dc118eb33e86dbd80da1205fcde5d47fd27",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": false
+    },
+    ".agents/memory/MEMORY.md": {
+      "filePath": ".agents/memory/MEMORY.md",
+      "contentHash": "d0f1917b659957acb97f0fc1c2fe6cbc928e11299e030a9c56e78f59042acbc1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    ".agents/memory/decisions.md": {
+      "filePath": ".agents/memory/decisions.md",
+      "contentHash": "e5a25f0d006e43afdcc3e16fdf3208047ccf3a277a85d4254e0d7403c5ee37d3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 564,
+      "hasStructuralAnalysis": false
+    },
+    ".agents/memory/reseller-launch-scope.md": {
+      "filePath": ".agents/memory/reseller-launch-scope.md",
+      "contentHash": "3ffd85a5dd43c64abfb1569de79e5806dcaf684db33572a207836b94b19739d6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": false
+    },
+    ".env.example": {
+      "filePath": ".env.example",
+      "contentHash": "50398901c0b64200a70f78f3c9a4f806ac8bfca8cbf04d52af508e8e85945fab",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 44,
+      "hasStructuralAnalysis": false
+    },
+    ".github/dependabot.yml": {
+      "filePath": ".github/dependabot.yml",
+      "contentHash": "87223c44aee7ddc5f00a29e03e23da3c604f8f9261d25169485159c6b8ff7e38",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/backup-d1.yml": {
+      "filePath": ".github/workflows/backup-d1.yml",
+      "contentHash": "c3944cc26cc4a4e213735614b559b7a2de78e5b29c5bb82b1d4a8313e8265b82",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 43,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/ci.yml": {
+      "filePath": ".github/workflows/ci.yml",
+      "contentHash": "c6a88982282c04cb1418ceb5314b6b931b7822d510200ea5203d5f63573e17be",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/deploy-production.yml": {
+      "filePath": ".github/workflows/deploy-production.yml",
+      "contentHash": "cc69290791606d943f84d60484d0a3ae5149465beb8f9f143a292127d4801d2c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 57,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/deploy-staging.yml": {
+      "filePath": ".github/workflows/deploy-staging.yml",
+      "contentHash": "0aefaed5898c057429e2298d95acabc8cac42b91bbfbd71fa5b24096c3f55e69",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 54,
+      "hasStructuralAnalysis": false
+    },
+    ".node-version": {
+      "filePath": ".node-version",
+      "contentHash": "0c4bf84f9bedd485b2c4eac05f59e35addc86ce7dbf0d90435528e04384c6314",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    ".npmrc": {
+      "filePath": ".npmrc",
+      "contentHash": "61e64b4f0307b560d97ca155c02f16b68419c9522b057dcba2801911de916aa3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": false
+    },
+    ".prettierignore": {
+      "filePath": ".prettierignore",
+      "contentHash": "b5f294572cf7d98c1e3a1e59713965391d763fc259fe1b697440d49f02a02086",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": false
+    },
+    ".prettierrc.json": {
+      "filePath": ".prettierrc.json",
+      "contentHash": "b17108bcb72f69e0f37b6e5a9f3043acae5ae392348a554c5445ade19d21570f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": false
+    },
+    ".replit": {
+      "filePath": ".replit",
+      "contentHash": "ec9fbd620c2e70507379be37c85ca92d42b4f2b41e384a54c0cd4cd369530217",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 38,
+      "hasStructuralAnalysis": false
+    },
+    ".replitignore": {
+      "filePath": ".replitignore",
+      "contentHash": "c8b8dbe75f764c24d2f1919c2c2fb2abfc4dec4cd764adddf6936e243ca91018",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": false
+    },
+    "AGENTS.md": {
+      "filePath": "AGENTS.md",
+      "contentHash": "ed37744bd72bcf0cf41091925c455a7d82a217401ad08d0a8ffae8a40fb539a2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 47,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "c59314250c3481e08db6955a3baabf8216a592b58cff87166e571ff1c01cb045",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 96,
+      "hasStructuralAnalysis": false
+    },
+    "cloudflare-env.d.ts": {
+      "filePath": "cloudflare-env.d.ts",
+      "contentHash": "50aadc0da1f6120359ec7159411b1e23734c543c465e44b339f1e36321d276aa",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./src/lib/storage/types",
+          "specifiers": [
+            "SqlDatabase"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 51,
+      "hasStructuralAnalysis": true
+    },
+    "cloudflare-modules.d.ts": {
+      "filePath": "cloudflare-modules.d.ts",
+      "contentHash": "b5940dd48ae91a6c00d9477d5ebbfefefe43d874801badd30c09dec77d981593",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": true
+    },
+    "commandcode/plans/whatrdp-redesign.md": {
+      "filePath": "commandcode/plans/whatrdp-redesign.md",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "custom-worker.ts": {
+      "filePath": "custom-worker.ts",
+      "contentHash": "e885d25e476edb9c9cd3c53642ff7d3856457add604f509985fbf3514bae1a46",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./.open-next/worker.js",
+          "specifiers": [
+            "handler"
+          ]
+        },
+        {
+          "source": "./src/lib/reconcile",
+          "specifiers": [
+            "reconcileOrders"
+          ]
+        },
+        {
+          "source": "./src/lib/backup-freshness",
+          "specifiers": [
+            "checkBackupFreshness"
+          ]
+        },
+        {
+          "source": "./src/lib/alerts",
+          "specifiers": [
+            "setAlertBackgroundScheduler"
+          ]
+        }
+      ],
+      "exports": [
+        "ProvisionWorkflow",
+        "DOQueueHandler",
+        "DOShardedTagCache"
+      ],
+      "totalLines": 34,
+      "hasStructuralAnalysis": true
+    },
+    "docs/ARCHITECTURE.md": {
+      "filePath": "docs/ARCHITECTURE.md",
+      "contentHash": "29e31401be09f0cc352eca90825b638d17e99c0f556c501640eb5a737d042f0d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 96,
+      "hasStructuralAnalysis": false
+    },
+    "docs/BACKUPS.md": {
+      "filePath": "docs/BACKUPS.md",
+      "contentHash": "c518e13373ea41d1562b92f9aefaf415160f97f63dc881b2552fbe318fc4b773",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 173,
+      "hasStructuralAnalysis": false
+    },
+    "docs/DEPLOYMENT.md": {
+      "filePath": "docs/DEPLOYMENT.md",
+      "contentHash": "c399a843806e81d5ffd2ee8e038c064e16f8384944ce62fae85b85fca1b400c0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 284,
+      "hasStructuralAnalysis": false
+    },
+    "docs/DEVELOPMENT.md": {
+      "filePath": "docs/DEVELOPMENT.md",
+      "contentHash": "e5968fdb5d14a297db0b8389f9dadbeefdb45ac0a029608de55bcc6df9c2c23d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 46,
+      "hasStructuralAnalysis": false
+    },
+    "docs/LEGAL.md": {
+      "filePath": "docs/LEGAL.md",
+      "contentHash": "8e55fdff8fd9465d8824ffec3d2ce641a4310905a24646ece833f54de71666bf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 86,
+      "hasStructuralAnalysis": false
+    },
+    "docs/MONITORING.md": {
+      "filePath": "docs/MONITORING.md",
+      "contentHash": "a629328f1e139866f32e165cf1abac930651b8cccb7ccc4dd03cf63bbecb007e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 149,
+      "hasStructuralAnalysis": false
+    },
+    "docs/PRODUCT.md": {
+      "filePath": "docs/PRODUCT.md",
+      "contentHash": "740e7003327ef81e8d39c062a3258bddafa908cccc24dd0bab0b21bb1a490b85",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 62,
+      "hasStructuralAnalysis": false
+    },
+    "docs/REPOSITORY-CLEANUP.md": {
+      "filePath": "docs/REPOSITORY-CLEANUP.md",
+      "contentHash": "d6ffc94409f959c50822d3e0e0b5590472f1e656511bc68a1a86f1ef9205dc79",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 27,
+      "hasStructuralAnalysis": false
+    },
+    "docs/SECURITY.md": {
+      "filePath": "docs/SECURITY.md",
+      "contentHash": "77e3d4eb3174675a95bc22b281c1d754acbf852d345733a7b69b9b3cebbbf552",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 84,
+      "hasStructuralAnalysis": false
+    },
+    "docs/TEST_PLAN.md": {
+      "filePath": "docs/TEST_PLAN.md",
+      "contentHash": "8a207d391d59c8546f1ff0989c287ef433b86044809f1ee85f1ca3667ddf6962",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 51,
+      "hasStructuralAnalysis": false
+    },
+    "docs/cloudflare-migration-validation.md": {
+      "filePath": "docs/cloudflare-migration-validation.md",
+      "contentHash": "a17429f24d730e120e3b7ac5c3e2b611bb375c7f34d0f6706cd48a12096f3a66",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 39,
+      "hasStructuralAnalysis": false
+    },
+    "eslint.config.mjs": {
+      "filePath": "eslint.config.mjs",
+      "contentHash": "b52dd71451ffc4b61613d3d947c69f920c50b2235ceab97a2291f7fd83fae4b6",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@eslint/js",
+          "specifiers": [
+            "js"
+          ]
+        },
+        {
+          "source": "typescript-eslint",
+          "specifiers": [
+            "ts"
+          ]
+        },
+        {
+          "source": "eslint-plugin-react-hooks",
+          "specifiers": [
+            "hooks"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 38,
+      "hasStructuralAnalysis": true
+    },
+    "migrations/0001_orders.sql": {
+      "filePath": "migrations/0001_orders.sql",
+      "contentHash": "1d83132ce707db2222c92148d4c4a06a06de8a917cc190cbc66fbd9212852030",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": false
+    },
+    "migrations/0002_payment_reference.sql": {
+      "filePath": "migrations/0002_payment_reference.sql",
+      "contentHash": "b2c09a598e3ab1c10540acc850f08775a7695ffcc9e8cb5b4758f7c9d9894521",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "migrations/0003_charge_currency.sql": {
+      "filePath": "migrations/0003_charge_currency.sql",
+      "contentHash": "d2ce8f3fc473e41bb1890e8a4b9ffb49857c560853a8547caf6f4b4102f0ba6f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": false
+    },
+    "migrations/0004_webhook_events.sql": {
+      "filePath": "migrations/0004_webhook_events.sql",
+      "contentHash": "a2c3f2be453a770fc94d83960927b366a1acafbab4772d99ee9090a38f2f4af9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": false
+    },
+    "migrations/0005_backup_heartbeat.sql": {
+      "filePath": "migrations/0005_backup_heartbeat.sql",
+      "contentHash": "83b244e5dd5c052d21f324698cad85305c13ddac6d1d7e78150a9fb727896d60",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": false
+    },
+    "migrations/0006_credentials_email.sql": {
+      "filePath": "migrations/0006_credentials_email.sql",
+      "contentHash": "8ccab5576f5a5c1fab214a003b8771b0c598ea51d72cedfa0fe224b9fa1bdf4b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "migrations/0007_power_control.sql": {
+      "filePath": "migrations/0007_power_control.sql",
+      "contentHash": "36bcd46d58c43a60411e8eb966309b9756d236074a9e5088631239e267120e28",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": false
+    },
+    "next-env.d.ts": {
+      "filePath": "next-env.d.ts",
+      "contentHash": "85ae5aee75f011967cf2d25cbc342f62d69314e9d925f7f4aa3456fc2cffcca6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "next.config.ts": {
+      "filePath": "next.config.ts",
+      "contentHash": "a9b5143356450568be3eda7550645857d52a0d969ffff065142344ec70b6941c",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next",
+          "specifiers": [
+            "NextConfig"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "resolve"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 34,
+      "hasStructuralAnalysis": true
+    },
+    "open-next.config.ts": {
+      "filePath": "open-next.config.ts",
+      "contentHash": "c334b8162c27b11507b5db51100625ab07db1d63941b3cc3c21a0a79f027033a",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@opennextjs/cloudflare",
+          "specifiers": [
+            "defineCloudflareConfig"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": true
+    },
+    "package.json": {
+      "filePath": "package.json",
+      "contentHash": "7f26bc3ee923ec7130cc4d79d5ba6187db63f68dd47228762e00c22405e10211",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 58,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/backup-cli.ts": {
+      "filePath": "scripts/backup-cli.ts",
+      "contentHash": "6bd0a62acc2da40066ee3f91d97897da28295c6e4e4d8863760a77751dbbf6de",
+      "functions": [
+        {
+          "name": "parseFlags",
+          "params": [
+            "args"
+          ],
+          "returnType": "Map<string, string>",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "required",
+          "params": [
+            "flags",
+            "name"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "environment",
+          "params": [
+            "flags"
+          ],
+          "returnType": "BackupEnvironment",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "wrangler",
+          "params": [
+            "args"
+          ],
+          "returnType": "WranglerResult",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "run",
+          "params": [],
+          "returnType": "Promise<void>",
+          "exported": false,
+          "lineCount": 21
+        },
+        {
+          "name": "verify",
+          "params": [],
+          "returnType": "Promise<void>",
+          "exported": false,
+          "lineCount": 17
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:child_process",
+          "specifiers": [
+            "spawnSync"
+          ]
+        },
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "mkdtemp",
+            "readFile",
+            "rm"
+          ]
+        },
+        {
+          "source": "node:os",
+          "specifiers": [
+            "tmpdir"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "./lib/backup",
+          "specifiers": [
+            "orchestrateBackup",
+            "parseCounts",
+            "parseManifest",
+            "verifyBackup",
+            "BackupEnvironment",
+            "WranglerResult"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 107,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/check-release.ts": {
+      "filePath": "scripts/check-release.ts",
+      "contentHash": "066cd19114b4849b465d1c6b2b43873d40d6ee2448bc0ef59e367c481d910f6d",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "exported": false,
+          "lineCount": 22
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "readFile",
+            "readdir",
+            "stat"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "resolve"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/check-remote-migrations.ts": {
+      "filePath": "scripts/check-remote-migrations.ts",
+      "contentHash": "a356d504638dc6b6169663001918b777c61f9e7b51855489770bb8e6a44f03ac",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "exported": false,
+          "lineCount": 28
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "readdir"
+          ]
+        },
+        {
+          "source": "node:child_process",
+          "specifiers": [
+            "spawnSync"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 38,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/export-orders-cli.ts": {
+      "filePath": "scripts/export-orders-cli.ts",
+      "contentHash": "59af8be7b62682d27b10b287c05e2486a3c56675832ab2b45e33ec72f50d2faa",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./export-orders",
+          "specifiers": [
+            "exportOrders"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/export-orders.ts": {
+      "filePath": "scripts/export-orders.ts",
+      "contentHash": "b8923d07f78363aafeae77326881da808dcdc84841a177f42e98e66469b6a4ee",
+      "functions": [
+        {
+          "name": "literal",
+          "params": [
+            "value"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "exportOrders",
+          "params": [
+            "source",
+            "output"
+          ],
+          "exported": true,
+          "lineCount": 56
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:sqlite",
+          "specifiers": [
+            "DatabaseSync"
+          ]
+        },
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "mkdir",
+            "writeFile"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "dirname",
+            "resolve",
+            "relative",
+            "isAbsolute"
+          ]
+        }
+      ],
+      "exports": [
+        "exportOrders"
+      ],
+      "totalLines": 100,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/lib/backup.ts": {
+      "filePath": "scripts/lib/backup.ts",
+      "contentHash": "99c8367fb079f284d5bc16ec52dc1aba52fd0e364d4580553808dd0192901bc3",
+      "functions": [
+        {
+          "name": "backupKeys",
+          "params": [
+            "environment",
+            "at"
+          ],
+          "returnType": "BackupKeys",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "sqlString",
+          "params": [
+            "value"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "heartbeatSql",
+          "params": [
+            "input"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "parseCounts",
+          "params": [
+            "stdout"
+          ],
+          "returnType": "RowCounts",
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "inspectBackupFile",
+          "params": [
+            "path"
+          ],
+          "returnType": "Promise<BackupFileInspection>",
+          "exported": true,
+          "lineCount": 40
+        },
+        {
+          "name": "buildManifest",
+          "params": [
+            "input"
+          ],
+          "returnType": "BackupManifest",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "parseManifest",
+          "params": [
+            "text"
+          ],
+          "returnType": "BackupManifest",
+          "exported": true,
+          "lineCount": 39
+        },
+        {
+          "name": "compareCounts",
+          "params": [
+            "expected",
+            "actual"
+          ],
+          "returnType": "CountComparison",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "verifyBackup",
+          "params": [
+            "path",
+            "manifest",
+            "restoredCounts"
+          ],
+          "returnType": "Promise<BackupVerification>",
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "orchestrateBackup",
+          "params": [
+            "request",
+            "deps"
+          ],
+          "returnType": "Promise<BackupResult>",
+          "exported": true,
+          "lineCount": 114
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:crypto",
+          "specifiers": [
+            "createHash"
+          ]
+        },
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "createReadStream"
+          ]
+        },
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "stat",
+            "writeFile"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "node:string_decoder",
+          "specifiers": [
+            "StringDecoder"
+          ]
+        }
+      ],
+      "exports": [
+        "BACKUP_PREFIX",
+        "RETENTION_DAYS",
+        "REQUIRED_TABLES",
+        "COUNTS_SQL",
+        "backupKeys",
+        "heartbeatSql",
+        "parseCounts",
+        "inspectBackupFile",
+        "buildManifest",
+        "parseManifest",
+        "compareCounts",
+        "verifyBackup",
+        "orchestrateBackup"
+      ],
+      "totalLines": 440,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/lib/deployment.ts": {
+      "filePath": "scripts/lib/deployment.ts",
+      "contentHash": "18b30fcd2771e17cdc2a3aeb3194ab3d7124d6f1c849efa2aa4a28f525e6f2e6",
+      "functions": [
+        {
+          "name": "provisioningEnabled",
+          "params": [
+            "environment",
+            "flags"
+          ],
+          "returnType": "\"true\" | \"false\"",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "deploymentConfig",
+          "params": [
+            "target",
+            "vars",
+            "base",
+            "fulfilment"
+          ],
+          "exported": true,
+          "lineCount": 96
+        },
+        {
+          "name": "hasRequiredReviewers",
+          "params": [
+            "environment"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:path",
+          "specifiers": [
+            "resolve"
+          ]
+        }
+      ],
+      "exports": [
+        "FULFILMENT_ENABLED",
+        "provisioningEnabled",
+        "deploymentConfig",
+        "hasRequiredReviewers"
+      ],
+      "totalLines": 132,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/lib/production-policy.ts": {
+      "filePath": "scripts/lib/production-policy.ts",
+      "contentHash": "3229799b16a99f4899c69187712b10b763816e98c7f19359635e12e5c9476bfe",
+      "functions": [
+        {
+          "name": "verifyProductionPolicy",
+          "params": [
+            "access",
+            "request"
+          ],
+          "returnType": "Promise<void>",
+          "exported": true,
+          "lineCount": 30
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./deployment",
+          "specifiers": [
+            "hasRequiredReviewers"
+          ]
+        }
+      ],
+      "exports": [
+        "verifyProductionPolicy"
+      ],
+      "totalLines": 45,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/normalize-lockfile.mjs": {
+      "filePath": "scripts/normalize-lockfile.mjs",
+      "contentHash": "d96bbe056ecebadfd0b52fdf5ce5a05e8ae1be9cbb3006d1a4f7ad137057cfe2",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "readFile",
+            "writeFile"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/prepare-deployment.ts": {
+      "filePath": "scripts/prepare-deployment.ts",
+      "contentHash": "d61a10a0f824ce5025cbcf2a47e1ef7a65d8b9780bf0999d1d7208a614a0e529",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "exported": false,
+          "lineCount": 14
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "readFile",
+            "mkdir",
+            "writeFile"
+          ]
+        },
+        {
+          "source": "./lib/deployment",
+          "specifiers": [
+            "deploymentConfig"
+          ]
+        },
+        {
+          "source": "jsonc-parser",
+          "specifiers": [
+            "parse",
+            "ParseError"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/verify-production-policy.ts": {
+      "filePath": "scripts/verify-production-policy.ts",
+      "contentHash": "79c48fc90532f2e8edcb9b08f4bbb87d08d389a307378fe64a7bccdb35333f36",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "exported": false,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./lib/production-policy",
+          "specifiers": [
+            "verifyProductionPolicy"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/(legal)/acceptable-use/page.tsx": {
+      "filePath": "src/app/(legal)/acceptable-use/page.tsx",
+      "contentHash": "7726ba35abeaf8be08fc40ffaedf6be85d0717ac0c7e525071de93ed65c5581a",
+      "functions": [
+        {
+          "name": "AcceptableUsePage",
+          "params": [],
+          "exported": true,
+          "lineCount": 83
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next",
+          "specifiers": [
+            "Metadata"
+          ]
+        },
+        {
+          "source": "@/components/Emblem",
+          "specifiers": [
+            "Emblem"
+          ]
+        },
+        {
+          "source": "@/components/LegalContact",
+          "specifiers": [
+            "LegalContact"
+          ]
+        }
+      ],
+      "exports": [
+        "metadata",
+        "AcceptableUsePage"
+      ],
+      "totalLines": 93,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/(legal)/layout.tsx": {
+      "filePath": "src/app/(legal)/layout.tsx",
+      "contentHash": "398c95842a6da1659361e7adc418c1de463bd3002149c3346ef0b40cebe6a414",
+      "functions": [
+        {
+          "name": "LegalLayout",
+          "params": [
+            "{ children }"
+          ],
+          "exported": true,
+          "lineCount": 22
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/lib/legal",
+          "specifiers": [
+            "LEGAL_ENTITY",
+            "LEGAL_LAST_UPDATED",
+            "LEGAL_LINKS"
+          ]
+        },
+        {
+          "source": "@/components/LegalContact",
+          "specifiers": [
+            "LegalContact"
+          ]
+        }
+      ],
+      "exports": [
+        "LegalLayout"
+      ],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/(legal)/privacy/page.tsx": {
+      "filePath": "src/app/(legal)/privacy/page.tsx",
+      "contentHash": "fb0cd07435441d7e7c638cdc24edd811537e05125aeafea80c50eb308a57e253",
+      "functions": [
+        {
+          "name": "PrivacyPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 167
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next",
+          "specifiers": [
+            "Metadata"
+          ]
+        },
+        {
+          "source": "@/components/Emblem",
+          "specifiers": [
+            "Emblem"
+          ]
+        },
+        {
+          "source": "@/components/LegalContact",
+          "specifiers": [
+            "LegalContact"
+          ]
+        },
+        {
+          "source": "@/lib/legal",
+          "specifiers": [
+            "LEGAL_ENTITY"
+          ]
+        }
+      ],
+      "exports": [
+        "metadata",
+        "PrivacyPage"
+      ],
+      "totalLines": 178,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/(legal)/refund/page.tsx": {
+      "filePath": "src/app/(legal)/refund/page.tsx",
+      "contentHash": "bfe2948ca536ccb481392b0b840385be453d1851a4cc4c723835028195276626",
+      "functions": [
+        {
+          "name": "RefundPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 113
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next",
+          "specifiers": [
+            "Metadata"
+          ]
+        },
+        {
+          "source": "@/components/Emblem",
+          "specifiers": [
+            "Emblem"
+          ]
+        },
+        {
+          "source": "@/components/LegalContact",
+          "specifiers": [
+            "LegalContact"
+          ]
+        }
+      ],
+      "exports": [
+        "metadata",
+        "RefundPage"
+      ],
+      "totalLines": 123,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/(legal)/terms/page.tsx": {
+      "filePath": "src/app/(legal)/terms/page.tsx",
+      "contentHash": "72c5bb2af3fb9fa39ba35314a7c49be46bd6523b0880cebe0ece731b9b6275d7",
+      "functions": [
+        {
+          "name": "TermsPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 126
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next",
+          "specifiers": [
+            "Metadata"
+          ]
+        },
+        {
+          "source": "@/components/Emblem",
+          "specifiers": [
+            "Emblem"
+          ]
+        },
+        {
+          "source": "@/components/LegalContact",
+          "specifiers": [
+            "LegalContact"
+          ]
+        },
+        {
+          "source": "@/lib/legal",
+          "specifiers": [
+            "LEGAL_ENTITY"
+          ]
+        }
+      ],
+      "exports": [
+        "metadata",
+        "TermsPage"
+      ],
+      "totalLines": 137,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/anonymous-vps/page.tsx": {
+      "filePath": "src/app/anonymous-vps/page.tsx",
+      "contentHash": "197b039e596925ca3ccaea7f10cf9f11d685f72e955d87539e2ae8ca419ee9b8",
+      "functions": [
+        {
+          "name": "AnonymousVpsPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 58
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next",
+          "specifiers": [
+            "Metadata"
+          ]
+        },
+        {
+          "source": "@/lib/catalog",
+          "specifiers": [
+            "loadShopCatalog",
+            "ShopCatalog"
+          ]
+        },
+        {
+          "source": "@/lib/checkout-policy",
+          "specifiers": [
+            "checkoutEnabled"
+          ]
+        },
+        {
+          "source": "@/components/Hero",
+          "specifiers": [
+            "Hero"
+          ]
+        },
+        {
+          "source": "@/components/CatalogueSection",
+          "specifiers": [
+            "CatalogueSection"
+          ]
+        },
+        {
+          "source": "@/components/PrivacySection",
+          "specifiers": [
+            "PrivacySection"
+          ]
+        },
+        {
+          "source": "@/components/HowItWorks",
+          "specifiers": [
+            "HowItWorks"
+          ]
+        },
+        {
+          "source": "@/components/Faq",
+          "specifiers": [
+            "Faq"
+          ]
+        },
+        {
+          "source": "@/components/FinalCta",
+          "specifiers": [
+            "FinalCta"
+          ]
+        }
+      ],
+      "exports": [
+        "dynamic",
+        "metadata",
+        "AnonymousVpsPage"
+      ],
+      "totalLines": 84,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/api/catalog/route.ts": {
+      "filePath": "src/app/api/catalog/route.ts",
+      "contentHash": "97f34fd30c39032f5616f3fed1f988e2e9ac2918de26460189b648b91c1f8360",
+      "functions": [
+        {
+          "name": "GET",
+          "params": [],
+          "exported": true,
+          "lineCount": 43
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextResponse"
+          ]
+        },
+        {
+          "source": "@/lib/catalog",
+          "specifiers": [
+            "loadShopCatalog"
+          ]
+        },
+        {
+          "source": "@/lib/rdpmonster",
+          "specifiers": [
+            "ApiError"
+          ]
+        },
+        {
+          "source": "@/lib/alerts",
+          "specifiers": [
+            "raiseAlert"
+          ]
+        }
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "GET"
+      ],
+      "totalLines": 52,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/api/checkout/route.ts": {
+      "filePath": "src/app/api/checkout/route.ts",
+      "contentHash": "f47b3c3d89f760fd08cf095d66fa4f31b76bbbe89c26041051037b1b1db65f07",
+      "functions": [
+        {
+          "name": "unavailable",
+          "params": [],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "rateLimiter",
+          "params": [],
+          "returnType": "Promise<RateLimiterBinding | undefined>",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "remoteIp",
+          "params": [
+            "request"
+          ],
+          "returnType": "string | null",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "POST",
+          "params": [
+            "request"
+          ],
+          "exported": true,
+          "lineCount": 53
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextResponse"
+          ]
+        },
+        {
+          "source": "@opennextjs/cloudflare",
+          "specifiers": [
+            "getCloudflareContext"
+          ]
+        },
+        {
+          "source": "@/lib/checkout-config",
+          "specifiers": [
+            "CHECKOUT_UNAVAILABLE_MESSAGE"
+          ]
+        },
+        {
+          "source": "@/lib/checkout-policy",
+          "specifiers": [
+            "checkoutEnabled"
+          ]
+        },
+        {
+          "source": "@/lib/checkout",
+          "specifiers": [
+            "CheckoutError",
+            "createOrderCheckout"
+          ]
+        },
+        {
+          "source": "@/lib/abuse",
+          "specifiers": [
+            "allowCheckout",
+            "RateLimiterBinding"
+          ]
+        },
+        {
+          "source": "@/lib/alerts",
+          "specifiers": [
+            "raiseAlert"
+          ]
+        }
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "POST"
+      ],
+      "totalLines": 89,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/api/orders/[token]/actions/route.ts": {
+      "filePath": "src/app/api/orders/[token]/actions/route.ts",
+      "contentHash": "f8231016ac24cd259c2c94b3f8cc7a907397dde1f3d40ed6e74b514a2f152863",
+      "functions": [
+        {
+          "name": "POST",
+          "params": [
+            "request",
+            "context"
+          ],
+          "exported": true,
+          "lineCount": 29
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextResponse"
+          ]
+        },
+        {
+          "source": "@/lib/order-actions",
+          "specifiers": [
+            "performPowerAction"
+          ]
+        },
+        {
+          "source": "@/lib/orders",
+          "specifiers": [
+            "publicOrder"
+          ]
+        }
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "POST"
+      ],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/api/orders/[token]/route.ts": {
+      "filePath": "src/app/api/orders/[token]/route.ts",
+      "contentHash": "7d53f81b3a3153f7482759d6170076ff3547e43cf972283388ccf9605b55a942",
+      "functions": [
+        {
+          "name": "GET",
+          "params": [
+            "_request",
+            "context"
+          ],
+          "exported": true,
+          "lineCount": 29
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextResponse"
+          ]
+        },
+        {
+          "source": "@/lib/store",
+          "specifiers": [
+            "getOrderByToken"
+          ]
+        },
+        {
+          "source": "@/lib/orders",
+          "specifiers": [
+            "powerStateIsFresh",
+            "publicOrder",
+            "refreshOrderState"
+          ]
+        }
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "GET"
+      ],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/api/webhooks/rdpmonster/route.ts": {
+      "filePath": "src/app/api/webhooks/rdpmonster/route.ts",
+      "contentHash": "96e34da5820b98f87eca3a050eccce5456c626fe8ea508bdd67448b72c5f85ab",
+      "functions": [
+        {
+          "name": "POST",
+          "params": [
+            "request"
+          ],
+          "exported": true,
+          "lineCount": 87
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextResponse"
+          ]
+        },
+        {
+          "source": "@/lib/signature",
+          "specifiers": [
+            "verifyWebhook"
+          ]
+        },
+        {
+          "source": "@/lib/store",
+          "specifiers": [
+            "getOrderByServiceId",
+            "updateOrder"
+          ]
+        },
+        {
+          "source": "@/lib/orders",
+          "specifiers": [
+            "syncOrder"
+          ]
+        },
+        {
+          "source": "@/lib/alerts",
+          "specifiers": [
+            "raiseAlert"
+          ]
+        },
+        {
+          "source": "@/lib/supplier-events",
+          "specifiers": [
+            "classifySupplierEvent"
+          ]
+        }
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "POST"
+      ],
+      "totalLines": 104,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/api/webhooks/zenobank/route.ts": {
+      "filePath": "src/app/api/webhooks/zenobank/route.ts",
+      "contentHash": "f6fd4f2e6053f0f062c1b56c37b75a6a4f743356921c1d528ecab8219a92c140",
+      "functions": [
+        {
+          "name": "POST",
+          "params": [
+            "request"
+          ],
+          "exported": true,
+          "lineCount": 134
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextResponse"
+          ]
+        },
+        {
+          "source": "@/lib/zenobank",
+          "specifiers": [
+            "verifyZenoWebhook",
+            "toMinorUnits",
+            "ZenoEvent"
+          ]
+        },
+        {
+          "source": "@/lib/payments",
+          "specifiers": [
+            "acceptVerifiedPayment"
+          ]
+        },
+        {
+          "source": "@/lib/store",
+          "specifiers": [
+            "orderRepository"
+          ]
+        },
+        {
+          "source": "@/lib/workflow-dispatch",
+          "specifiers": [
+            "startProvisionWorkflow"
+          ]
+        },
+        {
+          "source": "@/lib/alerts",
+          "specifiers": [
+            "raiseAlert"
+          ]
+        }
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "POST"
+      ],
+      "totalLines": 148,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/globals.css": {
+      "filePath": "src/app/globals.css",
+      "contentHash": "aa8e3741d3b925261eba12b7e57fae5ff1fd3fc63b92391c710bb7e45d252aed",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2018,
+      "hasStructuralAnalysis": false
+    },
+    "src/app/layout.tsx": {
+      "filePath": "src/app/layout.tsx",
+      "contentHash": "49025bcb8b6eea6188e81f97b29aa1adf3a07d1b5a3bb083362cb16fdb3112d9",
+      "functions": [
+        {
+          "name": "RootLayout",
+          "params": [
+            "{ children }"
+          ],
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next",
+          "specifiers": [
+            "Metadata",
+            "Viewport"
+          ]
+        },
+        {
+          "source": "next/font/google",
+          "specifiers": [
+            "Handjet",
+            "IBM_Plex_Mono"
+          ]
+        },
+        {
+          "source": "./globals.css",
+          "specifiers": []
+        },
+        {
+          "source": "@/components/SiteHeader",
+          "specifiers": [
+            "SiteHeader"
+          ]
+        },
+        {
+          "source": "@/components/SiteFooter",
+          "specifiers": [
+            "SiteFooter"
+          ]
+        },
+        {
+          "source": "@/lib/checkout-policy",
+          "specifiers": [
+            "checkoutEnabled"
+          ]
+        }
+      ],
+      "exports": [
+        "metadata",
+        "viewport",
+        "RootLayout"
+      ],
+      "totalLines": 42,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/order/[token]/page.tsx": {
+      "filePath": "src/app/order/[token]/page.tsx",
+      "contentHash": "e63f6052109690e5630afdb1a55b1f5178c4e6af0b99f3b6e295d6fb4bfe4c81",
+      "functions": [
+        {
+          "name": "OrderPage",
+          "params": [
+            "{ params }"
+          ],
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next",
+          "specifiers": [
+            "Metadata"
+          ]
+        },
+        {
+          "source": "@/components/OrderConsole",
+          "specifiers": [
+            "OrderConsole"
+          ]
+        }
+      ],
+      "exports": [
+        "metadata",
+        "OrderPage"
+      ],
+      "totalLines": 13,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/page.tsx": {
+      "filePath": "src/app/page.tsx",
+      "contentHash": "8d4772e97e35bec3b06336d9374267336bf1e636290add88fbe97f3edde4901d",
+      "functions": [
+        {
+          "name": "HomePage",
+          "params": [],
+          "exported": true,
+          "lineCount": 39
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/lib/catalog",
+          "specifiers": [
+            "loadShopCatalog",
+            "ShopCatalog"
+          ]
+        },
+        {
+          "source": "@/lib/checkout-policy",
+          "specifiers": [
+            "checkoutEnabled"
+          ]
+        },
+        {
+          "source": "@/components/Hero",
+          "specifiers": [
+            "Hero"
+          ]
+        },
+        {
+          "source": "@/components/CatalogueSection",
+          "specifiers": [
+            "CatalogueSection"
+          ]
+        },
+        {
+          "source": "@/components/HowItWorks",
+          "specifiers": [
+            "HowItWorks"
+          ]
+        },
+        {
+          "source": "@/components/SpecSheet",
+          "specifiers": [
+            "SpecSheet"
+          ]
+        },
+        {
+          "source": "@/components/PrivacySection",
+          "specifiers": [
+            "PrivacySection"
+          ]
+        },
+        {
+          "source": "@/components/Faq",
+          "specifiers": [
+            "Faq"
+          ]
+        },
+        {
+          "source": "@/components/FinalCta",
+          "specifiers": [
+            "FinalCta"
+          ]
+        }
+      ],
+      "exports": [
+        "dynamic",
+        "HomePage"
+      ],
+      "totalLines": 52,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/CatalogueSection.tsx": {
+      "filePath": "src/components/CatalogueSection.tsx",
+      "contentHash": "1df28e9050351dd77f0c28de9af6cd6e9fd4e2af7bcd5479a5d613c0672c8aff",
+      "functions": [
+        {
+          "name": "CatalogueSection",
+          "params": [
+            "{\n  index,\n  heading,\n  intro,\n  shop,\n  catalogueError,\n  checkoutOpen,\n  reloadHref = \"/\",\n}"
+          ],
+          "exported": true,
+          "lineCount": 43
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/lib/catalog",
+          "specifiers": [
+            "ShopCatalog"
+          ]
+        },
+        {
+          "source": "./Emblem",
+          "specifiers": [
+            "Emblem"
+          ]
+        },
+        {
+          "source": "./PlansConsole",
+          "specifiers": [
+            "PlansConsole"
+          ]
+        },
+        {
+          "source": "./Reveal",
+          "specifiers": [
+            "Reveal"
+          ]
+        }
+      ],
+      "exports": [
+        "CatalogueSection"
+      ],
+      "totalLines": 59,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/Emblem.tsx": {
+      "filePath": "src/components/Emblem.tsx",
+      "contentHash": "67734290c20514c665a8ff62a3c2184be02d5574116d7b6b4b088cb0313eaf5d",
+      "functions": [
+        {
+          "name": "Emblem",
+          "params": [
+            "{ className, title }"
+          ],
+          "exported": true,
+          "lineCount": 41
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "Emblem"
+      ],
+      "totalLines": 42,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/Faq.tsx": {
+      "filePath": "src/components/Faq.tsx",
+      "contentHash": "95bd584124351c3a624579db05962b3adac98f8bc0991aee4bc9798f350bb16c",
+      "functions": [
+        {
+          "name": "Faq",
+          "params": [
+            "{ variant = \"home\", index, id = \"faq\", heading, intro }"
+          ],
+          "exported": true,
+          "lineCount": 58
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "./Emblem",
+          "specifiers": [
+            "Emblem"
+          ]
+        },
+        {
+          "source": "./faq-items",
+          "specifiers": [
+            "ANONYMOUS_FAQ_ITEMS",
+            "HOME_FAQ_ITEMS"
+          ]
+        }
+      ],
+      "exports": [
+        "Faq"
+      ],
+      "totalLines": 73,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/FinalCta.tsx": {
+      "filePath": "src/components/FinalCta.tsx",
+      "contentHash": "731f785d2ec3379fe506b7ab09ffc78b4f04ec491506b9dd36405af871fca2ec",
+      "functions": [
+        {
+          "name": "FinalCta",
+          "params": [],
+          "exported": true,
+          "lineCount": 18
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "FinalCta"
+      ],
+      "totalLines": 19,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/Hero.tsx": {
+      "filePath": "src/components/Hero.tsx",
+      "contentHash": "7492634036d4c0161b01866ac962a41d672a7163aedae16f97bfd1e7a2a975cd",
+      "functions": [
+        {
+          "name": "terminalPlan",
+          "params": [
+            "plan"
+          ],
+          "returnType": "TerminalPlan | null",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "Hero",
+          "params": [
+            "{\n  plan,\n  checkoutOpen,\n  kicker = \"WINDOWS RDP · LINUX VPS · NO KYC\",\n  title = (\n    <>\n      A remote desktop <span className=\"accent-line\">without the wait.</span>\n    </>\n  ),\n  lede = \"Full administrator access on Windows and Linux servers. No ID, no account: pay in USD crypto and connect when provisioning finishes.\",\n  primaryHref = \"#catalogue\",\n  primaryLabel = \"DEPLOY A SERVER\",\n  secondaryHref = \"/anonymous-vps\",\n  secondaryLabel = \"WHY ANONYMOUS\",\n  stats = DEFAULT_STATS,\n}"
+          ],
+          "exported": true,
+          "lineCount": 49
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "ReactNode"
+          ]
+        },
+        {
+          "source": "@/lib/catalog",
+          "specifiers": [
+            "ShopPlan"
+          ]
+        },
+        {
+          "source": "@/lib/catalog-labels",
+          "specifiers": [
+            "regionName"
+          ]
+        },
+        {
+          "source": "@/lib/pricing",
+          "specifiers": [
+            "formatUsd"
+          ]
+        },
+        {
+          "source": "./TerminalCard",
+          "specifiers": [
+            "TerminalCard",
+            "TerminalPlan"
+          ]
+        }
+      ],
+      "exports": [
+        "Hero"
+      ],
+      "totalLines": 89,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/HowItWorks.tsx": {
+      "filePath": "src/components/HowItWorks.tsx",
+      "contentHash": "4ab2667072e34237c0b89a4c51ef82f6729c78f21991f863d20f3a60923e6b7d",
+      "functions": [
+        {
+          "name": "HowItWorks",
+          "params": [
+            "{ index = \"02\" }"
+          ],
+          "exported": true,
+          "lineCount": 27
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./Emblem",
+          "specifiers": [
+            "Emblem"
+          ]
+        }
+      ],
+      "exports": [
+        "HowItWorks"
+      ],
+      "totalLines": 57,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/LegalContact.tsx": {
+      "filePath": "src/components/LegalContact.tsx",
+      "contentHash": "098201ee7222538e59f9d1d19250ab5527111795eba57c291b1ade3efe86d388",
+      "functions": [
+        {
+          "name": "LegalContact",
+          "params": [
+            "{ kind = \"contact\" }"
+          ],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/lib/legal",
+          "specifiers": [
+            "LEGAL_ENTITY",
+            "mailto"
+          ]
+        }
+      ],
+      "exports": [
+        "LegalContact"
+      ],
+      "totalLines": 10,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/OrderConsole.tsx": {
+      "filePath": "src/components/OrderConsole.tsx",
+      "contentHash": "86a05d453e324c9e564201ba4e90f1eb9cd2b641f840dcec3e7fd845fb9a3f3e",
+      "functions": [
+        {
+          "name": "isRunning",
+          "params": [
+            "power"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "isStopped",
+          "params": [
+            "power"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "isTransitioning",
+          "params": [
+            "power"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "actionLabel",
+          "params": [
+            "action"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "OrderConsole",
+          "params": [
+            "{ token }"
+          ],
+          "exported": true,
+          "lineCount": 305
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useCallback",
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "@/lib/pricing",
+          "specifiers": [
+            "formatMoney"
+          ]
+        },
+        {
+          "source": "@/lib/legal",
+          "specifiers": [
+            "LEGAL_LINKS"
+          ]
+        },
+        {
+          "source": "@/lib/power-actions",
+          "specifiers": [
+            "PowerAction"
+          ]
+        },
+        {
+          "source": "./Emblem",
+          "specifiers": [
+            "Emblem"
+          ]
+        }
+      ],
+      "exports": [
+        "OrderConsole"
+      ],
+      "totalLines": 386,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/PlansConsole.tsx": {
+      "filePath": "src/components/PlansConsole.tsx",
+      "contentHash": "9ce356f1d9709268d55b84cfeb594757dc81f0ca432d32284a70a4ad7c544516",
+      "functions": [
+        {
+          "name": "turnstileApi",
+          "params": [],
+          "returnType": "TurnstileApi | undefined",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "cycleLabel",
+          "params": [
+            "cycle"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "PlansConsole",
+          "params": [
+            "{ plans, osTemplates, turnstileSiteKey, checkoutAvailable }"
+          ],
+          "exported": true,
+          "lineCount": 310
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useMemo",
+            "useState"
+          ]
+        },
+        {
+          "source": "@/lib/pricing",
+          "specifiers": [
+            "CYCLE_MONTHS",
+            "CYCLES",
+            "formatUsd",
+            "Cycle"
+          ]
+        },
+        {
+          "source": "@/lib/catalog",
+          "specifiers": [
+            "ShopPlan"
+          ]
+        },
+        {
+          "source": "@/lib/rdpmonster",
+          "specifiers": [
+            "CatalogOs"
+          ]
+        },
+        {
+          "source": "@/lib/catalog-labels",
+          "specifiers": [
+            "regionCode",
+            "regionName",
+            "sortRegions",
+            "sortTiers",
+            "tierCode",
+            "tierName"
+          ]
+        },
+        {
+          "source": "@/lib/checkout-config",
+          "specifiers": [
+            "CHECKOUT_UNAVAILABLE_MESSAGE"
+          ]
+        },
+        {
+          "source": "@/lib/legal",
+          "specifiers": [
+            "LEGAL_LINKS"
+          ]
+        }
+      ],
+      "exports": [
+        "PlansConsole"
+      ],
+      "totalLines": 354,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/PrivacySection.tsx": {
+      "filePath": "src/components/PrivacySection.tsx",
+      "contentHash": "26468237b40fb012369878226925be879d9cc8d1ce2a98eef38e954bd6c3d5d0",
+      "functions": [
+        {
+          "name": "PrivacySection",
+          "params": [
+            "{ index = \"04\" }"
+          ],
+          "exported": true,
+          "lineCount": 33
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./Emblem",
+          "specifiers": [
+            "Emblem"
+          ]
+        }
+      ],
+      "exports": [
+        "PrivacySection"
+      ],
+      "totalLines": 59,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/Reveal.tsx": {
+      "filePath": "src/components/Reveal.tsx",
+      "contentHash": "6a0747b99406a93d20551b1b4c9674ab5429b23a7e56aa033c3c0caaa22bb87d",
+      "functions": [
+        {
+          "name": "Reveal",
+          "params": [
+            "{ children, className }"
+          ],
+          "exported": true,
+          "lineCount": 34
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useRef",
+            "ReactNode"
+          ]
+        },
+        {
+          "source": "@gsap/react",
+          "specifiers": [
+            "useGSAP"
+          ]
+        },
+        {
+          "source": "gsap",
+          "specifiers": [
+            "gsap"
+          ]
+        },
+        {
+          "source": "gsap/ScrollTrigger",
+          "specifiers": [
+            "ScrollTrigger"
+          ]
+        }
+      ],
+      "exports": [
+        "Reveal"
+      ],
+      "totalLines": 42,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/SiteFooter.tsx": {
+      "filePath": "src/components/SiteFooter.tsx",
+      "contentHash": "9be96f1787a3ea7f6e48d5decad046f6fdc91def8e3d2f5e4e997611f9f99cb5",
+      "functions": [
+        {
+          "name": "SiteFooter",
+          "params": [],
+          "exported": true,
+          "lineCount": 58
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/components/Emblem",
+          "specifiers": [
+            "Emblem"
+          ]
+        },
+        {
+          "source": "@/lib/legal",
+          "specifiers": [
+            "BACKER",
+            "LEGAL_ENTITY",
+            "LEGAL_LINKS",
+            "mailto"
+          ]
+        }
+      ],
+      "exports": [
+        "SiteFooter"
+      ],
+      "totalLines": 62,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/SiteHeader.tsx": {
+      "filePath": "src/components/SiteHeader.tsx",
+      "contentHash": "883217fa16dc96a7b4c11de242352ccdf111bc14ce3f22086201d1e5f187f9f0",
+      "functions": [
+        {
+          "name": "SiteHeader",
+          "params": [
+            "{ checkoutOpen }"
+          ],
+          "exported": true,
+          "lineCount": 52
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/components/Emblem",
+          "specifiers": [
+            "Emblem"
+          ]
+        }
+      ],
+      "exports": [
+        "SiteHeader"
+      ],
+      "totalLines": 62,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/SpecSheet.tsx": {
+      "filePath": "src/components/SpecSheet.tsx",
+      "contentHash": "2e52d56a8d2fd196d7a4e0a8e0de0068de397d3a87a369f6e9f08ad727bf6e4e",
+      "functions": [
+        {
+          "name": "SpecSheet",
+          "params": [],
+          "exported": true,
+          "lineCount": 29
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./Emblem",
+          "specifiers": [
+            "Emblem"
+          ]
+        }
+      ],
+      "exports": [
+        "SpecSheet"
+      ],
+      "totalLines": 75,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/TerminalCard.tsx": {
+      "filePath": "src/components/TerminalCard.tsx",
+      "contentHash": "4ed592a7525a985efedd462a1c36e88a6e47e2cfb13c12fe9815ada270670ba9",
+      "functions": [
+        {
+          "name": "TerminalCard",
+          "params": [
+            "{ plan }"
+          ],
+          "exported": true,
+          "lineCount": 103
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useRef"
+          ]
+        },
+        {
+          "source": "@gsap/react",
+          "specifiers": [
+            "useGSAP"
+          ]
+        },
+        {
+          "source": "gsap",
+          "specifiers": [
+            "gsap"
+          ]
+        },
+        {
+          "source": "./Emblem",
+          "specifiers": [
+            "Emblem"
+          ]
+        }
+      ],
+      "exports": [
+        "TerminalCard"
+      ],
+      "totalLines": 121,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/faq-items.tsx": {
+      "filePath": "src/components/faq-items.tsx",
+      "contentHash": "806793910a572f146abbfef2dbc11fd84dbc7220d719ab8684f6269bb6c867b3",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "ReactNode"
+          ]
+        }
+      ],
+      "exports": [
+        "HOME_FAQ_ITEMS",
+        "ANONYMOUS_FAQ_ITEMS"
+      ],
+      "totalLines": 123,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/abuse.ts": {
+      "filePath": "src/lib/abuse.ts",
+      "contentHash": "6d663b07bbfcf60e16cff21069771a4201cc710cbe61e79e85907b75876c3960",
+      "functions": [
+        {
+          "name": "clientKey",
+          "params": [
+            "request"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "allowCheckout",
+          "params": [
+            "request",
+            "limiter"
+          ],
+          "returnType": "Promise<boolean>",
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "clientKey",
+        "allowCheckout"
+      ],
+      "totalLines": 34,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/alerts.ts": {
+      "filePath": "src/lib/alerts.ts",
+      "contentHash": "fb018b20c647bc523ab4416be5248f7eb8bdf5c5f410102744f3cea32782445f",
+      "functions": [
+        {
+          "name": "setAlertBackgroundScheduler",
+          "params": [
+            "next"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "resetAlertThrottle",
+          "params": [],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "scrub",
+          "params": [
+            "value",
+            "limit"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "sanitizeContext",
+          "params": [
+            "context"
+          ],
+          "returnType": "Record<string, AlertContextValue>",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "normalizeAlert",
+          "params": [
+            "input",
+            "now"
+          ],
+          "returnType": "OperationalAlert",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "logAlert",
+          "params": [
+            "alert"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "alertText",
+          "params": [
+            "alert"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "safeHost",
+          "params": [
+            "url"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "buildAlertPayload",
+          "params": [
+            "url",
+            "alert"
+          ],
+          "returnType": "AlertPayload",
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "deliverAlert",
+          "params": [
+            "url",
+            "alert",
+            "fetchImpl"
+          ],
+          "returnType": "Promise<boolean>",
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "throttled",
+          "params": [
+            "code",
+            "cooldownMs",
+            "nowMs"
+          ],
+          "returnType": "boolean",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "raiseAlert",
+          "params": [
+            "input",
+            "options"
+          ],
+          "returnType": "Promise<boolean> | undefined",
+          "exported": true,
+          "lineCount": 26
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "setAlertBackgroundScheduler",
+        "resetAlertThrottle",
+        "normalizeAlert",
+        "buildAlertPayload",
+        "deliverAlert",
+        "raiseAlert"
+      ],
+      "totalLines": 222,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/backup-freshness.ts": {
+      "filePath": "src/lib/backup-freshness.ts",
+      "contentHash": "fcb56b0c2e365098b197122ac78c6d321d6631931d06c2135ecec3b498c4ca2e",
+      "functions": [
+        {
+          "name": "backupEnvironment",
+          "params": [
+            "target"
+          ],
+          "returnType": "BackupEnvironment | null",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "checkBackupFreshness",
+          "params": [
+            "db",
+            "target",
+            "deps"
+          ],
+          "returnType": "Promise<BackupFreshness>",
+          "exported": true,
+          "lineCount": 71
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./storage/types",
+          "specifiers": [
+            "SqlDatabase"
+          ]
+        },
+        {
+          "source": "./alerts",
+          "specifiers": [
+            "raiseAlert",
+            "AlertInput"
+          ]
+        }
+      ],
+      "exports": [
+        "BACKUP_MAX_AGE_MS",
+        "backupEnvironment",
+        "checkBackupFreshness"
+      ],
+      "totalLines": 99,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/catalog-labels.ts": {
+      "filePath": "src/lib/catalog-labels.ts",
+      "contentHash": "dd922762b5d523c8ae8cd576dde0a14488e0341af4a1aa2f0b154d40fd4f2430",
+      "functions": [
+        {
+          "name": "regionName",
+          "params": [
+            "region"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "regionCode",
+          "params": [
+            "region"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "tierName",
+          "params": [
+            "tier"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "tierCode",
+          "params": [
+            "tier"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "orderIndex",
+          "params": [
+            "order",
+            "value"
+          ],
+          "returnType": "number",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "sortRegions",
+          "params": [
+            "a",
+            "b"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "sortTiers",
+          "params": [
+            "a",
+            "b"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "regionName",
+        "regionCode",
+        "tierName",
+        "tierCode",
+        "sortRegions",
+        "sortTiers"
+      ],
+      "totalLines": 52,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/catalog.ts": {
+      "filePath": "src/lib/catalog.ts",
+      "contentHash": "19ef766403c1640673098d04b6f566f8fef82b0c140b5578cddf74eab7a68ba5",
+      "functions": [
+        {
+          "name": "loadShopCatalog",
+          "params": [],
+          "returnType": "Promise<ShopCatalog>",
+          "exported": true,
+          "lineCount": 30
+        },
+        {
+          "name": "priceForCycle",
+          "params": [
+            "plan",
+            "cycle"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./rdpmonster",
+          "specifiers": [
+            "getCatalog",
+            "Catalog",
+            "CatalogPlan"
+          ]
+        },
+        {
+          "source": "./pricing",
+          "specifiers": [
+            "CYCLE_MONTHS",
+            "computeCost",
+            "retailCents",
+            "Cycle"
+          ]
+        }
+      ],
+      "exports": [
+        "loadShopCatalog",
+        "priceForCycle"
+      ],
+      "totalLines": 55,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/checkout-config.ts": {
+      "filePath": "src/lib/checkout-config.ts",
+      "contentHash": "9a8244ccf079409b739175daef5a17cea61e6594462399e16d525532041f8347",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "CHECKOUT_AVAILABLE",
+        "CHECKOUT_UNAVAILABLE_MESSAGE"
+      ],
+      "totalLines": 18,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/checkout-policy.ts": {
+      "filePath": "src/lib/checkout-policy.ts",
+      "contentHash": "28964367babde81adf7a59ed2985c4233e0248198b57d9e4f23a254d0ca13357",
+      "functions": [
+        {
+          "name": "checkoutEnabled",
+          "params": [],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./checkout-config",
+          "specifiers": [
+            "CHECKOUT_AVAILABLE"
+          ]
+        }
+      ],
+      "exports": [
+        "checkoutEnabled"
+      ],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/checkout.ts": {
+      "filePath": "src/lib/checkout.ts",
+      "contentHash": "166cf9c73ae5648952b99f55cde8a8ff3a6b71fbe40da15214812529f974e91c",
+      "functions": [
+        {
+          "name": "renewalReserveCents",
+          "params": [
+            "raw"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "parseCheckoutInput",
+          "params": [
+            "payload"
+          ],
+          "returnType": "CheckoutInput",
+          "exported": true,
+          "lineCount": 46
+        },
+        {
+          "name": "formatAmount",
+          "params": [
+            "cents"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "createOrderCheckout",
+          "params": [
+            "payload",
+            "options"
+          ],
+          "returnType": "Promise<CheckoutResult>",
+          "exported": true,
+          "lineCount": 140
+        }
+      ],
+      "classes": [
+        {
+          "name": "CheckoutError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "imports": [
+        {
+          "source": "./catalog",
+          "specifiers": [
+            "loadShopCatalog",
+            "priceForCycle"
+          ]
+        },
+        {
+          "source": "./pricing",
+          "specifiers": [
+            "isCycle",
+            "Cycle"
+          ]
+        },
+        {
+          "source": "./store",
+          "specifiers": [
+            "createOrder",
+            "updateOrder"
+          ]
+        },
+        {
+          "source": "./rdpmonster",
+          "specifiers": [
+            "getAccount",
+            "quoteServerCapacity",
+            "ApiError"
+          ]
+        },
+        {
+          "source": "./zenobank",
+          "specifiers": [
+            "createCheckout"
+          ]
+        },
+        {
+          "source": "./turnstile",
+          "specifiers": [
+            "verifyTurnstile"
+          ]
+        },
+        {
+          "source": "./alerts",
+          "specifiers": [
+            "raiseAlert"
+          ]
+        }
+      ],
+      "exports": [
+        "CheckoutError",
+        "renewalReserveCents",
+        "parseCheckoutInput",
+        "formatAmount",
+        "createOrderCheckout"
+      ],
+      "totalLines": 251,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/crypto.ts": {
+      "filePath": "src/lib/crypto.ts",
+      "contentHash": "fa842eec224f166571f1714f39b17fe05e60535e5a4becb7521392ab1590f3ec",
+      "functions": [
+        {
+          "name": "key",
+          "params": [
+            "secret"
+          ],
+          "returnType": "Buffer",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "encryptSecret",
+          "params": [
+            "plain",
+            "secret"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "decryptSecret",
+          "params": [
+            "payload",
+            "secret"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:crypto",
+          "specifiers": [
+            "createCipheriv",
+            "createDecipheriv",
+            "randomBytes",
+            "scryptSync"
+          ]
+        }
+      ],
+      "exports": [
+        "encryptSecret",
+        "decryptSecret"
+      ],
+      "totalLines": 32,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/database.cloudflare.ts": {
+      "filePath": "src/lib/database.cloudflare.ts",
+      "contentHash": "93ac10715e387efa7a4564b460d93a5c7de8f01ed799961623714f89f0c1a154",
+      "functions": [
+        {
+          "name": "getDatabase",
+          "params": [],
+          "returnType": "Promise<SqlDatabase>",
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@opennextjs/cloudflare",
+          "specifiers": [
+            "getCloudflareContext"
+          ]
+        },
+        {
+          "source": "./storage/types",
+          "specifiers": [
+            "SqlDatabase"
+          ]
+        }
+      ],
+      "exports": [
+        "getDatabase"
+      ],
+      "totalLines": 9,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/database.ts": {
+      "filePath": "src/lib/database.ts",
+      "contentHash": "166cceab74544ef9397fe4aa6994e7c49746664905df8c16aed1b71d59d7c551",
+      "functions": [
+        {
+          "name": "getDatabase",
+          "params": [],
+          "returnType": "Promise<SqlDatabase>",
+          "exported": true,
+          "lineCount": 50
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:sqlite",
+          "specifiers": [
+            "DatabaseSync"
+          ]
+        },
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "mkdirSync",
+            "existsSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "dirname",
+            "join"
+          ]
+        },
+        {
+          "source": "./storage/schema",
+          "specifiers": [
+            "SCHEMA"
+          ]
+        },
+        {
+          "source": "./storage/types",
+          "specifiers": [
+            "SqlDatabase",
+            "SqlStatement"
+          ]
+        }
+      ],
+      "exports": [
+        "getDatabase"
+      ],
+      "totalLines": 60,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/email.ts": {
+      "filePath": "src/lib/email.ts",
+      "contentHash": "51abbb7fd1426081ea1f71895a794344c02a4e34349b3c202413ee58a27e4a4e",
+      "functions": [
+        {
+          "name": "escapeHtml",
+          "params": [
+            "value"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "renderCredentialsEmail",
+          "params": [
+            "order",
+            "password",
+            "publicBaseUrl"
+          ],
+          "returnType": "Omit<EmailMessage, \"from\" | \"to\">",
+          "exported": true,
+          "lineCount": 77
+        },
+        {
+          "name": "deliverCredentialsEmail",
+          "params": [
+            "env",
+            "repo",
+            "order",
+            "deps"
+          ],
+          "returnType": "Promise<DeliveryOutcome>",
+          "exported": true,
+          "lineCount": 54
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./crypto",
+          "specifiers": [
+            "decryptSecret"
+          ]
+        },
+        {
+          "source": "./alerts",
+          "specifiers": [
+            "raiseAlert"
+          ]
+        },
+        {
+          "source": "./storage/repository",
+          "specifiers": [
+            "OrderRepository"
+          ]
+        },
+        {
+          "source": "./storage/types",
+          "specifiers": [
+            "Order"
+          ]
+        }
+      ],
+      "exports": [
+        "renderCredentialsEmail",
+        "deliverCredentialsEmail"
+      ],
+      "totalLines": 182,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/legal.ts": {
+      "filePath": "src/lib/legal.ts",
+      "contentHash": "dd39c3d82d9c8a920362e580784086026c7f4f4569b8f085ba576e602b661bbd",
+      "functions": [
+        {
+          "name": "mailto",
+          "params": [
+            "email"
+          ],
+          "returnType": "string | undefined",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "LEGAL_LAST_UPDATED",
+        "LEGAL_ENTITY",
+        "BACKER",
+        "LEGAL_LINKS",
+        "mailto"
+      ],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/order-actions.ts": {
+      "filePath": "src/lib/order-actions.ts",
+      "contentHash": "4e4c02a405976d0ece2f17b5e2806c72312715af935929227be2edfa9b75afe2",
+      "functions": [
+        {
+          "name": "performPowerAction",
+          "params": [
+            "token",
+            "payload"
+          ],
+          "returnType": "Promise<PowerActionResult>",
+          "exported": true,
+          "lineCount": 122
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./orders",
+          "specifiers": [
+            "cancelMissingOrder",
+            "refreshOrderState",
+            "SERVER_GONE_MESSAGE"
+          ]
+        },
+        {
+          "source": "./power-actions",
+          "specifiers": [
+            "isPowerAction",
+            "POWER_ACTION_COOLDOWN_MS"
+          ]
+        },
+        {
+          "source": "./rdpmonster",
+          "specifiers": [
+            "ApiError",
+            "isMissingServerError",
+            "powerAction"
+          ]
+        },
+        {
+          "source": "./store",
+          "specifiers": [
+            "claimPowerAction",
+            "finishPowerAction",
+            "getOrderByToken"
+          ]
+        },
+        {
+          "source": "./alerts",
+          "specifiers": [
+            "raiseAlert"
+          ]
+        },
+        {
+          "source": "./storage/types",
+          "specifiers": [
+            "Order"
+          ]
+        }
+      ],
+      "exports": [
+        "performPowerAction"
+      ],
+      "totalLines": 134,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/order-status.ts": {
+      "filePath": "src/lib/order-status.ts",
+      "contentHash": "69427ef719dd7c20018bfbaf9aa38a9dcdcfba5fb6ceb884a3a27bb84e32474b",
+      "functions": [
+        {
+          "name": "mapServerStatus",
+          "params": [
+            "remote"
+          ],
+          "returnType": "OrderStatus",
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./storage/types",
+          "specifiers": [
+            "OrderStatus"
+          ]
+        }
+      ],
+      "exports": [
+        "mapServerStatus"
+      ],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/orders.ts": {
+      "filePath": "src/lib/orders.ts",
+      "contentHash": "50e409c73437a09e1d00ffceb193489abc677905e7ebea763d0bd8df1e4373ef",
+      "functions": [
+        {
+          "name": "orderLabel",
+          "params": [
+            "order"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "cancelMissingOrder",
+          "params": [
+            "orderId"
+          ],
+          "returnType": "Promise<Order>",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "powerStateIsFresh",
+          "params": [
+            "order",
+            "now"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "refreshOrderState",
+          "params": [
+            "order",
+            "force",
+            "options"
+          ],
+          "returnType": "Promise<RefreshedOrder>",
+          "exported": true,
+          "lineCount": 50
+        },
+        {
+          "name": "syncOrder",
+          "params": [
+            "order",
+            "force"
+          ],
+          "returnType": "Promise<Order>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "publicOrder",
+          "params": [
+            "order",
+            "power"
+          ],
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "refreshByToken",
+          "params": [
+            "token"
+          ],
+          "returnType": "Promise<Order | null>",
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./rdpmonster",
+          "specifiers": [
+            "getCredentials",
+            "getServer",
+            "isMissingServerError"
+          ]
+        },
+        {
+          "source": "./crypto",
+          "specifiers": [
+            "decryptSecret",
+            "encryptSecret"
+          ]
+        },
+        {
+          "source": "./power-actions",
+          "specifiers": [
+            "POWER_REFRESH_INTERVAL_MS"
+          ]
+        },
+        {
+          "source": "./store",
+          "specifiers": [
+            "claimCredentials",
+            "getOrderById",
+            "getOrderByToken",
+            "updateOrder",
+            "Order"
+          ]
+        },
+        {
+          "source": "./order-status",
+          "specifiers": [
+            "mapServerStatus"
+          ]
+        }
+      ],
+      "exports": [
+        "orderLabel",
+        "SERVER_GONE_MESSAGE",
+        "cancelMissingOrder",
+        "powerStateIsFresh",
+        "refreshOrderState",
+        "syncOrder",
+        "publicOrder",
+        "refreshByToken"
+      ],
+      "totalLines": 122,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/payments.ts": {
+      "filePath": "src/lib/payments.ts",
+      "contentHash": "7150a783e21be662275fdf9227019f9485831f058d2dbb2ac2b717e25a425a24",
+      "functions": [
+        {
+          "name": "acceptVerifiedPayment",
+          "params": [
+            "store",
+            "payment"
+          ],
+          "exported": true,
+          "lineCount": 24
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./storage/repository",
+          "specifiers": [
+            "OrderRepository"
+          ]
+        }
+      ],
+      "exports": [
+        "acceptVerifiedPayment"
+      ],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/power-actions.ts": {
+      "filePath": "src/lib/power-actions.ts",
+      "contentHash": "6f7cd730656146c5a2c38eba520bac669099df7e6baa27e02efd579b3af67c0c",
+      "functions": [
+        {
+          "name": "isPowerAction",
+          "params": [
+            "value"
+          ],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "POWER_ACTIONS",
+        "POWER_ACTION_COOLDOWN_MS",
+        "POWER_REFRESH_INTERVAL_MS",
+        "isPowerAction"
+      ],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/pricing.ts": {
+      "filePath": "src/lib/pricing.ts",
+      "contentHash": "c51f6db270a4c27866a22e328586b979dae2f7d48ca9db66d46f0073a72d4a33",
+      "functions": [
+        {
+          "name": "multiplier",
+          "params": [],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "retailCents",
+          "params": [
+            "listCents"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "costCents",
+          "params": [
+            "listCents",
+            "discountPercent"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "marginCents",
+          "params": [
+            "listCents",
+            "discountPercent"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "formatUsd",
+          "params": [
+            "cents"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "formatMoney",
+          "params": [
+            "minor",
+            "currency"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "perMonth",
+          "params": [
+            "cents",
+            "cycle"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "isCycle",
+          "params": [
+            "value"
+          ],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "CYCLES",
+        "CYCLE_MONTHS",
+        "multiplier",
+        "retailCents",
+        "costCents",
+        "marginCents",
+        "formatUsd",
+        "formatMoney",
+        "perMonth",
+        "isCycle"
+      ],
+      "totalLines": 49,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/provision-flow.ts": {
+      "filePath": "src/lib/provision-flow.ts",
+      "contentHash": "93addcf794de73d177d0d3a5085385a702aafa991a4a511801255257911f9f06",
+      "functions": [
+        {
+          "name": "runProvisionFlow",
+          "params": [
+            "env",
+            "orderId",
+            "deps"
+          ],
+          "returnType": "Promise<string>",
+          "exported": true,
+          "lineCount": 124
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "cloudflare:workers",
+          "specifiers": [
+            "WorkflowStep"
+          ]
+        },
+        {
+          "source": "./storage/repository",
+          "specifiers": [
+            "OrderRepository"
+          ]
+        },
+        {
+          "source": "./storage/types",
+          "specifiers": [
+            "Order"
+          ]
+        },
+        {
+          "source": "./rdpmonster",
+          "specifiers": [
+            "Server",
+            "SupplierAuth"
+          ]
+        },
+        {
+          "source": "./provisioning",
+          "specifiers": [
+            "classifyCreateFailure"
+          ]
+        },
+        {
+          "source": "./order-status",
+          "specifiers": [
+            "mapServerStatus"
+          ]
+        },
+        {
+          "source": "./alerts",
+          "specifiers": [
+            "raiseAlert"
+          ]
+        },
+        {
+          "source": "./email",
+          "specifiers": [
+            "deliverCredentialsEmail",
+            "DeliveryOutcome",
+            "EmailBinding"
+          ]
+        }
+      ],
+      "exports": [
+        "runProvisionFlow"
+      ],
+      "totalLines": 173,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/provisioning.ts": {
+      "filePath": "src/lib/provisioning.ts",
+      "contentHash": "968866fff9b8c8dff957ceee2aaec2d26a1071ddf1ffd642e6885a0f6af58c9e",
+      "functions": [
+        {
+          "name": "classifyCreateFailure",
+          "params": [
+            "error"
+          ],
+          "returnType": "CreateFailure",
+          "exported": true,
+          "lineCount": 33
+        },
+        {
+          "name": "runProvisioning",
+          "params": [
+            "store",
+            "id",
+            "create"
+          ],
+          "exported": true,
+          "lineCount": 35
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./storage/repository",
+          "specifiers": [
+            "OrderRepository"
+          ]
+        },
+        {
+          "source": "./rdpmonster",
+          "specifiers": [
+            "Server"
+          ]
+        },
+        {
+          "source": "./alerts",
+          "specifiers": [
+            "raiseAlert"
+          ]
+        }
+      ],
+      "exports": [
+        "classifyCreateFailure",
+        "runProvisioning"
+      ],
+      "totalLines": 84,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/rdpmonster.ts": {
+      "filePath": "src/lib/rdpmonster.ts",
+      "contentHash": "a9d8412b9e5a9af3142bce68133945e6447570d7a689afe93f8e9fd2abb86075",
+      "functions": [
+        {
+          "name": "isMissingServerError",
+          "params": [
+            "error"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "baseUrl",
+          "params": [
+            "auth"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "token",
+          "params": [
+            "auth"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "sleep",
+          "params": [
+            "ms"
+          ],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "api",
+          "params": [
+            "path",
+            "init",
+            "options"
+          ],
+          "returnType": "Promise<T>",
+          "exported": true,
+          "lineCount": 93
+        },
+        {
+          "name": "getCatalog",
+          "params": [],
+          "returnType": "Promise<Catalog>",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "getAccount",
+          "params": [
+            "auth"
+          ],
+          "returnType": "Promise<Account>",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "getServer",
+          "params": [
+            "id",
+            "auth"
+          ],
+          "returnType": "Promise<Server>",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "findServerByLabel",
+          "params": [
+            "label",
+            "waitMs",
+            "auth"
+          ],
+          "returnType": "Promise<Server | null>",
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "quoteServerCapacity",
+          "params": [
+            "payload",
+            "auth"
+          ],
+          "returnType": "Promise<void>",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "createServer",
+          "params": [
+            "payload",
+            "auth"
+          ],
+          "returnType": "Promise<{\n  data: Server;\n  servers?: Server[];\n  invoice?: { id: string; totalCents: number } | null;\n  recovered?: boolean;\n}>",
+          "exported": true,
+          "lineCount": 52
+        },
+        {
+          "name": "getCredentials",
+          "params": [
+            "id",
+            "auth"
+          ],
+          "returnType": "Promise<{ user: string; password: string }>",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "powerAction",
+          "params": [
+            "id",
+            "action",
+            "auth"
+          ],
+          "returnType": "Promise<void>",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "deleteServer",
+          "params": [
+            "id"
+          ],
+          "returnType": "Promise<void>",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "ApiError",
+          "methods": [
+            "constructor",
+            "isAuthError",
+            "isInsufficientBalance"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 19
+        }
+      ],
+      "imports": [
+        {
+          "source": "./alerts",
+          "specifiers": [
+            "raiseAlert"
+          ]
+        },
+        {
+          "source": "./power-actions",
+          "specifiers": [
+            "PowerAction"
+          ]
+        }
+      ],
+      "exports": [
+        "ApiError",
+        "isMissingServerError",
+        "api",
+        "getCatalog",
+        "getAccount",
+        "getServer",
+        "findServerByLabel",
+        "quoteServerCapacity",
+        "createServer",
+        "getCredentials",
+        "powerAction",
+        "deleteServer"
+      ],
+      "totalLines": 392,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/reconcile.ts": {
+      "filePath": "src/lib/reconcile.ts",
+      "contentHash": "66821e7692b861a9b3490726d3c6e72e13393492a5f7c1273bb7f10da038ad88",
+      "functions": [
+        {
+          "name": "reconcileOrders",
+          "params": [
+            "env",
+            "deps"
+          ],
+          "returnType": "Promise<ReconcileResult>",
+          "exported": true,
+          "lineCount": 129
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./storage/repository",
+          "specifiers": [
+            "OrderRepository"
+          ]
+        },
+        {
+          "source": "./storage/types",
+          "specifiers": [
+            "Order",
+            "SqlDatabase"
+          ]
+        },
+        {
+          "source": "./rdpmonster",
+          "specifiers": [
+            "Server"
+          ]
+        },
+        {
+          "source": "./rdpmonster",
+          "specifiers": [
+            "getCredentials",
+            "getServer",
+            "isMissingServerError"
+          ]
+        },
+        {
+          "source": "./crypto",
+          "specifiers": [
+            "encryptSecret"
+          ]
+        },
+        {
+          "source": "./order-status",
+          "specifiers": [
+            "mapServerStatus"
+          ]
+        },
+        {
+          "source": "./alerts",
+          "specifiers": [
+            "raiseAlert"
+          ]
+        },
+        {
+          "source": "./email",
+          "specifiers": [
+            "deliverCredentialsEmail",
+            "DeliveryOutcome",
+            "EmailBinding"
+          ]
+        }
+      ],
+      "exports": [
+        "reconcileOrders"
+      ],
+      "totalLines": 194,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/signature.ts": {
+      "filePath": "src/lib/signature.ts",
+      "contentHash": "a618b46585393076d749dc9a51f03ba4eac0b0ff15b512ec43206f11fa5ed04f",
+      "functions": [
+        {
+          "name": "matches",
+          "params": [
+            "expected",
+            "provided"
+          ],
+          "returnType": "boolean",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "sign",
+          "params": [
+            "secret",
+            "timestamp",
+            "rawBody"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "verifyWebhook",
+          "params": [
+            "rawBody",
+            "headers",
+            "secret"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 25
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:crypto",
+          "specifiers": [
+            "createHmac",
+            "timingSafeEqual"
+          ]
+        }
+      ],
+      "exports": [
+        "verifyWebhook"
+      ],
+      "totalLines": 47,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/storage/repository.ts": {
+      "filePath": "src/lib/storage/repository.ts",
+      "contentHash": "d9646e158b076ecdd14ed1952bb9c66310ae30bb3b5067f58af0fd9305a31eea",
+      "functions": [],
+      "classes": [
+        {
+          "name": "OrderRepository",
+          "methods": [
+            "constructor",
+            "create",
+            "byId",
+            "byToken",
+            "byService",
+            "byPaymentReference",
+            "hasWebhookEvent",
+            "recordWebhookEvent",
+            "update",
+            "claimPayment",
+            "claimProvision",
+            "claimPowerAction",
+            "finishPowerAction",
+            "claimCredentials",
+            "claimCredentialEmail",
+            "markCredentialEmailSent",
+            "pendingCredentialEmails",
+            "stale",
+            "recent"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 228
+        }
+      ],
+      "imports": [
+        {
+          "source": "node:crypto",
+          "specifiers": [
+            "randomBytes"
+          ]
+        },
+        {
+          "source": "./types",
+          "specifiers": [
+            "Order",
+            "SqlDatabase"
+          ]
+        }
+      ],
+      "exports": [
+        "OrderRepository"
+      ],
+      "totalLines": 255,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/storage/schema.ts": {
+      "filePath": "src/lib/storage/schema.ts",
+      "contentHash": "979944e732bf1c3e18baac228a6dc8cad4a1e119abdd59e8d1418cbb4d6c23de",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "SCHEMA"
+      ],
+      "totalLines": 61,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/storage/types.ts": {
+      "filePath": "src/lib/storage/types.ts",
+      "contentHash": "179492bd5fad2b43d8749d95054cedfee360a2fd2230fa169cee22bb21a8fa7a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 49,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/store.ts": {
+      "filePath": "src/lib/store.ts",
+      "contentHash": "3e281579e94ea1a870dcf9e9faed2a02af943680b36553d7789b47e1d8b3fab2",
+      "functions": [
+        {
+          "name": "store",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "createOrder",
+          "params": [
+            "input"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "getOrderById",
+          "params": [
+            "id"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "getOrderByToken",
+          "params": [
+            "token"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "getOrderByServiceId",
+          "params": [
+            "id"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "getOrderByPaymentReference",
+          "params": [
+            "id"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "updateOrder",
+          "params": [
+            "id",
+            "patch"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "recentOrders",
+          "params": [
+            "limit"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "claimProvision",
+          "params": [
+            "id"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "claimPowerAction",
+          "params": [
+            "orderId",
+            "action",
+            "cooldownMs"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "finishPowerAction",
+          "params": [
+            "id",
+            "outcome"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "claimCredentials",
+          "params": [
+            "id",
+            "username",
+            "passwordEnc"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "claimPayment",
+          "params": [
+            "id",
+            "reference",
+            "amount",
+            "currency"
+          ],
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/lib/database",
+          "specifiers": [
+            "getDatabase"
+          ]
+        },
+        {
+          "source": "./storage/repository",
+          "specifiers": [
+            "OrderRepository"
+          ]
+        }
+      ],
+      "exports": [
+        "Order",
+        "OrderStatus",
+        "orderRepository",
+        "createOrder",
+        "getOrderById",
+        "getOrderByToken",
+        "getOrderByServiceId",
+        "getOrderByPaymentReference",
+        "updateOrder",
+        "recentOrders",
+        "claimProvision",
+        "claimPowerAction",
+        "finishPowerAction",
+        "claimCredentials",
+        "claimPayment"
+      ],
+      "totalLines": 51,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/supplier-events.ts": {
+      "filePath": "src/lib/supplier-events.ts",
+      "contentHash": "1b55217bc200021b6213f9dff73a99abd83ede51f9a7c4a5d4c62f8de5cabea0",
+      "functions": [
+        {
+          "name": "classifySupplierEvent",
+          "params": [
+            "event"
+          ],
+          "returnType": "SupplierEventKind",
+          "exported": true,
+          "lineCount": 19
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "classifySupplierEvent"
+      ],
+      "totalLines": 27,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/turnstile.ts": {
+      "filePath": "src/lib/turnstile.ts",
+      "contentHash": "f32fca525a9798c0bf501a5bd45918202f00407541ce21fd60e7a182588a39cd",
+      "functions": [
+        {
+          "name": "verifyTurnstile",
+          "params": [
+            "token",
+            "remoteIp",
+            "secret",
+            "endpoint"
+          ],
+          "returnType": "Promise<TurnstileResult>",
+          "exported": true,
+          "lineCount": 24
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "verifyTurnstile"
+      ],
+      "totalLines": 36,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/workflow-dispatch.ts": {
+      "filePath": "src/lib/workflow-dispatch.ts",
+      "contentHash": "2b21ba2e1a2136a55756651efb27af6fc31c3a4487c2aa6e68eee2e39722f4d4",
+      "functions": [
+        {
+          "name": "startProvisionWorkflow",
+          "params": [
+            "orderId"
+          ],
+          "returnType": "Promise<boolean>",
+          "exported": true,
+          "lineCount": 20
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@opennextjs/cloudflare",
+          "specifiers": [
+            "getCloudflareContext"
+          ]
+        }
+      ],
+      "exports": [
+        "startProvisionWorkflow"
+      ],
+      "totalLines": 34,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/zenobank.ts": {
+      "filePath": "src/lib/zenobank.ts",
+      "contentHash": "c21a1a12c0c5a1c53506b31630c718b52b5e4d3809cb6c521be0bbb483430f18",
+      "functions": [
+        {
+          "name": "baseUrl",
+          "params": [],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "apiKey",
+          "params": [],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "createCheckout",
+          "params": [
+            "input"
+          ],
+          "returnType": "Promise<ZenoCheckout>",
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "toMinorUnits",
+          "params": [
+            "value"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "decodeBase64",
+          "params": [
+            "value"
+          ],
+          "returnType": "Uint8Array<ArrayBuffer>",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "constantTimeEqual",
+          "params": [
+            "a",
+            "b"
+          ],
+          "returnType": "boolean",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "verifyZenoWebhook",
+          "params": [
+            "rawBody",
+            "headers",
+            "secret"
+          ],
+          "returnType": "Promise<boolean>",
+          "exported": true,
+          "lineCount": 36
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./alerts",
+          "specifiers": [
+            "raiseAlert"
+          ]
+        }
+      ],
+      "exports": [
+        "createCheckout",
+        "toMinorUnits",
+        "verifyZenoWebhook"
+      ],
+      "totalLines": 164,
+      "hasStructuralAnalysis": true
+    },
+    "src/workflows/provision.ts": {
+      "filePath": "src/workflows/provision.ts",
+      "contentHash": "dcea5f288ab65619e7fd00fd9d80719ae8cdcedb7a9bd668ee0302e7ef2a040e",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ProvisionWorkflow",
+          "methods": [
+            "run"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 16
+        }
+      ],
+      "imports": [
+        {
+          "source": "cloudflare:workers",
+          "specifiers": [
+            "WorkflowEntrypoint",
+            "WorkflowEvent",
+            "WorkflowStep"
+          ]
+        },
+        {
+          "source": "../lib/storage/repository",
+          "specifiers": [
+            "OrderRepository"
+          ]
+        },
+        {
+          "source": "../lib/storage/types",
+          "specifiers": [
+            "SqlDatabase"
+          ]
+        },
+        {
+          "source": "../lib/rdpmonster",
+          "specifiers": [
+            "createServer",
+            "getCredentials",
+            "getServer"
+          ]
+        },
+        {
+          "source": "../lib/crypto",
+          "specifiers": [
+            "encryptSecret"
+          ]
+        },
+        {
+          "source": "../lib/provision-flow",
+          "specifiers": [
+            "runProvisionFlow",
+            "ProvisionEnv"
+          ]
+        },
+        {
+          "source": "../lib/alerts",
+          "specifiers": [
+            "setAlertBackgroundScheduler"
+          ]
+        }
+      ],
+      "exports": [
+        "ProvisionWorkflow"
+      ],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "tests/fixtures/worker-fixture.mjs": {
+      "filePath": "tests/fixtures/worker-fixture.mjs",
+      "contentHash": "99cd568cfd9422fa09ef2623540f8a7e941d5d5cd4107420d9cbe2543c4b0d16",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "../../.open-next/worker.js",
+          "specifiers": [
+            "worker"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": true
+    },
+    "tests/fixtures/wrangler.jsonc": {
+      "filePath": "tests/fixtures/wrangler.jsonc",
+      "contentHash": "04d5ee554e0624e04cf519a539a8e6a2ab6e051d4cb9da0d621574815dbdf889",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    "tests/integration/cloudflare.test.ts": {
+      "filePath": "tests/integration/cloudflare.test.ts",
+      "contentHash": "4d96418e12a93a775bc9bb4e6efccc84a0fd1e8850d5fec440d079bd92403409",
+      "functions": [
+        {
+          "name": "options",
+          "params": [],
+          "exported": false,
+          "lineCount": 92
+        },
+        {
+          "name": "sql",
+          "params": [
+            "statement",
+            "values",
+            "method"
+          ],
+          "returnType": "Promise<T>",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "httpDatabase",
+          "params": [],
+          "returnType": "SqlDatabase",
+          "exported": false,
+          "lineCount": 20
+        },
+        {
+          "name": "makeOrder",
+          "params": [],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "signedProvider",
+          "params": [
+            "body",
+            "timestamp"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "signedZeno",
+          "params": [
+            "body",
+            "id",
+            "timestamp"
+          ],
+          "exported": false,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "after",
+            "before",
+            "beforeEach",
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:crypto",
+          "specifiers": [
+            "createHmac"
+          ]
+        },
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "readFile",
+            "mkdtemp",
+            "rm",
+            "stat"
+          ]
+        },
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "readdirSync",
+            "statSync"
+          ]
+        },
+        {
+          "source": "node:sqlite",
+          "specifiers": [
+            "DatabaseSync"
+          ]
+        },
+        {
+          "source": "node:os",
+          "specifiers": [
+            "tmpdir"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "resolve"
+          ]
+        },
+        {
+          "source": "miniflare",
+          "specifiers": [
+            "Miniflare"
+          ]
+        },
+        {
+          "source": "../../src/lib/storage/repository",
+          "specifiers": [
+            "OrderRepository"
+          ]
+        },
+        {
+          "source": "../../src/lib/payments",
+          "specifiers": [
+            "acceptVerifiedPayment"
+          ]
+        },
+        {
+          "source": "../../src/lib/provisioning",
+          "specifiers": [
+            "runProvisioning"
+          ]
+        },
+        {
+          "source": "../../src/lib/crypto",
+          "specifiers": [
+            "encryptSecret",
+            "decryptSecret"
+          ]
+        },
+        {
+          "source": "../../src/lib/storage/types",
+          "specifiers": [
+            "SqlDatabase",
+            "SqlStatement"
+          ]
+        },
+        {
+          "source": "../../src/lib/rdpmonster",
+          "specifiers": [
+            "Server"
+          ]
+        },
+        {
+          "source": "../../src/lib/storage/schema",
+          "specifiers": [
+            "SCHEMA"
+          ]
+        },
+        {
+          "source": "../../scripts/export-orders",
+          "specifiers": [
+            "exportOrders"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 793,
+      "hasStructuralAnalysis": true
+    },
+    "tests/unit/abuse.test.ts": {
+      "filePath": "tests/unit/abuse.test.ts",
+      "contentHash": "b5a100e6034d0b364f318974ad8801a303f0fde07f397ee37cd9cc8b18f3093b",
+      "functions": [
+        {
+          "name": "request",
+          "params": [
+            "headers"
+          ],
+          "returnType": "Request",
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "../../src/lib/abuse",
+          "specifiers": [
+            "allowCheckout",
+            "clientKey",
+            "RateLimiterBinding"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 37,
+      "hasStructuralAnalysis": true
+    },
+    "tests/unit/alerts.test.ts": {
+      "filePath": "tests/unit/alerts.test.ts",
+      "contentHash": "0efc2ebb8079b3dba49765e5fa1d9600c9db3a05371e031fea279f82af4ad4fb",
+      "functions": [
+        {
+          "name": "sample",
+          "params": [
+            "overrides"
+          ],
+          "returnType": "OperationalAlert",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "captureConsole",
+          "params": [],
+          "exported": false,
+          "lineCount": 18
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "../../src/lib/alerts",
+          "specifiers": [
+            "buildAlertPayload",
+            "deliverAlert",
+            "normalizeAlert",
+            "raiseAlert",
+            "resetAlertThrottle",
+            "setAlertBackgroundScheduler",
+            "OperationalAlert"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 197,
+      "hasStructuralAnalysis": true
+    },
+    "tests/unit/api-retries.test.ts": {
+      "filePath": "tests/unit/api-retries.test.ts",
+      "contentHash": "06b1c36b56fbf57fe356c4fa9ea451b5a31ad273591d28a2ac275372fa6fda3a",
+      "functions": [
+        {
+          "name": "entry",
+          "params": [
+            "label"
+          ],
+          "returnType": "Server",
+          "exported": false,
+          "lineCount": 20
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "../../src/lib/rdpmonster",
+          "specifiers": [
+            "api",
+            "ApiError",
+            "createServer",
+            "findServerByLabel",
+            "Server"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 156,
+      "hasStructuralAnalysis": true
+    },
+    "tests/unit/backup-freshness.test.ts": {
+      "filePath": "tests/unit/backup-freshness.test.ts",
+      "contentHash": "d0b912f466751d5b95273a90e2ad99c414511d48b05fc7c33fd119b0bc93daed",
+      "functions": [
+        {
+          "name": "database",
+          "params": [
+            "row",
+            "throws"
+          ],
+          "returnType": "SqlDatabase",
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "recorder",
+          "params": [],
+          "exported": false,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "../../src/lib/backup-freshness",
+          "specifiers": [
+            "BACKUP_MAX_AGE_MS",
+            "backupEnvironment",
+            "checkBackupFreshness"
+          ]
+        },
+        {
+          "source": "../../src/lib/alerts",
+          "specifiers": [
+            "AlertInput"
+          ]
+        },
+        {
+          "source": "../../src/lib/storage/types",
+          "specifiers": [
+            "SqlDatabase",
+            "SqlStatement"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 109,
+      "hasStructuralAnalysis": true
+    },
+    "tests/unit/backup.test.ts": {
+      "filePath": "tests/unit/backup.test.ts",
+      "contentHash": "ebcb79342270559e9fa9ee51436a0fe688a7f37a573c1c007ec1b89dcb286a7c",
+      "functions": [
+        {
+          "name": "withTempDir",
+          "params": [
+            "fn"
+          ],
+          "returnType": "Promise<T>",
+          "exported": false,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:crypto",
+          "specifiers": [
+            "createHash"
+          ]
+        },
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "writeFileSync"
+          ]
+        },
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "mkdtemp",
+            "readFile",
+            "readdir",
+            "rm",
+            "writeFile"
+          ]
+        },
+        {
+          "source": "node:os",
+          "specifiers": [
+            "tmpdir"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "yaml"
+          ]
+        },
+        {
+          "source": "../../scripts/lib/backup",
+          "specifiers": [
+            "BACKUP_PREFIX",
+            "COUNTS_SQL",
+            "REQUIRED_TABLES",
+            "RETENTION_DAYS",
+            "backupKeys",
+            "buildManifest",
+            "compareCounts",
+            "heartbeatSql",
+            "inspectBackupFile",
+            "orchestrateBackup",
+            "parseCounts",
+            "parseManifest",
+            "verifyBackup",
+            "WranglerResult"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 377,
+      "hasStructuralAnalysis": true
+    },
+    "tests/unit/catalog-labels.test.ts": {
+      "filePath": "tests/unit/catalog-labels.test.ts",
+      "contentHash": "54452dc5dfecfc3b2a26240eff52a98dd15d77c33878f9580b4d4dc72b8c6a14",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "../../src/lib/catalog-labels",
+          "specifiers": [
+            "regionCode",
+            "regionName",
+            "sortRegions",
+            "sortTiers",
+            "tierCode",
+            "tierName"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 34,
+      "hasStructuralAnalysis": true
+    },
+    "tests/unit/checkout-policy.test.ts": {
+      "filePath": "tests/unit/checkout-policy.test.ts",
+      "contentHash": "72ecc6f314db281ea357a4c2042895d3264adf8275cc5d9726af7648ff88f9ee",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "../../src/lib/checkout-policy",
+          "specifiers": [
+            "checkoutEnabled"
+          ]
+        },
+        {
+          "source": "../../src/lib/checkout-config",
+          "specifiers": [
+            "CHECKOUT_AVAILABLE"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "tests/unit/checkout.test.ts": {
+      "filePath": "tests/unit/checkout.test.ts",
+      "contentHash": "4f998d30e5fadffacf44ba9d063bc8ecdc9d659c8760bacb04259d8cb87caaf0",
+      "functions": [
+        {
+          "name": "stubGateway",
+          "params": [
+            "options"
+          ],
+          "exported": false,
+          "lineCount": 73
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "after",
+            "afterEach",
+            "before",
+            "beforeEach",
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "mkdtemp",
+            "rm"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "node:os",
+          "specifiers": [
+            "tmpdir"
+          ]
+        },
+        {
+          "source": "../../src/lib/checkout",
+          "specifiers": [
+            "CheckoutError",
+            "createOrderCheckout",
+            "formatAmount"
+          ]
+        },
+        {
+          "source": "../../src/lib/storage/repository",
+          "specifiers": [
+            "OrderRepository"
+          ]
+        },
+        {
+          "source": "../../src/lib/database",
+          "specifiers": [
+            "getDatabase"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 419,
+      "hasStructuralAnalysis": true
+    },
+    "tests/unit/deployment.test.ts": {
+      "filePath": "tests/unit/deployment.test.ts",
+      "contentHash": "9849da833e8124a4f182ba16d0baa7e7f61d01e02e9aa5dd60758b7d8a16f226",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "readFile",
+            "readdir"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "yaml"
+          ]
+        },
+        {
+          "source": "jsonc-parser",
+          "specifiers": [
+            "jsonc",
+            "ParseError"
+          ]
+        },
+        {
+          "source": "../../scripts/lib/deployment",
+          "specifiers": [
+            "FULFILMENT_ENABLED",
+            "deploymentConfig",
+            "hasRequiredReviewers",
+            "provisioningEnabled"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 239,
+      "hasStructuralAnalysis": true
+    },
+    "tests/unit/email.test.ts": {
+      "filePath": "tests/unit/email.test.ts",
+      "contentHash": "7c9146996e7d1199e98eb40ab5d8742bf47125408452e79322d67b9bb5372ae5",
+      "functions": [
+        {
+          "name": "activeOrder",
+          "params": [
+            "email"
+          ],
+          "returnType": "Promise<Order>",
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "configured",
+          "params": [
+            "sent"
+          ],
+          "returnType": "EmailEnv",
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "captureAlerts",
+          "params": [],
+          "exported": false,
+          "lineCount": 28
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "after",
+            "afterEach",
+            "before",
+            "beforeEach",
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "mkdtemp",
+            "rm"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "node:os",
+          "specifiers": [
+            "tmpdir"
+          ]
+        },
+        {
+          "source": "../../src/lib/email",
+          "specifiers": [
+            "deliverCredentialsEmail",
+            "renderCredentialsEmail",
+            "EmailEnv",
+            "EmailMessage"
+          ]
+        },
+        {
+          "source": "../../src/lib/storage/repository",
+          "specifiers": [
+            "OrderRepository"
+          ]
+        },
+        {
+          "source": "../../src/lib/storage/types",
+          "specifiers": [
+            "Order"
+          ]
+        },
+        {
+          "source": "../../src/lib/crypto",
+          "specifiers": [
+            "encryptSecret"
+          ]
+        },
+        {
+          "source": "../../src/lib/database",
+          "specifiers": [
+            "getDatabase"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 241,
+      "hasStructuralAnalysis": true
+    },
+    "tests/unit/legacy-storage.test.ts": {
+      "filePath": "tests/unit/legacy-storage.test.ts",
+      "contentHash": "781442ee551b41dd1670296ee73de839129e15bc1980e936fc876de43ce77467",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "mkdir",
+            "mkdtemp",
+            "readFile",
+            "rm"
+          ]
+        },
+        {
+          "source": "node:os",
+          "specifiers": [
+            "tmpdir"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join",
+            "resolve"
+          ]
+        },
+        {
+          "source": "node:sqlite",
+          "specifiers": [
+            "DatabaseSync"
+          ]
+        },
+        {
+          "source": "../../scripts/export-orders",
+          "specifiers": [
+            "exportOrders"
+          ]
+        },
+        {
+          "source": "../../src/lib/database",
+          "specifiers": [
+            "getDatabase"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 59,
+      "hasStructuralAnalysis": true
+    },
+    "tests/unit/monitoring-wiring.test.ts": {
+      "filePath": "tests/unit/monitoring-wiring.test.ts",
+      "contentHash": "bb94694dfb079dc057185a71e1122329c6e0b984f23f7dc272991ecd46089bf9",
+      "functions": [
+        {
+          "name": "captureConsole",
+          "params": [],
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "operationalAlerts",
+          "params": [
+            "lines"
+          ],
+          "exported": false,
+          "lineCount": 18
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "../../src/lib/rdpmonster",
+          "specifiers": [
+            "api",
+            "ApiError"
+          ]
+        },
+        {
+          "source": "../../src/lib/provisioning",
+          "specifiers": [
+            "runProvisioning"
+          ]
+        },
+        {
+          "source": "../../src/lib/alerts",
+          "specifiers": [
+            "resetAlertThrottle"
+          ]
+        },
+        {
+          "source": "../../src/lib/storage/types",
+          "specifiers": [
+            "Order"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 144,
+      "hasStructuralAnalysis": true
+    },
+    "tests/unit/node-driver.test.ts": {
+      "filePath": "tests/unit/node-driver.test.ts",
+      "contentHash": "b9ea8d3e9ae55c239d05fac7746508d2f124036e05272d98cbcb1d77d72f9b00",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "mkdtemp",
+            "rm"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "node:os",
+          "specifiers": [
+            "tmpdir"
+          ]
+        },
+        {
+          "source": "../../src/lib/storage/repository",
+          "specifiers": [
+            "OrderRepository"
+          ]
+        },
+        {
+          "source": "../../src/lib/database",
+          "specifiers": [
+            "getDatabase"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 113,
+      "hasStructuralAnalysis": true
+    },
+    "tests/unit/power-actions.test.ts": {
+      "filePath": "tests/unit/power-actions.test.ts",
+      "contentHash": "cad94fd3e04af95d6273b945be4a99ce9d8f835b352226a592dd8400ceeadf0b",
+      "functions": [
+        {
+          "name": "server",
+          "params": [
+            "power"
+          ],
+          "returnType": "Server",
+          "exported": false,
+          "lineCount": 20
+        },
+        {
+          "name": "stubSupplier",
+          "params": [
+            "options"
+          ],
+          "exported": false,
+          "lineCount": 32
+        },
+        {
+          "name": "makeActiveOrder",
+          "params": [],
+          "exported": false,
+          "lineCount": 16
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "after",
+            "afterEach",
+            "before",
+            "beforeEach",
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "mkdtemp",
+            "rm"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "node:os",
+          "specifiers": [
+            "tmpdir"
+          ]
+        },
+        {
+          "source": "../../src/lib/order-actions",
+          "specifiers": [
+            "performPowerAction"
+          ]
+        },
+        {
+          "source": "../../src/lib/orders",
+          "specifiers": [
+            "powerStateIsFresh",
+            "refreshOrderState"
+          ]
+        },
+        {
+          "source": "../../src/lib/power-actions",
+          "specifiers": [
+            "POWER_REFRESH_INTERVAL_MS"
+          ]
+        },
+        {
+          "source": "../../src/lib/crypto",
+          "specifiers": [
+            "encryptSecret"
+          ]
+        },
+        {
+          "source": "../../src/lib/alerts",
+          "specifiers": [
+            "resetAlertThrottle"
+          ]
+        },
+        {
+          "source": "../../src/lib/storage/repository",
+          "specifiers": [
+            "OrderRepository"
+          ]
+        },
+        {
+          "source": "../../src/lib/database",
+          "specifiers": [
+            "getDatabase"
+          ]
+        },
+        {
+          "source": "../../src/lib/rdpmonster",
+          "specifiers": [
+            "Server"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 325,
+      "hasStructuralAnalysis": true
+    },
+    "tests/unit/production-policy.test.ts": {
+      "filePath": "tests/unit/production-policy.test.ts",
+      "contentHash": "ef9967cfedd1b7f511b518317803a42e1f8da30bbad697db5c8bfa4971d554ab",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "../../scripts/lib/production-policy",
+          "specifiers": [
+            "verifyProductionPolicy"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 66,
+      "hasStructuralAnalysis": true
+    },
+    "tests/unit/provision-workflow.test.ts": {
+      "filePath": "tests/unit/provision-workflow.test.ts",
+      "contentHash": "7bd1f84da3a4576c968c5ac83deaa9f9c1ca18eb6629f03e2123fce37f7ce77d",
+      "functions": [
+        {
+          "name": "immediateStep",
+          "params": [],
+          "returnType": "WorkflowStep",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "server",
+          "params": [
+            "status",
+            "ip"
+          ],
+          "returnType": "Server",
+          "exported": false,
+          "lineCount": 20
+        },
+        {
+          "name": "paidOrder",
+          "params": [
+            "email"
+          ],
+          "exported": false,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "after",
+            "before",
+            "beforeEach",
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "mkdtemp",
+            "rm"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "node:os",
+          "specifiers": [
+            "tmpdir"
+          ]
+        },
+        {
+          "source": "cloudflare:workers",
+          "specifiers": [
+            "WorkflowStep"
+          ]
+        },
+        {
+          "source": "../../src/lib/provision-flow",
+          "specifiers": [
+            "runProvisionFlow",
+            "ProvisionEnv"
+          ]
+        },
+        {
+          "source": "../../src/lib/crypto",
+          "specifiers": [
+            "decryptSecret",
+            "encryptSecret"
+          ]
+        },
+        {
+          "source": "../../src/lib/storage/repository",
+          "specifiers": [
+            "OrderRepository"
+          ]
+        },
+        {
+          "source": "../../src/lib/rdpmonster",
+          "specifiers": [
+            "Server",
+            "SupplierAuth"
+          ]
+        },
+        {
+          "source": "../../src/lib/database",
+          "specifiers": [
+            "getDatabase"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 315,
+      "hasStructuralAnalysis": true
+    },
+    "tests/unit/reconcile.test.ts": {
+      "filePath": "tests/unit/reconcile.test.ts",
+      "contentHash": "67fc35d5d8dfa5f3df1f4cff70243a541acaeb6d3aa533475c79aeb5186ac1ee",
+      "functions": [
+        {
+          "name": "server",
+          "params": [
+            "status"
+          ],
+          "returnType": "Server",
+          "exported": false,
+          "lineCount": 20
+        },
+        {
+          "name": "backdate",
+          "params": [
+            "id",
+            "minutes"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "makeOrder",
+          "params": [
+            "status",
+            "serviceId"
+          ],
+          "returnType": "Promise<Order>",
+          "exported": false,
+          "lineCount": 14
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "after",
+            "before",
+            "beforeEach",
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "mkdtemp",
+            "rm"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "node:os",
+          "specifiers": [
+            "tmpdir"
+          ]
+        },
+        {
+          "source": "../../src/lib/reconcile",
+          "specifiers": [
+            "reconcileOrders",
+            "ReconcileEnv"
+          ]
+        },
+        {
+          "source": "../../src/lib/crypto",
+          "specifiers": [
+            "decryptSecret",
+            "encryptSecret"
+          ]
+        },
+        {
+          "source": "../../src/lib/storage/repository",
+          "specifiers": [
+            "OrderRepository"
+          ]
+        },
+        {
+          "source": "../../src/lib/rdpmonster",
+          "specifiers": [
+            "ApiError",
+            "Server"
+          ]
+        },
+        {
+          "source": "../../src/lib/storage/types",
+          "specifiers": [
+            "Order",
+            "OrderStatus"
+          ]
+        },
+        {
+          "source": "../../src/lib/database",
+          "specifiers": [
+            "getDatabase"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 254,
+      "hasStructuralAnalysis": true
+    },
+    "tests/unit/signature.test.ts": {
+      "filePath": "tests/unit/signature.test.ts",
+      "contentHash": "2c96421921cb8f5ee6e31d2db9a30796e47fef11f4b82ec1ef15edb30c05f83f",
+      "functions": [
+        {
+          "name": "now",
+          "params": [],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "signature",
+          "params": [
+            "secret",
+            "timestamp",
+            "body"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "headers",
+          "params": [
+            "value",
+            "timestamp"
+          ],
+          "returnType": "Headers",
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:crypto",
+          "specifiers": [
+            "createHmac"
+          ]
+        },
+        {
+          "source": "../../src/lib/signature",
+          "specifiers": [
+            "verifyWebhook"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 59,
+      "hasStructuralAnalysis": true
+    },
+    "tests/unit/supplier-events.test.ts": {
+      "filePath": "tests/unit/supplier-events.test.ts",
+      "contentHash": "b7b608864e30523f4ce6a7602854537b8219c8828bba28c236f5d6b2c0aa961e",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "../../src/lib/supplier-events",
+          "specifiers": [
+            "classifySupplierEvent"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "tests/unit/turnstile.test.ts": {
+      "filePath": "tests/unit/turnstile.test.ts",
+      "contentHash": "c7cc3e219ca5ba1a9ae48dab66f6321a0cfd5bd33553e3512f674ef2da28d6d7",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "../../src/lib/turnstile",
+          "specifiers": [
+            "verifyTurnstile"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 64,
+      "hasStructuralAnalysis": true
+    },
+    "tests/unit/zenobank.test.ts": {
+      "filePath": "tests/unit/zenobank.test.ts",
+      "contentHash": "2e27ac1cf88a397268abd9fbe6a7fba270ad52a3f1edf48ba82a3b2d94435b32",
+      "functions": [
+        {
+          "name": "now",
+          "params": [],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "signature",
+          "params": [
+            "body",
+            "id",
+            "timestamp"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "headers",
+          "params": [
+            "body",
+            "options"
+          ],
+          "returnType": "Headers",
+          "exported": false,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:crypto",
+          "specifiers": [
+            "createHmac"
+          ]
+        },
+        {
+          "source": "../../src/lib/zenobank",
+          "specifiers": [
+            "createCheckout",
+            "toMinorUnits",
+            "verifyZenoWebhook"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 101,
+      "hasStructuralAnalysis": true
+    },
+    "tsconfig.json": {
+      "filePath": "tsconfig.json",
+      "contentHash": "5ee5557e49f7565da3a1ded34607877c9f018008adf71e67df1f8c5aa356353d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": false
+    },
+    "wrangler.jsonc": {
+      "filePath": "wrangler.jsonc",
+      "contentHash": "107951ddf043daa8105458fba088631c6a1cb847ab3d5a3837e6977d2475d935",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 42,
+      "hasStructuralAnalysis": false
+    }
+  }
+}

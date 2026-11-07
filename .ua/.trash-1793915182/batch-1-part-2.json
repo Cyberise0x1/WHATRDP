@@ -1,0 +1,837 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/components/LegalContact.tsx",
+      "type": "file",
+      "name": "LegalContact.tsx",
+      "filePath": "src/components/LegalContact.tsx",
+      "summary": "Compact legal contact block that renders the support address as a mailto link, used at the end of every policy page.",
+      "tags": [
+        "component",
+        "react",
+        "legal",
+        "contact"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/OrderConsole.tsx",
+      "type": "file",
+      "name": "OrderConsole.tsx",
+      "filePath": "src/components/OrderConsole.tsx",
+      "summary": "Client-side order console: polls an order by bearer token, shows status progress, live power state and credentials with copy buttons, and submits start/reboot/shutdown/stop actions.",
+      "tags": [
+        "component",
+        "react",
+        "client-component",
+        "order-management",
+        "polling"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Uses `\"use client\"` with useCallback + useEffect polling that stops as soon as the order leaves the POLLABLE states; power actions require an explicit confirmation step."
+    },
+    {
+      "id": "file:src/components/PlansConsole.tsx",
+      "type": "file",
+      "name": "PlansConsole.tsx",
+      "filePath": "src/components/PlansConsole.tsx",
+      "summary": "Interactive plan configurator for the catalogue: location, tier, OS and billing-cycle pickers with live USD pricing, a Turnstile challenge and a redirect into Zeno hosted checkout.",
+      "tags": [
+        "component",
+        "react",
+        "client-component",
+        "checkout",
+        "pricing"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Loads the Cloudflare Turnstile script on mount, reads its response token and posts the selection to the checkout endpoint before navigating to the hosted payment page."
+    },
+    {
+      "id": "file:src/components/PrivacySection.tsx",
+      "type": "file",
+      "name": "PrivacySection.tsx",
+      "filePath": "src/components/PrivacySection.tsx",
+      "summary": "Marketing section summarising the no-KYC and data-minimisation posture as a grid of pillar cards.",
+      "tags": [
+        "component",
+        "react",
+        "marketing",
+        "privacy"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/Reveal.tsx",
+      "type": "file",
+      "name": "Reveal.tsx",
+      "filePath": "src/components/Reveal.tsx",
+      "summary": "GSAP-based reveal wrapper that animates children into view on scroll while respecting reduced-motion preferences.",
+      "tags": [
+        "component",
+        "react",
+        "animation",
+        "gsap",
+        "accessibility"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Uses gsap.matchMedia so the animation is reverted, not just skipped, when prefers-reduced-motion applies."
+    },
+    {
+      "id": "file:src/components/SiteFooter.tsx",
+      "type": "file",
+      "name": "SiteFooter.tsx",
+      "filePath": "src/components/SiteFooter.tsx",
+      "summary": "Global footer with brand emblem, legal policy links, contact address and a dynamic copyright year.",
+      "tags": [
+        "component",
+        "react",
+        "layout",
+        "navigation",
+        "footer"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/SiteHeader.tsx",
+      "type": "file",
+      "name": "SiteHeader.tsx",
+      "filePath": "src/components/SiteHeader.tsx",
+      "summary": "Global header with brand, desktop and mobile navigation and a checkout-aware call to action.",
+      "tags": [
+        "component",
+        "react",
+        "layout",
+        "navigation",
+        "header"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/SpecSheet.tsx",
+      "type": "file",
+      "name": "SpecSheet.tsx",
+      "filePath": "src/components/SpecSheet.tsx",
+      "summary": "Marketing spec sheet that tabulates the hardware and network specifications offered with each server.",
+      "tags": [
+        "component",
+        "react",
+        "marketing",
+        "specs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/TerminalCard.tsx",
+      "type": "file",
+      "name": "TerminalCard.tsx",
+      "filePath": "src/components/TerminalCard.tsx",
+      "summary": "Animated terminal-style preview that mocks a live provisioning session for a given plan.",
+      "tags": [
+        "component",
+        "react",
+        "animation",
+        "gsap",
+        "marketing"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "GSAP timeline is scoped with useGSAP + matchMedia so it only runs on larger viewports and cleans up on unmount."
+    },
+    {
+      "id": "file:src/components/faq-items.tsx",
+      "type": "file",
+      "name": "faq-items.tsx",
+      "filePath": "src/components/faq-items.tsx",
+      "summary": "Content data module exporting the home and anonymous FAQ question/answer sets (plus the FaqItem type) consumed by the Faq component.",
+      "tags": [
+        "content",
+        "data-model",
+        "faq",
+        "types"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Answers are ReactNode, letting several answers embed links to the refund and privacy policies."
+    },
+    {
+      "id": "file:src/lib/catalog-labels.ts",
+      "type": "file",
+      "name": "catalog-labels.ts",
+      "filePath": "src/lib/catalog-labels.ts",
+      "summary": "Presentation helpers that translate catalogue region and tier identifiers into customer-facing names and short codes, and define the storefront sort order for both.",
+      "tags": [
+        "utility",
+        "formatting",
+        "catalog",
+        "presentation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/catalog.ts",
+      "type": "file",
+      "name": "catalog.ts",
+      "filePath": "src/lib/catalog.ts",
+      "summary": "Assembles the shop catalogue from the reseller API by applying the retail markup and reseller discount across every billing cycle and deriving each plan's monthly retail and margin.",
+      "tags": [
+        "service",
+        "data-model",
+        "pricing",
+        "catalog"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Extends the upstream CatalogPlan type with precomputed retail/cost maps so the UI never needs to recompute pricing."
+    },
+    {
+      "id": "file:src/lib/legal.ts",
+      "type": "file",
+      "name": "legal.ts",
+      "filePath": "src/lib/legal.ts",
+      "summary": "Single source of truth for the legal entity details, backing organisation, policy links and the email validation/mailto helper used by the legal pages and footer.",
+      "tags": [
+        "constants",
+        "legal",
+        "utility",
+        "configuration"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Placeholder fields (entity name, address, jurisdiction) are intentionally left as bracketed strings for launch-time substitution."
+    },
+    {
+      "id": "file:src/lib/pricing.ts",
+      "type": "file",
+      "name": "pricing.ts",
+      "filePath": "src/lib/pricing.ts",
+      "summary": "Pricing primitives: billing cycles and month counts, the RETAIL_MULTIPLIER-based retail price, supplier cost/margin maths and USD/currency formatting helpers.",
+      "tags": [
+        "utility",
+        "pricing",
+        "formatting",
+        "business-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/catalog-labels.test.ts",
+      "type": "file",
+      "name": "catalog-labels.test.ts",
+      "filePath": "tests/unit/catalog-labels.test.ts",
+      "summary": "Node test suite asserting the customer-facing region/tier labels and the storefront sorting order produced by catalog-labels.",
+      "tags": [
+        "test",
+        "unit-test",
+        "node-test",
+        "catalog"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Uses the built-in node:test + node:assert/strict runner, so it needs no test framework dependency."
+    },
+    {
+      "id": "function:src/components/LegalContact.tsx:LegalContact",
+      "type": "function",
+      "name": "LegalContact",
+      "filePath": "src/components/LegalContact.tsx",
+      "lineRange": [
+        3,
+        9
+      ],
+      "summary": "Renders the legal/support email as a mailto anchor, falling back to plain text when the address is not configured.",
+      "tags": [
+        "component",
+        "react",
+        "legal",
+        "contact"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/OrderConsole.tsx:OrderConsole",
+      "type": "function",
+      "name": "OrderConsole",
+      "filePath": "src/components/OrderConsole.tsx",
+      "lineRange": [
+        81,
+        385
+      ],
+      "summary": "Client component that fetches the order behind a bearer token, polls while it is transitional, and renders status/progress, live power controls, credentials with copy feedback and the legal footer links.",
+      "tags": [
+        "component",
+        "react",
+        "client-component",
+        "polling",
+        "order-management"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/PlansConsole.tsx:PlansConsole",
+      "type": "function",
+      "name": "PlansConsole",
+      "filePath": "src/components/PlansConsole.tsx",
+      "lineRange": [
+        44,
+        353
+      ],
+      "summary": "Configurator component that derives locations/tiers/cycles from the catalogue, validates the email and Turnstile response, then posts to the checkout endpoint and redirects to the hosted payment page.",
+      "tags": [
+        "component",
+        "react",
+        "client-component",
+        "checkout",
+        "pricing"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/PrivacySection.tsx:PrivacySection",
+      "type": "function",
+      "name": "PrivacySection",
+      "filePath": "src/components/PrivacySection.tsx",
+      "lineRange": [
+        26,
+        58
+      ],
+      "summary": "Renders the privacy pillar cards (no KYC, minimal data, no trackers) mapped from local PILLARS data.",
+      "tags": [
+        "component",
+        "react",
+        "marketing",
+        "privacy"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/Reveal.tsx:Reveal",
+      "type": "function",
+      "name": "Reveal",
+      "filePath": "src/components/Reveal.tsx",
+      "lineRange": [
+        8,
+        41
+      ],
+      "summary": "Wraps children in a ref'd element and plays a GSAP entrance animation when it scrolls into view, guarded by a reduced-motion media query.",
+      "tags": [
+        "component",
+        "react",
+        "animation",
+        "gsap"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/SiteFooter.tsx:SiteFooter",
+      "type": "function",
+      "name": "SiteFooter",
+      "filePath": "src/components/SiteFooter.tsx",
+      "lineRange": [
+        4,
+        61
+      ],
+      "summary": "Renders the footer brand block, generated legal link list, contact email and the current year.",
+      "tags": [
+        "component",
+        "react",
+        "footer",
+        "navigation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/SiteHeader.tsx:SiteHeader",
+      "type": "function",
+      "name": "SiteHeader",
+      "filePath": "src/components/SiteHeader.tsx",
+      "lineRange": [
+        10,
+        61
+      ],
+      "summary": "Renders the brand, primary and mobile navigation from NAV and a checkout CTA whose availability and copy come from the checkoutOpen prop.",
+      "tags": [
+        "component",
+        "react",
+        "header",
+        "navigation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/SpecSheet.tsx:SpecSheet",
+      "type": "function",
+      "name": "SpecSheet",
+      "filePath": "src/components/SpecSheet.tsx",
+      "lineRange": [
+        46,
+        74
+      ],
+      "summary": "Renders the specification table from the local SPECS list with the section emblem and heading.",
+      "tags": [
+        "component",
+        "react",
+        "marketing",
+        "specs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/TerminalCard.tsx:TerminalCard",
+      "type": "function",
+      "name": "TerminalCard",
+      "filePath": "src/components/TerminalCard.tsx",
+      "lineRange": [
+        18,
+        120
+      ],
+      "summary": "Animates a fake terminal provisioning transcript for a plan using a GSAP timeline scoped to the component.",
+      "tags": [
+        "component",
+        "react",
+        "animation",
+        "gsap"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/catalog.ts:loadShopCatalog",
+      "type": "function",
+      "name": "loadShopCatalog",
+      "filePath": "src/lib/catalog.ts",
+      "lineRange": [
+        19,
+        48
+      ],
+      "summary": "Fetches the supplier catalogue, applies retail markup and reseller discount per billing cycle, and returns plans enriched with retail/cost maps, monthly retail and margin percent.",
+      "tags": [
+        "service",
+        "async",
+        "pricing",
+        "catalog"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/catalog.ts:priceForCycle",
+      "type": "function",
+      "name": "priceForCycle",
+      "filePath": "src/lib/catalog.ts",
+      "lineRange": [
+        50,
+        54
+      ],
+      "summary": "Returns the precomputed retail price for a cycle, falling back to a proportional calculation from the monthly price.",
+      "tags": [
+        "utility",
+        "pricing",
+        "catalog"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/pricing.ts:multiplier",
+      "type": "function",
+      "name": "multiplier",
+      "filePath": "src/lib/pricing.ts",
+      "lineRange": [
+        11,
+        14
+      ],
+      "summary": "Reads the RETAIL_MULTIPLIER environment variable and clamps it to a sensible value of at least 1, defaulting to 1.7.",
+      "tags": [
+        "utility",
+        "pricing",
+        "configuration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/pricing.ts:retailCents",
+      "type": "function",
+      "name": "retailCents",
+      "filePath": "src/lib/pricing.ts",
+      "lineRange": [
+        16,
+        20
+      ],
+      "summary": "Converts a supplier list price into the marked-up retail price, rounding up to whole dollars and ending in .99 with a 99-cent floor.",
+      "tags": [
+        "utility",
+        "pricing",
+        "business-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/pricing.ts:formatMoney",
+      "type": "function",
+      "name": "formatMoney",
+      "filePath": "src/lib/pricing.ts",
+      "lineRange": [
+        34,
+        40
+      ],
+      "summary": "Formats minor units as a localised currency string via Intl.NumberFormat, falling back to a plain prefixed amount for unknown currencies.",
+      "tags": [
+        "utility",
+        "formatting",
+        "currency"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/components/LegalContact.tsx",
+      "target": "file:src/lib/legal.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/OrderConsole.tsx",
+      "target": "file:src/components/Emblem.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/OrderConsole.tsx",
+      "target": "file:src/lib/legal.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/OrderConsole.tsx",
+      "target": "file:src/lib/power-actions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/OrderConsole.tsx",
+      "target": "file:src/lib/pricing.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/PlansConsole.tsx",
+      "target": "file:src/lib/catalog-labels.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/PlansConsole.tsx",
+      "target": "file:src/lib/catalog.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/PlansConsole.tsx",
+      "target": "file:src/lib/checkout-config.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/PlansConsole.tsx",
+      "target": "file:src/lib/legal.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/PlansConsole.tsx",
+      "target": "file:src/lib/pricing.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/PlansConsole.tsx",
+      "target": "file:src/lib/rdpmonster.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/PrivacySection.tsx",
+      "target": "file:src/components/Emblem.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SiteFooter.tsx",
+      "target": "file:src/components/Emblem.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SiteFooter.tsx",
+      "target": "file:src/lib/legal.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SiteHeader.tsx",
+      "target": "file:src/components/Emblem.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SpecSheet.tsx",
+      "target": "file:src/components/Emblem.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/TerminalCard.tsx",
+      "target": "file:src/components/Emblem.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/catalog.ts",
+      "target": "file:src/lib/pricing.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/catalog.ts",
+      "target": "file:src/lib/rdpmonster.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/catalog-labels.test.ts",
+      "target": "file:src/lib/catalog-labels.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/LegalContact.tsx",
+      "target": "function:src/components/LegalContact.tsx:LegalContact",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/OrderConsole.tsx",
+      "target": "function:src/components/OrderConsole.tsx:OrderConsole",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/PlansConsole.tsx",
+      "target": "function:src/components/PlansConsole.tsx:PlansConsole",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/PrivacySection.tsx",
+      "target": "function:src/components/PrivacySection.tsx:PrivacySection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/Reveal.tsx",
+      "target": "function:src/components/Reveal.tsx:Reveal",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/SiteFooter.tsx",
+      "target": "function:src/components/SiteFooter.tsx:SiteFooter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/SiteHeader.tsx",
+      "target": "function:src/components/SiteHeader.tsx:SiteHeader",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/SpecSheet.tsx",
+      "target": "function:src/components/SpecSheet.tsx:SpecSheet",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/TerminalCard.tsx",
+      "target": "function:src/components/TerminalCard.tsx:TerminalCard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/catalog.ts",
+      "target": "function:src/lib/catalog.ts:loadShopCatalog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/catalog.ts",
+      "target": "function:src/lib/catalog.ts:priceForCycle",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/pricing.ts",
+      "target": "function:src/lib/pricing.ts:multiplier",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/pricing.ts",
+      "target": "function:src/lib/pricing.ts:retailCents",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/pricing.ts",
+      "target": "function:src/lib/pricing.ts:formatMoney",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/LegalContact.tsx",
+      "target": "function:src/components/LegalContact.tsx:LegalContact",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/OrderConsole.tsx",
+      "target": "function:src/components/OrderConsole.tsx:OrderConsole",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/PlansConsole.tsx",
+      "target": "function:src/components/PlansConsole.tsx:PlansConsole",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/PrivacySection.tsx",
+      "target": "function:src/components/PrivacySection.tsx:PrivacySection",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/Reveal.tsx",
+      "target": "function:src/components/Reveal.tsx:Reveal",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/SiteFooter.tsx",
+      "target": "function:src/components/SiteFooter.tsx:SiteFooter",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/SiteHeader.tsx",
+      "target": "function:src/components/SiteHeader.tsx:SiteHeader",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/SpecSheet.tsx",
+      "target": "function:src/components/SpecSheet.tsx:SpecSheet",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/TerminalCard.tsx",
+      "target": "function:src/components/TerminalCard.tsx:TerminalCard",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/catalog.ts",
+      "target": "function:src/lib/catalog.ts:loadShopCatalog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/catalog.ts",
+      "target": "function:src/lib/catalog.ts:priceForCycle",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/pricing.ts",
+      "target": "function:src/lib/pricing.ts:multiplier",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/pricing.ts",
+      "target": "function:src/lib/pricing.ts:retailCents",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/pricing.ts",
+      "target": "function:src/lib/pricing.ts:formatMoney",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/catalog.ts",
+      "target": "function:src/lib/pricing.ts:retailCents",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/OrderConsole.tsx",
+      "target": "function:src/lib/pricing.ts:formatMoney",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/catalog-labels.ts",
+      "target": "file:tests/unit/catalog-labels.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

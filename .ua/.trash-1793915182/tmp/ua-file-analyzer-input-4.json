@@ -1,0 +1,132 @@
+{
+  "projectRoot": "/home/runner/workspace",
+  "batchFiles": [
+    {
+      "path": "src/app/api/orders/[token]/actions/route.ts",
+      "language": "typescript",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/api/orders/[token]/route.ts",
+      "language": "typescript",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/api/webhooks/rdpmonster/route.ts",
+      "language": "typescript",
+      "sizeLines": 103,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/order-actions.ts",
+      "language": "typescript",
+      "sizeLines": 133,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/orders.ts",
+      "language": "typescript",
+      "sizeLines": 121,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/power-actions.ts",
+      "language": "typescript",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/signature.ts",
+      "language": "typescript",
+      "sizeLines": 46,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/store.ts",
+      "language": "typescript",
+      "sizeLines": 50,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/supplier-events.ts",
+      "language": "typescript",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/power-actions.test.ts",
+      "language": "typescript",
+      "sizeLines": 324,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/signature.test.ts",
+      "language": "typescript",
+      "sizeLines": 58,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/supplier-events.test.ts",
+      "language": "typescript",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/app/api/orders/[token]/actions/route.ts": [
+      "src/lib/order-actions.ts",
+      "src/lib/orders.ts"
+    ],
+    "src/app/api/orders/[token]/route.ts": [
+      "src/lib/orders.ts",
+      "src/lib/store.ts"
+    ],
+    "src/app/api/webhooks/rdpmonster/route.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/orders.ts",
+      "src/lib/signature.ts",
+      "src/lib/store.ts",
+      "src/lib/supplier-events.ts"
+    ],
+    "src/lib/order-actions.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/orders.ts",
+      "src/lib/power-actions.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/storage/types.ts",
+      "src/lib/store.ts"
+    ],
+    "src/lib/orders.ts": [
+      "src/lib/crypto.ts",
+      "src/lib/order-status.ts",
+      "src/lib/power-actions.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/store.ts"
+    ],
+    "src/lib/power-actions.ts": [],
+    "src/lib/signature.ts": [],
+    "src/lib/store.ts": [
+      "src/lib/database.ts",
+      "src/lib/storage/repository.ts"
+    ],
+    "src/lib/supplier-events.ts": [],
+    "tests/unit/power-actions.test.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/crypto.ts",
+      "src/lib/database.ts",
+      "src/lib/order-actions.ts",
+      "src/lib/orders.ts",
+      "src/lib/power-actions.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/storage/repository.ts"
+    ],
+    "tests/unit/signature.test.ts": [
+      "src/lib/signature.ts"
+    ],
+    "tests/unit/supplier-events.test.ts": [
+      "src/lib/supplier-events.ts"
+    ]
+  }
+}

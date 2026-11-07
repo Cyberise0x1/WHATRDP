@@ -1,0 +1,438 @@
+{
+  "nodes": [
+    {
+      "id": "config:.agents/agent_assets_metadata.toml",
+      "type": "config",
+      "name": "agent_assets_metadata.toml",
+      "filePath": ".agents/agent_assets_metadata.toml",
+      "summary": "Replit agent asset manifest recording two uploaded PNGs — a \"Zeno webhook endpoints\" screenshot and the WhatRDP logo — with their GCS storage URIs, sizes and content hashes as [[outputs]] entries.",
+      "tags": [
+        "configuration",
+        "assets",
+        "metadata",
+        "replit"
+      ],
+      "complexity": "simple",
+      "languageNotes": "TOML array-of-tables ([[outputs]]) used as a flat asset ledger; the leading uploads/generated arrays are empty placeholders."
+    },
+    {
+      "id": "config:.github/dependabot.yml",
+      "type": "config",
+      "name": "dependabot.yml",
+      "filePath": ".github/dependabot.yml",
+      "summary": "GitHub Dependabot configuration requesting weekly dependency-update pull requests for the npm ecosystem and for GitHub Actions, capped at five open PRs.",
+      "tags": [
+        "configuration",
+        "ci-cd",
+        "dependency-management",
+        "github-actions"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:.node-version",
+      "type": "file",
+      "name": ".node-version",
+      "filePath": ".node-version",
+      "summary": "Single-line runtime pin declaring Node.js 22.23.4 as the version the Cloudflare/Replit toolchain and build scripts expect.",
+      "tags": [
+        "configuration",
+        "runtime",
+        "build-system",
+        "nodejs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:.npmrc",
+      "type": "file",
+      "name": ".npmrc",
+      "filePath": ".npmrc",
+      "summary": "npm configuration that maps canonical registry.npmjs.org lockfile URLs onto the environment's configured registry proxy, with a comment warning against overriding Replit's registry.",
+      "tags": [
+        "configuration",
+        "npm",
+        "registry",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:.prettierignore",
+      "type": "file",
+      "name": ".prettierignore",
+      "filePath": ".prettierignore",
+      "summary": "Prettier exclusion list covering build output, generated artifacts, vendored storefront code, session/log files, and specific generated or baseline files such as next-env.d.ts, migrations/0001_orders.sql and package-lock.json.",
+      "tags": [
+        "configuration",
+        "formatting",
+        "code-style",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:.replit",
+      "type": "file",
+      "name": ".replit",
+      "filePath": ".replit",
+      "summary": "Replit workspace definition pinning the nodejs-22 module on the stable-25_05 Nix channel, exposing ports 5000/5001, and defining a \"Project\" workflow that launches the \"Cloudflare local preview\" task via `npm run cf:preview`.",
+      "tags": [
+        "configuration",
+        "dev-environment",
+        "deployment",
+        "replit"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Replit's TOML dialect with nested array-of-tables ([workflows.workflow], [[workflows.workflow.tasks]]) and a webview output type for the preview port."
+    },
+    {
+      "id": "file:.replitignore",
+      "type": "file",
+      "name": ".replitignore",
+      "filePath": ".replitignore",
+      "summary": "Replit snapshot/deploy ignore list excluding build output, generated artifacts, vendored storefront code, local state, environment secret files, and SQLite/database/log data.",
+      "tags": [
+        "configuration",
+        "deployment",
+        "security",
+        "replit"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:cloudflare-modules.d.ts",
+      "type": "file",
+      "name": "cloudflare-modules.d.ts",
+      "filePath": "cloudflare-modules.d.ts",
+      "summary": "Hand-written ambient declarations for the `cloudflare:workers` runtime module — WorkflowEntrypoint, WorkflowStep, WorkflowEvent and retry/step config — providing the Workflow types the app uses without adding @cloudflare/workers-types as a dependency.",
+      "tags": [
+        "type-definition",
+        "cloudflare",
+        "workflow",
+        "declaration"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Deliberately import-free (script, not module) so `declare module` augments the bundler-provided module instead of trying to resolve it; generic defaults (E = unknown, P = unknown) keep the event payload untyped."
+    },
+    {
+      "id": "document:commandcode/plans/whatrdp-redesign.md",
+      "type": "document",
+      "name": "whatrdp-redesign.md",
+      "filePath": "commandcode/plans/whatrdp-redesign.md",
+      "summary": "Placeholder design-plan document for the whatRDP storefront redesign; the file is currently empty with no headings or content.",
+      "tags": [
+        "documentation",
+        "planning",
+        "design",
+        "empty"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:eslint.config.mjs",
+      "type": "file",
+      "name": "eslint.config.mjs",
+      "filePath": "eslint.config.mjs",
+      "summary": "Flat ESLint configuration composing @eslint/js recommended, typescript-eslint recommended and eslint-plugin-react-hooks rules, with a broad ignore list and underscore-prefixed exemptions for unused vars.",
+      "tags": [
+        "configuration",
+        "linting",
+        "code-style",
+        "typescript"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Uses the flat-config `ts.config(...)` helper and a separate config block granting read-only globals to .mjs scripts."
+    },
+    {
+      "id": "file:next-env.d.ts",
+      "type": "file",
+      "name": "next-env.d.ts",
+      "filePath": "next-env.d.ts",
+      "summary": "Next.js-generated ambient reference file pulling in the Next and image-type globals plus the generated route types; explicitly marked as not to be edited by hand.",
+      "tags": [
+        "type-definition",
+        "nextjs",
+        "generated",
+        "declaration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:next.config.ts",
+      "type": "file",
+      "name": "next.config.ts",
+      "filePath": "next.config.ts",
+      "summary": "Next.js configuration enabling React strict mode, disabling the powered-by header, capping server-action bodies at 1 MB, swapping @/lib/database for the Cloudflare implementation during Cloudflare builds, and forcing no-store/noindex headers on order routes.",
+      "tags": [
+        "configuration",
+        "nextjs",
+        "build-system",
+        "security",
+        "deployment"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Conditionally rewires the database module with webpack.NormalModuleReplacementPlugin when CLOUDFLARE_BUILD=1, so the same source tree targets both Node and Workers runtimes."
+    },
+    {
+      "id": "file:open-next.config.ts",
+      "type": "file",
+      "name": "open-next.config.ts",
+      "filePath": "open-next.config.ts",
+      "summary": "OpenNext Cloudflare adapter configuration created via defineCloudflareConfig and left at defaults because all current routes are dynamic and no R2 incremental-cache binding is required.",
+      "tags": [
+        "configuration",
+        "cloudflare",
+        "deployment",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/check-release.ts:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/check-release.ts",
+      "lineRange": [
+        4,
+        25
+      ],
+      "summary": "Recursively scans generated-artifacts/release for forbidden runtime dependencies (fixture SQL, node:sqlite, Stripe/WHMCS gateways), asserts custom-worker.js exists, and confirms the ProvisionWorkflow export is present in the bundle.",
+      "tags": [
+        "validation",
+        "release",
+        "deployment",
+        "guard"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/check-release.ts",
+      "type": "file",
+      "name": "check-release.ts",
+      "filePath": "scripts/check-release.ts",
+      "summary": "Release gate run after bundling: verifies the Cloudflare release directory contains the custom worker entry point, still exports the provisioning Workflow, and is free of SQL fixtures, native SQLite and removed payment-gateway references.",
+      "tags": [
+        "script",
+        "validation",
+        "deployment",
+        "cloudflare"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/check-remote-migrations.ts:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/check-remote-migrations.ts",
+      "lineRange": [
+        4,
+        31
+      ],
+      "summary": "Requires DEPLOYMENT_APPROVED=true, spawns a read-only `wrangler d1 execute ... SELECT name FROM d1_migrations` against the remote database, and fails when any local migrations/*.sql file is not recorded there.",
+      "tags": [
+        "validation",
+        "database",
+        "migration",
+        "deployment"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/check-remote-migrations.ts",
+      "type": "file",
+      "name": "check-remote-migrations.ts",
+      "filePath": "scripts/check-remote-migrations.ts",
+      "summary": "Post-approval, read-only readiness check that compares local SQL migrations with the remote D1 d1_migrations ledger and fails the deployment if any approved migration is missing; it never applies migrations itself.",
+      "tags": [
+        "script",
+        "database",
+        "migration",
+        "deployment",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/normalize-lockfile.mjs",
+      "type": "file",
+      "name": "normalize-lockfile.mjs",
+      "filePath": "scripts/normalize-lockfile.mjs",
+      "summary": "Post-install housekeeping script that rewrites package-lock.json `resolved` URLs from the internal package-firewall host back to the public npm registry while leaving integrity hashes and registry selection untouched.",
+      "tags": [
+        "script",
+        "build-system",
+        "npm",
+        "lockfile"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/globals.css",
+      "type": "file",
+      "name": "globals.css",
+      "filePath": "src/app/globals.css",
+      "summary": "Hand-authored global stylesheet that implements the rdpmonster storefront design system: an OKLCH custom-property palette plus section styles for header, buttons, hero, terminal proof, catalogue, steps, spec sheet, FAQ, CTA, footer, catalogue error state, order console and legal pages.",
+      "tags": [
+        "styles",
+        "design-system",
+        "css",
+        "ui",
+        "markup"
+      ],
+      "complexity": "complex",
+      "languageNotes": "~2,000 lines of plain CSS (no preprocessor) organised into commented sections; theming via native custom properties using the oklch() color space, with one @keyframes, four width breakpoints and prefers-reduced-motion guards."
+    },
+    {
+      "id": "file:tests/fixtures/worker-fixture.mjs",
+      "type": "file",
+      "name": "worker-fixture.mjs",
+      "filePath": "tests/fixtures/worker-fixture.mjs",
+      "summary": "Test-only Worker wrapper around the built .open-next worker that adds a /__fixture/sql route for executing arbitrary prepared D1 statements; never referenced by the published wrangler config.",
+      "tags": [
+        "test",
+        "fixture",
+        "cloudflare",
+        "worker",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:tests/fixtures/wrangler.jsonc",
+      "type": "config",
+      "name": "wrangler.jsonc",
+      "filePath": "tests/fixtures/wrangler.jsonc",
+      "summary": "Disposable Wrangler configuration for tests: points `main` at worker-fixture.mjs, binds the built .open-next/assets directory and a throwaway D1 database named disposable-fixture with nodejs_compat flags.",
+      "tags": [
+        "configuration",
+        "testing",
+        "cloudflare",
+        "wrangler",
+        "database"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:scripts/check-release.ts",
+      "target": "function:scripts/check-release.ts:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/check-remote-migrations.ts",
+      "target": "function:scripts/check-remote-migrations.ts:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "config:tests/fixtures/wrangler.jsonc",
+      "target": "file:tests/fixtures/worker-fixture.mjs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.github/dependabot.yml",
+      "target": "config:package.json",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:next.config.ts",
+      "target": "file:src/lib/database.cloudflare.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:.replit",
+      "target": "config:package.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/globals.css",
+      "target": "file:src/app/layout.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:commandcode/plans/whatrdp-redesign.md",
+      "target": "file:src/app/globals.css",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/check-release.ts",
+      "target": "file:scripts/check-remote-migrations.ts",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:.npmrc",
+      "target": "file:scripts/normalize-lockfile.mjs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:.node-version",
+      "target": "file:.replit",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:.prettierignore",
+      "target": "file:.replitignore",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:.prettierignore",
+      "target": "file:next-env.d.ts",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:eslint.config.mjs",
+      "target": "file:next-env.d.ts",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:cloudflare-modules.d.ts",
+      "target": "file:open-next.config.ts",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:open-next.config.ts",
+      "target": "file:next.config.ts",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:.agents/agent_assets_metadata.toml",
+      "target": "file:.replitignore",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

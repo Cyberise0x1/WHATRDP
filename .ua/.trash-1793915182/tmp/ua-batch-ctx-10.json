@@ -1,0 +1,58 @@
+{
+  "batchIndex": 10,
+  "totalBatches": 14,
+  "files": [
+    {
+      "path": "migrations/0001_orders.sql",
+      "language": "sql",
+      "sizeLines": 21,
+      "fileCategory": "data"
+    },
+    {
+      "path": "migrations/0002_payment_reference.sql",
+      "language": "sql",
+      "sizeLines": 6,
+      "fileCategory": "data"
+    },
+    {
+      "path": "migrations/0003_charge_currency.sql",
+      "language": "sql",
+      "sizeLines": 10,
+      "fileCategory": "data"
+    },
+    {
+      "path": "migrations/0004_webhook_events.sql",
+      "language": "sql",
+      "sizeLines": 8,
+      "fileCategory": "data"
+    },
+    {
+      "path": "migrations/0005_backup_heartbeat.sql",
+      "language": "sql",
+      "sizeLines": 17,
+      "fileCategory": "data"
+    },
+    {
+      "path": "migrations/0006_credentials_email.sql",
+      "language": "sql",
+      "sizeLines": 6,
+      "fileCategory": "data"
+    },
+    {
+      "path": "migrations/0007_power_control.sql",
+      "language": "sql",
+      "sizeLines": 17,
+      "fileCategory": "data"
+    }
+  ],
+  "batchImportData": {
+    "migrations/0001_orders.sql": [],
+    "migrations/0002_payment_reference.sql": [],
+    "migrations/0003_charge_currency.sql": [],
+    "migrations/0004_webhook_events.sql": [],
+    "migrations/0005_backup_heartbeat.sql": [],
+    "migrations/0006_credentials_email.sql": [],
+    "migrations/0007_power_control.sql": []
+  },
+  "neighborMap": {}
+}

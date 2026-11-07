@@ -1,0 +1,28 @@
+{
+  "projectRoot": "/home/runner/workspace",
+  "batchFiles": [
+    {
+      "path": ".agents/memory/MEMORY.md",
+      "language": "markdown",
+      "sizeLines": 2,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/memory/decisions.md",
+      "language": "markdown",
+      "sizeLines": 563,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/memory/reseller-launch-scope.md",
+      "language": "markdown",
+      "sizeLines": 20,
+      "fileCategory": "docs"
+    }
+  ],
+  "batchImportData": {
+    ".agents/memory/MEMORY.md": [],
+    ".agents/memory/decisions.md": [],
+    ".agents/memory/reseller-launch-scope.md": []
+  }
+}

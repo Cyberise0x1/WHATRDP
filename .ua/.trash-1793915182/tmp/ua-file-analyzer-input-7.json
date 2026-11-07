@@ -1,0 +1,32 @@
+{
+  "projectRoot": "/home/runner/workspace",
+  "batchFiles": [
+    {
+      "path": "scripts/backup-cli.ts",
+      "language": "typescript",
+      "sizeLines": 106,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/lib/backup.ts",
+      "language": "typescript",
+      "sizeLines": 439,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/backup.test.ts",
+      "language": "typescript",
+      "sizeLines": 376,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "scripts/backup-cli.ts": [
+      "scripts/lib/backup.ts"
+    ],
+    "scripts/lib/backup.ts": [],
+    "tests/unit/backup.test.ts": [
+      "scripts/lib/backup.ts"
+    ]
+  }
+}

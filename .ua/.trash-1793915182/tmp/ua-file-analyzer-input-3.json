@@ -1,0 +1,133 @@
+{
+  "projectRoot": "/home/runner/workspace",
+  "batchFiles": [
+    {
+      "path": "custom-worker.ts",
+      "language": "typescript",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/api/webhooks/zenobank/route.ts",
+      "language": "typescript",
+      "sizeLines": 147,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/alerts.ts",
+      "language": "typescript",
+      "sizeLines": 221,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/backup-freshness.ts",
+      "language": "typescript",
+      "sizeLines": 98,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/checkout.ts",
+      "language": "typescript",
+      "sizeLines": 250,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/payments.ts",
+      "language": "typescript",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/turnstile.ts",
+      "language": "typescript",
+      "sizeLines": 35,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/workflow-dispatch.ts",
+      "language": "typescript",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/zenobank.ts",
+      "language": "typescript",
+      "sizeLines": 163,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/alerts.test.ts",
+      "language": "typescript",
+      "sizeLines": 196,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/backup-freshness.test.ts",
+      "language": "typescript",
+      "sizeLines": 108,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/turnstile.test.ts",
+      "language": "typescript",
+      "sizeLines": 63,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/zenobank.test.ts",
+      "language": "typescript",
+      "sizeLines": 100,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "custom-worker.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/backup-freshness.ts",
+      "src/lib/reconcile.ts"
+    ],
+    "src/app/api/webhooks/zenobank/route.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/payments.ts",
+      "src/lib/store.ts",
+      "src/lib/workflow-dispatch.ts",
+      "src/lib/zenobank.ts"
+    ],
+    "src/lib/alerts.ts": [],
+    "src/lib/backup-freshness.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/storage/types.ts"
+    ],
+    "src/lib/checkout.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/catalog.ts",
+      "src/lib/pricing.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/store.ts",
+      "src/lib/turnstile.ts",
+      "src/lib/zenobank.ts"
+    ],
+    "src/lib/payments.ts": [
+      "src/lib/storage/repository.ts"
+    ],
+    "src/lib/turnstile.ts": [],
+    "src/lib/workflow-dispatch.ts": [],
+    "src/lib/zenobank.ts": [
+      "src/lib/alerts.ts"
+    ],
+    "tests/unit/alerts.test.ts": [
+      "src/lib/alerts.ts"
+    ],
+    "tests/unit/backup-freshness.test.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/backup-freshness.ts",
+      "src/lib/storage/types.ts"
+    ],
+    "tests/unit/turnstile.test.ts": [
+      "src/lib/turnstile.ts"
+    ],
+    "tests/unit/zenobank.test.ts": [
+      "src/lib/zenobank.ts"
+    ]
+  }
+}

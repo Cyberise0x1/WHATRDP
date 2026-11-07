@@ -1,0 +1,316 @@
+{
+  "projectRoot": "/home/runner/workspace",
+  "batchFiles": [
+    {
+      "path": "src/app/(legal)/acceptable-use/page.tsx",
+      "language": "typescript",
+      "sizeLines": 92,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(legal)/layout.tsx",
+      "language": "typescript",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(legal)/privacy/page.tsx",
+      "language": "typescript",
+      "sizeLines": 177,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(legal)/refund/page.tsx",
+      "language": "typescript",
+      "sizeLines": 122,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(legal)/terms/page.tsx",
+      "language": "typescript",
+      "sizeLines": 136,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/anonymous-vps/page.tsx",
+      "language": "typescript",
+      "sizeLines": 83,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/api/catalog/route.ts",
+      "language": "typescript",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "language": "typescript",
+      "sizeLines": 41,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/order/[token]/page.tsx",
+      "language": "typescript",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "language": "typescript",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/CatalogueSection.tsx",
+      "language": "typescript",
+      "sizeLines": 58,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/Emblem.tsx",
+      "language": "typescript",
+      "sizeLines": 41,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/Faq.tsx",
+      "language": "typescript",
+      "sizeLines": 72,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/FinalCta.tsx",
+      "language": "typescript",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/Hero.tsx",
+      "language": "typescript",
+      "sizeLines": 88,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/HowItWorks.tsx",
+      "language": "typescript",
+      "sizeLines": 56,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/LegalContact.tsx",
+      "language": "typescript",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/OrderConsole.tsx",
+      "language": "typescript",
+      "sizeLines": 385,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/PlansConsole.tsx",
+      "language": "typescript",
+      "sizeLines": 353,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/PrivacySection.tsx",
+      "language": "typescript",
+      "sizeLines": 58,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/Reveal.tsx",
+      "language": "typescript",
+      "sizeLines": 41,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/SiteFooter.tsx",
+      "language": "typescript",
+      "sizeLines": 61,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/SiteHeader.tsx",
+      "language": "typescript",
+      "sizeLines": 61,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/SpecSheet.tsx",
+      "language": "typescript",
+      "sizeLines": 74,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/TerminalCard.tsx",
+      "language": "typescript",
+      "sizeLines": 120,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/faq-items.tsx",
+      "language": "typescript",
+      "sizeLines": 122,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/catalog-labels.ts",
+      "language": "typescript",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/catalog.ts",
+      "language": "typescript",
+      "sizeLines": 54,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/legal.ts",
+      "language": "typescript",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/pricing.ts",
+      "language": "typescript",
+      "sizeLines": 48,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/catalog-labels.test.ts",
+      "language": "typescript",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/app/(legal)/acceptable-use/page.tsx": [
+      "src/components/Emblem.tsx",
+      "src/components/LegalContact.tsx"
+    ],
+    "src/app/(legal)/layout.tsx": [
+      "src/components/LegalContact.tsx",
+      "src/lib/legal.ts"
+    ],
+    "src/app/(legal)/privacy/page.tsx": [
+      "src/components/Emblem.tsx",
+      "src/components/LegalContact.tsx",
+      "src/lib/legal.ts"
+    ],
+    "src/app/(legal)/refund/page.tsx": [
+      "src/components/Emblem.tsx",
+      "src/components/LegalContact.tsx"
+    ],
+    "src/app/(legal)/terms/page.tsx": [
+      "src/components/Emblem.tsx",
+      "src/components/LegalContact.tsx",
+      "src/lib/legal.ts"
+    ],
+    "src/app/anonymous-vps/page.tsx": [
+      "src/components/CatalogueSection.tsx",
+      "src/components/Faq.tsx",
+      "src/components/FinalCta.tsx",
+      "src/components/Hero.tsx",
+      "src/components/HowItWorks.tsx",
+      "src/components/PrivacySection.tsx",
+      "src/lib/catalog.ts",
+      "src/lib/checkout-policy.ts"
+    ],
+    "src/app/api/catalog/route.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/catalog.ts",
+      "src/lib/rdpmonster.ts"
+    ],
+    "src/app/layout.tsx": [
+      "src/app/globals.css",
+      "src/components/SiteFooter.tsx",
+      "src/components/SiteHeader.tsx",
+      "src/lib/checkout-policy.ts"
+    ],
+    "src/app/order/[token]/page.tsx": [
+      "src/components/OrderConsole.tsx"
+    ],
+    "src/app/page.tsx": [
+      "src/components/CatalogueSection.tsx",
+      "src/components/Faq.tsx",
+      "src/components/FinalCta.tsx",
+      "src/components/Hero.tsx",
+      "src/components/HowItWorks.tsx",
+      "src/components/PrivacySection.tsx",
+      "src/components/SpecSheet.tsx",
+      "src/lib/catalog.ts",
+      "src/lib/checkout-policy.ts"
+    ],
+    "src/components/CatalogueSection.tsx": [
+      "src/components/Emblem.tsx",
+      "src/components/PlansConsole.tsx",
+      "src/components/Reveal.tsx",
+      "src/lib/catalog.ts"
+    ],
+    "src/components/Emblem.tsx": [],
+    "src/components/Faq.tsx": [
+      "src/components/Emblem.tsx",
+      "src/components/faq-items.tsx"
+    ],
+    "src/components/FinalCta.tsx": [],
+    "src/components/Hero.tsx": [
+      "src/components/TerminalCard.tsx",
+      "src/lib/catalog-labels.ts",
+      "src/lib/catalog.ts",
+      "src/lib/pricing.ts"
+    ],
+    "src/components/HowItWorks.tsx": [
+      "src/components/Emblem.tsx"
+    ],
+    "src/components/LegalContact.tsx": [
+      "src/lib/legal.ts"
+    ],
+    "src/components/OrderConsole.tsx": [
+      "src/components/Emblem.tsx",
+      "src/lib/legal.ts",
+      "src/lib/power-actions.ts",
+      "src/lib/pricing.ts"
+    ],
+    "src/components/PlansConsole.tsx": [
+      "src/lib/catalog-labels.ts",
+      "src/lib/catalog.ts",
+      "src/lib/checkout-config.ts",
+      "src/lib/legal.ts",
+      "src/lib/pricing.ts",
+      "src/lib/rdpmonster.ts"
+    ],
+    "src/components/PrivacySection.tsx": [
+      "src/components/Emblem.tsx"
+    ],
+    "src/components/Reveal.tsx": [],
+    "src/components/SiteFooter.tsx": [
+      "src/components/Emblem.tsx",
+      "src/lib/legal.ts"
+    ],
+    "src/components/SiteHeader.tsx": [
+      "src/components/Emblem.tsx"
+    ],
+    "src/components/SpecSheet.tsx": [
+      "src/components/Emblem.tsx"
+    ],
+    "src/components/TerminalCard.tsx": [
+      "src/components/Emblem.tsx"
+    ],
+    "src/components/faq-items.tsx": [],
+    "src/lib/catalog-labels.ts": [],
+    "src/lib/catalog.ts": [
+      "src/lib/pricing.ts",
+      "src/lib/rdpmonster.ts"
+    ],
+    "src/lib/legal.ts": [],
+    "src/lib/pricing.ts": [],
+    "tests/unit/catalog-labels.test.ts": [
+      "src/lib/catalog-labels.ts"
+    ]
+  }
+}

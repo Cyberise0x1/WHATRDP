@@ -1,0 +1,1031 @@
+[
+  {
+    "id": "file:src/app/(legal)/acceptable-use/page.tsx",
+    "name": "page.tsx",
+    "filePath": "src/app/(legal)/acceptable-use/page.tsx",
+    "summary": "Next.js route page for the Acceptable Use Policy, spelling out prohibited activity, enforcement and abuse reporting inside the shared legal shell.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/app/(legal)/layout.tsx",
+    "name": "layout.tsx",
+    "filePath": "src/app/(legal)/layout.tsx",
+    "summary": "Route-group layout for every legal policy page, rendering a navigation rail built from LEGAL_LINKS beside the page content.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/app/(legal)/privacy/page.tsx",
+    "name": "page.tsx",
+    "filePath": "src/app/(legal)/privacy/page.tsx",
+    "summary": "Privacy policy page enumerating every data category the storefront collects, why it is kept, retention windows and third-party recipients.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/app/(legal)/refund/page.tsx",
+    "name": "page.tsx",
+    "filePath": "src/app/(legal)/refund/page.tsx",
+    "summary": "Refund policy page stating that provisioned crypto-paid servers are non-refundable and listing the non-delivery and duplicate-charge cases that get manual review.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/app/(legal)/terms/page.tsx",
+    "name": "page.tsx",
+    "filePath": "src/app/(legal)/terms/page.tsx",
+    "summary": "Terms of service page covering ordering, payment, provisioning outcomes, acceptable use and liability for the resold servers.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/app/anonymous-vps/page.tsx",
+    "name": "page.tsx",
+    "filePath": "src/app/anonymous-vps/page.tsx",
+    "summary": "Marketing route for the anonymous VPS offering; loads the live shop catalogue and composes the hero, catalogue, how-it-works, privacy, FAQ and CTA sections.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/app/api/catalog/route.ts",
+    "name": "route.ts",
+    "filePath": "src/app/api/catalog/route.ts",
+    "summary": "GET API route that returns the live shop catalogue (trimmed plan fields plus the reseller discount) as JSON and raises a warning alert when the catalogue cannot be assembled.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/app/layout.tsx",
+    "name": "layout.tsx",
+    "filePath": "src/app/layout.tsx",
+    "summary": "Root App Router layout that loads the display and mono Google fonts, declares site metadata/viewport and composes the global header, main slot and footer.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/app/order/[token]/page.tsx",
+    "name": "page.tsx",
+    "filePath": "src/app/order/[token]/page.tsx",
+    "summary": "Dynamic order route that hands the bearer token from the URL to the client-side OrderConsole for order tracking and server control.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/app/page.tsx",
+    "name": "page.tsx",
+    "filePath": "src/app/page.tsx",
+    "summary": "Home page that loads the shop catalogue and renders the hero, catalogue, how-it-works, spec sheet, privacy, FAQ and final CTA sections.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/components/CatalogueSection.tsx",
+    "name": "CatalogueSection.tsx",
+    "filePath": "src/components/CatalogueSection.tsx",
+    "summary": "Marketing section that frames the plans console with a numbered heading, intro copy and catalogue error state, and passes the Turnstile site key through.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/components/Emblem.tsx",
+    "name": "Emblem.tsx",
+    "filePath": "src/components/Emblem.tsx",
+    "summary": "Inline SVG brand emblem reused by the header, footer and legal pages as the WHATRDP mark.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/components/Faq.tsx",
+    "name": "Faq.tsx",
+    "filePath": "src/components/Faq.tsx",
+    "summary": "Accordion FAQ component that renders either the home or anonymous question set and keeps a single answer open at a time.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/components/FinalCta.tsx",
+    "name": "FinalCta.tsx",
+    "filePath": "src/components/FinalCta.tsx",
+    "summary": "Closing call-to-action band that nudges visitors to deploy a server, reused at the bottom of the marketing pages.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/components/Hero.tsx",
+    "name": "Hero.tsx",
+    "filePath": "src/components/Hero.tsx",
+    "summary": "Landing hero with configurable kicker/title/lede, primary and secondary CTAs, stat strip and a live terminal preview derived from the first catalogue plan.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/components/HowItWorks.tsx",
+    "name": "HowItWorks.tsx",
+    "filePath": "src/components/HowItWorks.tsx",
+    "summary": "Numbered three-step section explaining ordering, crypto payment and automatic provisioning for new visitors.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/components/LegalContact.tsx",
+    "name": "LegalContact.tsx",
+    "filePath": "src/components/LegalContact.tsx",
+    "summary": "Compact legal contact block that renders the support address as a mailto link, used at the end of every policy page.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/components/OrderConsole.tsx",
+    "name": "OrderConsole.tsx",
+    "filePath": "src/components/OrderConsole.tsx",
+    "summary": "Client-side order console: polls an order by bearer token, shows status progress, live power state and credentials with copy buttons, and submits start/reboot/shutdown/stop actions.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/components/PlansConsole.tsx",
+    "name": "PlansConsole.tsx",
+    "filePath": "src/components/PlansConsole.tsx",
+    "summary": "Interactive plan configurator for the catalogue: location, tier, OS and billing-cycle pickers with live USD pricing, a Turnstile challenge and a redirect into Zeno hosted checkout.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/components/PrivacySection.tsx",
+    "name": "PrivacySection.tsx",
+    "filePath": "src/components/PrivacySection.tsx",
+    "summary": "Marketing section summarising the no-KYC and data-minimisation posture as a grid of pillar cards.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/components/Reveal.tsx",
+    "name": "Reveal.tsx",
+    "filePath": "src/components/Reveal.tsx",
+    "summary": "GSAP-based reveal wrapper that animates children into view on scroll while respecting reduced-motion preferences.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/components/SiteFooter.tsx",
+    "name": "SiteFooter.tsx",
+    "filePath": "src/components/SiteFooter.tsx",
+    "summary": "Global footer with brand emblem, legal policy links, contact address and a dynamic copyright year.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/components/SiteHeader.tsx",
+    "name": "SiteHeader.tsx",
+    "filePath": "src/components/SiteHeader.tsx",
+    "summary": "Global header with brand, desktop and mobile navigation and a checkout-aware call to action.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/components/SpecSheet.tsx",
+    "name": "SpecSheet.tsx",
+    "filePath": "src/components/SpecSheet.tsx",
+    "summary": "Marketing spec sheet that tabulates the hardware and network specifications offered with each server.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/components/TerminalCard.tsx",
+    "name": "TerminalCard.tsx",
+    "filePath": "src/components/TerminalCard.tsx",
+    "summary": "Animated terminal-style preview that mocks a live provisioning session for a given plan.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/components/faq-items.tsx",
+    "name": "faq-items.tsx",
+    "filePath": "src/components/faq-items.tsx",
+    "summary": "Content data module exporting the home and anonymous FAQ question/answer sets (plus the FaqItem type) consumed by the Faq component.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/catalog-labels.ts",
+    "name": "catalog-labels.ts",
+    "filePath": "src/lib/catalog-labels.ts",
+    "summary": "Presentation helpers that translate catalogue region and tier identifiers into customer-facing names and short codes, and define the storefront sort order for both.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/catalog.ts",
+    "name": "catalog.ts",
+    "filePath": "src/lib/catalog.ts",
+    "summary": "Assembles the shop catalogue from the reseller API by applying the retail markup and reseller discount across every billing cycle and deriving each plan's monthly retail and margin.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/legal.ts",
+    "name": "legal.ts",
+    "filePath": "src/lib/legal.ts",
+    "summary": "Single source of truth for the legal entity details, backing organisation, policy links and the email validation/mailto helper used by the legal pages and footer.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/pricing.ts",
+    "name": "pricing.ts",
+    "filePath": "src/lib/pricing.ts",
+    "summary": "Pricing primitives: billing cycles and month counts, the RETAIL_MULTIPLIER-based retail price, supplier cost/margin maths and USD/currency formatting helpers.",
+    "type": "file"
+  },
+  {
+    "id": "file:tests/unit/catalog-labels.test.ts",
+    "name": "catalog-labels.test.ts",
+    "filePath": "tests/unit/catalog-labels.test.ts",
+    "summary": "Node test suite asserting the customer-facing region/tier labels and the storefront sorting order produced by catalog-labels.",
+    "type": "file"
+  },
+  {
+    "id": "file:cloudflare-env.d.ts",
+    "name": "cloudflare-env.d.ts",
+    "filePath": "cloudflare-env.d.ts",
+    "summary": "Hand-maintained Cloudflare Workers binding declarations: the global interfaces for the D1 database, provisioning Workflow, checkout rate limiter, Email Service, alert webhook and provider/secret environment variables.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/crypto.ts",
+    "name": "crypto.ts",
+    "filePath": "src/lib/crypto.ts",
+    "summary": "AES-256-GCM helpers that encrypt and decrypt customer credentials with a key derived from APP_SECRET via scrypt.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/database.cloudflare.ts",
+    "name": "database.cloudflare.ts",
+    "filePath": "src/lib/database.cloudflare.ts",
+    "summary": "Cloudflare D1 driver that resolves the request-scoped DB binding through getCloudflareContext and returns it as a SqlDatabase.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/database.ts",
+    "name": "database.ts",
+    "filePath": "src/lib/database.ts",
+    "summary": "Node-only SQLite driver that opens and bootstraps the local storefront database and exposes it through the SqlDatabase interface; the Cloudflare build aliases this module to database.cloudflare.ts.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/email.ts",
+    "name": "email.ts",
+    "filePath": "src/lib/email.ts",
+    "summary": "Credential-delivery email module: renders the WHATRDP server-ready message in text and HTML and sends it at most once per successful claim with bounded retries and alerting.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/order-status.ts",
+    "name": "order-status.ts",
+    "filePath": "src/lib/order-status.ts",
+    "summary": "Maps supplier server statuses onto the storefront OrderStatus enum, kept apart from orders.ts so the Workflow bundle never reaches request-context modules.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/provision-flow.ts",
+    "name": "provision-flow.ts",
+    "filePath": "src/lib/provision-flow.ts",
+    "summary": "Durable provisioning sequence shared by the Cloudflare Workflow and unit tests: claims intent, creates the supplier server, polls for IP and status, stores encrypted credentials and delivers the email, all through workflow steps.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/provisioning.ts",
+    "name": "provisioning.ts",
+    "filePath": "src/lib/provisioning.ts",
+    "summary": "Inline (non-workflow) provisioning path: claims an order, creates the supplier server and classifies creation failures as certain rejections or review-required outcomes.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/rdpmonster.ts",
+    "name": "rdpmonster.ts",
+    "filePath": "src/lib/rdpmonster.ts",
+    "summary": "Typed client for the RDP Monster reseller API covering catalog, account, server lookup and creation, capacity quotes, credentials, power actions and deletion, with retries, timeouts, alerting and ApiError mapping.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/reconcile.ts",
+    "name": "reconcile.ts",
+    "filePath": "src/lib/reconcile.ts",
+    "summary": "Bounded reconciliation job that re-dispatches paid orders to the provisioning Workflow, syncs PROVISIONING orders with the supplier, cancels missing servers and sweeps pending credential emails.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/storage/repository.ts",
+    "name": "repository.ts",
+    "filePath": "src/lib/storage/repository.ts",
+    "summary": "Order repository over the SqlDatabase abstraction, providing order CRUD plus atomic single-winner claims for payments, provisioning, power actions, credentials and credential emails.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/storage/schema.ts",
+    "name": "schema.ts",
+    "filePath": "src/lib/storage/schema.ts",
+    "summary": "Exports the SQL bootstrap schema (orders, webhook_events, power_actions and backup_heartbeat tables plus their indexes) used to initialize a fresh local storefront database.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/storage/types.ts",
+    "name": "types.ts",
+    "filePath": "src/lib/storage/types.ts",
+    "summary": "Shared storage type definitions: the OrderStatus union, the Order row shape and the SqlStatement/SqlDatabase interfaces implemented by both the D1 binding and the Node SQLite driver.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/workflows/provision.ts",
+    "name": "provision.ts",
+    "filePath": "src/workflows/provision.ts",
+    "summary": "Cloudflare Workflow entrypoint that installs the alert background scheduler and drives the shared provisioning flow for one order id.",
+    "type": "file"
+  },
+  {
+    "id": "file:tests/integration/cloudflare.test.ts",
+    "name": "cloudflare.test.ts",
+    "filePath": "tests/integration/cloudflare.test.ts",
+    "summary": "End-to-end integration test that boots the built worker in Miniflare over D1 with stubbed supplier and Zeno HTTP handlers, exercising checkout, webhooks, provisioning, power actions and order export.",
+    "type": "file"
+  },
+  {
+    "id": "file:tests/unit/api-retries.test.ts",
+    "name": "api-retries.test.ts",
+    "filePath": "tests/unit/api-retries.test.ts",
+    "summary": "Unit test that asserts the supplier API client's retry, backoff and error-classification behaviour against scripted fetch sequences.",
+    "type": "file"
+  },
+  {
+    "id": "file:tests/unit/checkout.test.ts",
+    "name": "checkout.test.ts",
+    "filePath": "tests/unit/checkout.test.ts",
+    "summary": "Unit tests for the checkout flow that stub the payment gateway and exercise order creation, quote handling and payment-claim behaviour against a local repository.",
+    "type": "file"
+  },
+  {
+    "id": "file:tests/unit/email.test.ts",
+    "name": "email.test.ts",
+    "filePath": "tests/unit/email.test.ts",
+    "summary": "Unit tests for credentials-email rendering and delivery, covering claim and retry limits, HTML escaping, duplicate suppression and alerts when email is unconfigured.",
+    "type": "file"
+  },
+  {
+    "id": "file:tests/unit/monitoring-wiring.test.ts",
+    "name": "monitoring-wiring.test.ts",
+    "filePath": "tests/unit/monitoring-wiring.test.ts",
+    "summary": "Unit test verifying that operational alerts raised by the provisioning and supplier API paths actually surface as structured log lines through the monitoring wiring.",
+    "type": "file"
+  },
+  {
+    "id": "file:tests/unit/node-driver.test.ts",
+    "name": "node-driver.test.ts",
+    "filePath": "tests/unit/node-driver.test.ts",
+    "summary": "Unit tests for the Node SQLite driver and OrderRepository, checking schema bootstrap on an isolated temp database plus idempotent payment/provision claims and bounded credential-email attempts.",
+    "type": "file"
+  },
+  {
+    "id": "file:tests/unit/provision-workflow.test.ts",
+    "name": "provision-workflow.test.ts",
+    "filePath": "tests/unit/provision-workflow.test.ts",
+    "summary": "Unit tests for the shared provisioning flow driven by an immediate WorkflowStep stub, covering disabled provisioning, creation failure classification, polling and credential delivery.",
+    "type": "file"
+  },
+  {
+    "id": "file:tests/unit/reconcile.test.ts",
+    "name": "reconcile.test.ts",
+    "filePath": "tests/unit/reconcile.test.ts",
+    "summary": "Unit tests for the reconciliation job covering stale-order workflow dispatch, status sync, missing-server cancellation, interrupted-claim review and credential-email sweeping.",
+    "type": "file"
+  },
+  {
+    "id": "file:custom-worker.ts",
+    "name": "custom-worker.ts",
+    "filePath": "custom-worker.ts",
+    "summary": "Cloudflare Workers entry point that wraps the OpenNext handler, installs the alert background scheduler, and on scheduled events runs order reconciliation and backup-freshness checks.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/app/api/webhooks/zenobank/route.ts",
+    "name": "route.ts",
+    "filePath": "src/app/api/webhooks/zenobank/route.ts",
+    "summary": "Next.js route handler that receives Zeno Bank payment webhooks, verifies the HMAC signature, deduplicates events, matches the order, and dispatches the provisioning workflow on accepted payment.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/alerts.ts",
+    "name": "alerts.ts",
+    "filePath": "src/lib/alerts.ts",
+    "summary": "Operational alerting utility that normalizes, redacts sensitive data, throttles, and delivers alerts to an external webhook, with a pluggable background scheduler.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/backup-freshness.ts",
+    "name": "backup-freshness.ts",
+    "filePath": "src/lib/backup-freshness.ts",
+    "summary": "Checks the newest backup heartbeat timestamp in D1 and raises alerts when backups are missing, unparsable, or older than the maximum allowed age.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/checkout.ts",
+    "name": "checkout.ts",
+    "filePath": "src/lib/checkout.ts",
+    "summary": "Checkout orchestration that validates input, verifies Turnstile, prices plans, quotes provider capacity, creates the order, and opens a Zeno Bank payment session.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/payments.ts",
+    "name": "payments.ts",
+    "filePath": "src/lib/payments.ts",
+    "summary": "Accepts a verified payment by resolving the matching order and atomically claiming it so provisioning can proceed exactly once.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/turnstile.ts",
+    "name": "turnstile.ts",
+    "filePath": "src/lib/turnstile.ts",
+    "summary": "Verifies Cloudflare Turnstile tokens against the siteverify endpoint to protect the checkout flow from bots.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/workflow-dispatch.ts",
+    "name": "workflow-dispatch.ts",
+    "filePath": "src/lib/workflow-dispatch.ts",
+    "summary": "Dispatches the Cloudflare provisioning workflow for an order, tolerating already-exists/duplicate instance errors.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/zenobank.ts",
+    "name": "zenobank.ts",
+    "filePath": "src/lib/zenobank.ts",
+    "summary": "Zeno Bank payment gateway client that creates checkout sessions and verifies inbound webhook signatures with HMAC-SHA256 in constant time.",
+    "type": "file"
+  },
+  {
+    "id": "file:tests/unit/alerts.test.ts",
+    "name": "alerts.test.ts",
+    "filePath": "tests/unit/alerts.test.ts",
+    "summary": "Unit tests for the alerting utility covering redaction, throttling, payload formatting, and webhook delivery behavior.",
+    "type": "file"
+  },
+  {
+    "id": "file:tests/unit/backup-freshness.test.ts",
+    "name": "backup-freshness.test.ts",
+    "filePath": "tests/unit/backup-freshness.test.ts",
+    "summary": "Unit tests verifying backup-freshness checks emit the correct alerts for missing, stale, and malformed heartbeat rows.",
+    "type": "file"
+  },
+  {
+    "id": "file:tests/unit/turnstile.test.ts",
+    "name": "turnstile.test.ts",
+    "filePath": "tests/unit/turnstile.test.ts",
+    "summary": "Unit tests for Turnstile token verification covering successful and failed siteverify responses.",
+    "type": "file"
+  },
+  {
+    "id": "file:tests/unit/zenobank.test.ts",
+    "name": "zenobank.test.ts",
+    "filePath": "tests/unit/zenobank.test.ts",
+    "summary": "Unit tests for Zeno Bank webhook signature verification, including valid, tampered, and replayed requests.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/app/api/orders/[token]/actions/route.ts",
+    "name": "route.ts",
+    "filePath": "src/app/api/orders/[token]/actions/route.ts",
+    "summary": "Next.js App Router POST endpoint that accepts a power-action request for an order identified by its public token and delegates execution to performPowerAction.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/app/api/orders/[token]/route.ts",
+    "name": "route.ts",
+    "filePath": "src/app/api/orders/[token]/route.ts",
+    "summary": "GET endpoint that returns the client-safe view of an order by token, refreshing supplier state when the cached power snapshot is stale.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/app/api/webhooks/rdpmonster/route.ts",
+    "name": "route.ts",
+    "filePath": "src/app/api/webhooks/rdpmonster/route.ts",
+    "summary": "Signed webhook endpoint that verifies RDP Monster supplier callbacks, classifies the event, resolves the matching order, and syncs or cancels it while alerting on unexpected payloads.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/order-actions.ts",
+    "name": "order-actions.ts",
+    "filePath": "src/lib/order-actions.ts",
+    "summary": "Core power-action orchestrator that resolves an order by token, claims the action to prevent duplicate submissions, calls the supplier power endpoint, and records the outcome with alerting on failure.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/orders.ts",
+    "name": "orders.ts",
+    "filePath": "src/lib/orders.ts",
+    "summary": "Order domain logic: projects client-safe order views, refreshes supplier status and encrypted credentials, and cancels orders whose servers have disappeared upstream.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/power-actions.ts",
+    "name": "power-actions.ts",
+    "filePath": "src/lib/power-actions.ts",
+    "summary": "Shared power-action constants (allowed actions, cooldown, refresh interval) plus the isPowerAction type guard used to validate client-supplied action values.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/signature.ts",
+    "name": "signature.ts",
+    "filePath": "src/lib/signature.ts",
+    "summary": "HMAC-SHA256 webhook signature verification using timing-safe comparison, accepting base64 and hex candidate signatures and enforcing timestamp freshness.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/store.ts",
+    "name": "store.ts",
+    "filePath": "src/lib/store.ts",
+    "summary": "Thin async facade over the order repository exposing create/read/update plus claim-style operations (provision, power action, credentials, payment) used across API routes and domain logic.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/supplier-events.ts",
+    "name": "supplier-events.ts",
+    "filePath": "src/lib/supplier-events.ts",
+    "summary": "Classifies raw RDP Monster webhook payloads into typed supplier events (server status, credentials, capacity) so the webhook route can handle each kind explicitly.",
+    "type": "file"
+  },
+  {
+    "id": "file:tests/unit/power-actions.test.ts",
+    "name": "power-actions.test.ts",
+    "filePath": "tests/unit/power-actions.test.ts",
+    "summary": "Unit tests exercising the power-action flow end to end with a scripted supplier fetch stub, covering claim/cooldown handling, credential refresh, and server-gone cancellation.",
+    "type": "file"
+  },
+  {
+    "id": "file:tests/unit/signature.test.ts",
+    "name": "signature.test.ts",
+    "filePath": "tests/unit/signature.test.ts",
+    "summary": "Unit tests for webhook HMAC verification, covering valid signatures, stale timestamps, wrong secrets, and alternative signature encodings.",
+    "type": "file"
+  },
+  {
+    "id": "file:tests/unit/supplier-events.test.ts",
+    "name": "supplier-events.test.ts",
+    "filePath": "tests/unit/supplier-events.test.ts",
+    "summary": "Unit tests asserting that representative supplier webhook payloads are classified into the expected event types.",
+    "type": "file"
+  },
+  {
+    "id": "file:scripts/lib/deployment.ts",
+    "name": "deployment.ts",
+    "filePath": "scripts/lib/deployment.ts",
+    "summary": "Pure deployment-configuration library that validates approved environment inputs and builds the environment-specific Wrangler configuration (Worker name, D1 binding, rate limiter, cron triggers and provisioning Workflow) for staging and production.",
+    "type": "file"
+  },
+  {
+    "id": "file:scripts/lib/production-policy.ts",
+    "name": "production-policy.ts",
+    "filePath": "scripts/lib/production-policy.ts",
+    "summary": "Library that gates production releases: it requires a manual main-branch workflow_dispatch and a protected repository-Administration token, then verifies via the GitHub Environments API that the production environment has configured required reviewers.",
+    "type": "file"
+  },
+  {
+    "id": "file:scripts/prepare-deployment.ts",
+    "name": "prepare-deployment.ts",
+    "filePath": "scripts/prepare-deployment.ts",
+    "summary": "CLI script that reads the base wrangler.jsonc, derives the environment-specific configuration through deploymentConfig and writes it to generated-artifacts/deployment/wrangler.json without performing any remote action.",
+    "type": "file"
+  },
+  {
+    "id": "file:scripts/verify-production-policy.ts",
+    "name": "verify-production-policy.ts",
+    "filePath": "scripts/verify-production-policy.ts",
+    "summary": "Small CI entry point that pulls GitHub event context from environment variables and runs verifyProductionPolicy, exiting non-zero with guidance when the production environment lacks reviewer protection.",
+    "type": "file"
+  },
+  {
+    "id": "file:tests/unit/deployment.test.ts",
+    "name": "deployment.test.ts",
+    "filePath": "tests/unit/deployment.test.ts",
+    "summary": "Node test suite asserting that deploymentConfig fails closed on missing approval, placeholder or shared databases and unknown environments, and that generated bindings, rate-limit namespaces, hostnames, email/URL vars and fulfilment flags are per-environment and match wrangler.jsonc and the GitHub workflows.",
+    "type": "file"
+  },
+  {
+    "id": "file:tests/unit/production-policy.test.ts",
+    "name": "production-policy.test.ts",
+    "filePath": "tests/unit/production-policy.test.ts",
+    "summary": "Node test suite verifying that verifyProductionPolicy calls the exact read-only GitHub environment endpoint with the protected bearer token and rejects any run lacking manual main-branch access or reviewer protection.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/app/api/checkout/route.ts",
+    "name": "route.ts",
+    "filePath": "src/app/api/checkout/route.ts",
+    "summary": "POST /api/checkout route handler that fails closed before catalogue access: it gates on the checkout master switch and ZENO_API_KEY, applies Cloudflare edge rate limiting, then delegates order creation to createOrderCheckout and translates CheckoutError into HTTP responses.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/abuse.ts",
+    "name": "abuse.ts",
+    "filePath": "src/lib/abuse.ts",
+    "summary": "Abuse-prevention helpers for the checkout endpoint: resolves a best-effort client key from proxy headers and applies the Cloudflare rate-limiter binding with an explicit fail-open policy.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/checkout-config.ts",
+    "name": "checkout-config.ts",
+    "filePath": "src/lib/checkout-config.ts",
+    "summary": "Client-safe checkout feature flags holding the CHECKOUT_AVAILABLE master switch and the user-facing unavailable message, kept separate from checkout.ts so the browser bundle never pulls in server-only orchestration.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/lib/checkout-policy.ts",
+    "name": "checkout-policy.ts",
+    "filePath": "src/lib/checkout-policy.ts",
+    "summary": "Server-only checkout policy module exposing checkoutEnabled(), which reports availability based solely on the CHECKOUT_AVAILABLE master switch after the production-only deployment guard was removed.",
+    "type": "file"
+  },
+  {
+    "id": "file:tests/unit/abuse.test.ts",
+    "name": "abuse.test.ts",
+    "filePath": "tests/unit/abuse.test.ts",
+    "summary": "Node test suite for the checkout abuse helpers, covering client key derivation from proxy headers, fail-open behaviour without a limiter binding, denial by an exhausted limiter, and fail-open on limiter errors.",
+    "type": "file"
+  },
+  {
+    "id": "file:tests/unit/checkout-policy.test.ts",
+    "name": "checkout-policy.test.ts",
+    "filePath": "tests/unit/checkout-policy.test.ts",
+    "summary": "Node test suite asserting checkout availability tracks the CHECKOUT_AVAILABLE master switch in every environment and that a removed production guard cannot be reintroduced via DEPLOYMENT_TARGET.",
+    "type": "file"
+  },
+  {
+    "id": "file:scripts/backup-cli.ts",
+    "name": "backup-cli.ts",
+    "filePath": "scripts/backup-cli.ts",
+    "summary": "Command-line entry point for the D1 backup job: parses --flag arguments and dispatches the `run` and `verify` subcommands into the shared backup library, running the local wrangler binary as the transport.",
+    "type": "file"
+  },
+  {
+    "id": "file:scripts/lib/backup.ts",
+    "name": "backup.ts",
+    "filePath": "scripts/lib/backup.ts",
+    "summary": "Shared D1-to-R2 backup library: derives deterministic R2 keys, parses and validates row counts, streams dumps for SHA-256 plus required-table detection, builds and parses manifests, and orchestrates export-then-upload in an order that never overwrites a good backup with a bad one.",
+    "type": "file"
+  },
+  {
+    "id": "file:tests/unit/backup.test.ts",
+    "name": "backup.test.ts",
+    "filePath": "tests/unit/backup.test.ts",
+    "summary": "Node test suite for the backup library: covers deterministic key derivation, SQL escaping, row-count and manifest validation, upload ordering, and the failure paths that must never reach R2.",
+    "type": "file"
+  },
+  {
+    "id": "file:scripts/export-orders-cli.ts",
+    "name": "export-orders-cli.ts",
+    "filePath": "scripts/export-orders-cli.ts",
+    "summary": "Command-line entry point for the offline order export, requiring the `--offline-copy <source> <output>` flag before invoking exportOrders and reporting the exported row count or a failure code.",
+    "type": "file"
+  },
+  {
+    "id": "file:scripts/export-orders.ts",
+    "name": "export-orders.ts",
+    "filePath": "scripts/export-orders.ts",
+    "summary": "Read-only SQLite utility that dumps the orders table of an offline database copy into a portable INSERT-statement SQL file, back-filling columns missing from older schemas without ever mutating the source.",
+    "type": "file"
+  },
+  {
+    "id": "file:tests/unit/legacy-storage.test.ts",
+    "name": "legacy-storage.test.ts",
+    "filePath": "tests/unit/legacy-storage.test.ts",
+    "summary": "Unit test asserting that legacy database references are exported neutrally (payment_reference/currency defaults, unchanged ciphertext) and that opening an un-migrated database through getDatabase is rejected rather than auto-migrated.",
+    "type": "file"
+  },
+  {
+    "id": "pipeline:.github/workflows/backup-d1.yml",
+    "name": "backup-d1.yml",
+    "filePath": ".github/workflows/backup-d1.yml",
+    "summary": "Scheduled (03:17 UTC) plus manually dispatchable GitHub Actions workflow that runs the `npm run backup` job in a fail-safe matrix over both environments, exporting the staging and production D1 databases and uploading the verified dumps to their matching R2 buckets with dedicated backup credentials.",
+    "type": "pipeline"
+  },
+  {
+    "id": "pipeline:.github/workflows/ci.yml",
+    "name": "ci.yml",
+    "filePath": ".github/workflows/ci.yml",
+    "summary": "Continuous-integration pipeline that runs on pull requests, pushes to main and reusable `workflow_call`, installing dependencies with `npm ci` and executing the repository-wide `npm run ci` chain (lint, format check, typecheck, unit tests, Next.js build, OpenNext/Cloudflare build, integration tests, bundle check) before uploading credential-free failure logs.",
+    "type": "pipeline"
+  },
+  {
+    "id": "pipeline:.github/workflows/deploy-production.yml",
+    "name": "deploy-production.yml",
+    "filePath": ".github/workflows/deploy-production.yml",
+    "summary": "Manual production release pipeline that requires the operator to type DEPLOY and a repository variable flag, reuses ci.yml as a mandatory check job, verifies required-reviewer protection exists, prepares approved production bindings, then checks remote migrations and runs `wrangler deploy` with the generated production config.",
+    "type": "pipeline"
+  },
+  {
+    "id": "pipeline:.github/workflows/deploy-staging.yml",
+    "name": "deploy-staging.yml",
+    "filePath": ".github/workflows/deploy-staging.yml",
+    "summary": "Staging deployment pipeline triggered by the CI workflow completing successfully on main, checking out the exact CI commit SHA, building the Cloudflare/OpenNext bundle, preparing approved staging bindings, verifying remote migrations and deploying the staging Worker with `wrangler deploy`.",
+    "type": "pipeline"
+  },
+  {
+    "id": "table:migrations/0001_orders.sql:orders",
+    "name": "orders",
+    "filePath": "migrations/0001_orders.sql",
+    "summary": "Defines the core `orders` table for RDP purchases (token, plan SKU, OS, cycle, amount, status, email, provider service_id, encrypted credentials, Stripe session) plus indexes on service_id and stripe_session. It is the base schema every later additive migration builds on.",
+    "type": "table"
+  },
+  {
+    "id": "table:migrations/0002_payment_reference.sql:orders",
+    "name": "orders",
+    "filePath": "migrations/0002_payment_reference.sql",
+    "summary": "Additive migration extending the `orders` table with payment_reference and currency columns, backfilling payment_reference from stripe_session and indexing it for payment lookups and rollback auditing.",
+    "type": "table"
+  },
+  {
+    "id": "table:migrations/0003_charge_currency.sql:orders",
+    "name": "orders",
+    "filePath": "migrations/0003_charge_currency.sql",
+    "summary": "Additive migration that records the actually-charged currency and minor-unit amount (charge_currency, charge_amount_minor) together with the FX rate and quote expiry on `orders`, backfilling them from the USD cost basis and indexing charge_currency.",
+    "type": "table"
+  },
+  {
+    "id": "table:migrations/0004_webhook_events.sql:webhook_events",
+    "name": "webhook_events",
+    "filePath": "migrations/0004_webhook_events.sql",
+    "summary": "Creates the `webhook_events` table keyed by the Svix delivery id (svix_id, type, created_at) so at-least-once Zeno webhook replays are acknowledged without side effects and payment settlement stays idempotent.",
+    "type": "table"
+  },
+  {
+    "id": "table:migrations/0005_backup_heartbeat.sql:backup_heartbeat",
+    "name": "backup_heartbeat",
+    "filePath": "migrations/0005_backup_heartbeat.sql",
+    "summary": "Creates the `backup_heartbeat` table recording each verified D1 export (environment, exported_at, R2 object key, sha256, byte size) with a composite environment+exported_at index so the scheduled Worker can alert on stale backups.",
+    "type": "table"
+  },
+  {
+    "id": "table:migrations/0006_credentials_email.sql:orders",
+    "name": "orders",
+    "filePath": "migrations/0006_credentials_email.sql",
+    "summary": "Additive migration adding per-order credential-email delivery tracking to `orders` (credentials_emailed_at, attempts counter, last-attempt timestamp) so delivery stays idempotent; existing rows start unsent.",
+    "type": "table"
+  },
+  {
+    "id": "table:migrations/0007_power_control.sql:power_actions",
+    "name": "power_actions",
+    "filePath": "migrations/0007_power_control.sql",
+    "summary": "Adds cached live power-state columns to `orders` and creates the `power_actions` audit/throttle table (order_id, action, outcome, timestamps) with an order_id+created_at index for the power-control route.",
+    "type": "table"
+  },
+  {
+    "id": "document:.agents/memory/MEMORY.md",
+    "name": "MEMORY.md",
+    "filePath": ".agents/memory/MEMORY.md",
+    "summary": "Two-line index of the agent memory directory that links the append-only decisions log and the reseller launch-scope note, acting as the entry point for anything reading persistent project intent.",
+    "type": "document"
+  },
+  {
+    "id": "document:.agents/memory/decisions.md",
+    "name": "decisions.md",
+    "filePath": ".agents/memory/decisions.md",
+    "summary": "Append-only log of 43 numbered business and technical decisions (D-001 through D-043) that govern the WHATRDP storefront, covering Cloudflare Workers/D1 hosting, the Zeno crypto payment gateway, checkout and provisioning gates, Power-control endpoints, backups, alerting and gate-reviewed production releases.",
+    "type": "document"
+  },
+  {
+    "id": "document:.agents/memory/reseller-launch-scope.md",
+    "name": "reseller-launch-scope.md",
+    "filePath": ".agents/memory/reseller-launch-scope.md",
+    "summary": "Records the user-stated launch scope for the reseller business: Nigerian and international customers, NGN and USD shown at checkout, and a direction to host frontend and backend entirely on Cloudflare; explicitly annotated as superseded by later decisions.",
+    "type": "document"
+  },
+  {
+    "id": "config:.env.example",
+    "name": ".env.example",
+    "filePath": ".env.example",
+    "summary": "Template documenting the non-secret environment variable names the storefront runtime expects, covering supplier RDP API access, retail price markup, credential encryption, Turnstile, Zeno gateway and optional alerting.",
+    "type": "config"
+  },
+  {
+    "id": "config:.prettierrc.json",
+    "name": ".prettierrc.json",
+    "filePath": ".prettierrc.json",
+    "summary": "Repository-wide Prettier rules (100-character print width, trailing commas everywhere) applied to the TypeScript, JSON/JSONC, Markdown, YAML and CSS sources matched by the format scripts in package.json.",
+    "type": "config"
+  },
+  {
+    "id": "document:AGENTS.md",
+    "name": "AGENTS.md",
+    "filePath": "AGENTS.md",
+    "summary": "Agent-facing repository instructions that fix the project scope, the cross-agent working agreements for payments, storage and migrations, and the safety/verification rules any delivered change must satisfy.",
+    "type": "document"
+  },
+  {
+    "id": "document:README.md",
+    "name": "README.md",
+    "filePath": "README.md",
+    "summary": "Primary project overview for the controlled RDP.monster reseller pilot: local development prerequisites and command list, repository layout, GitHub/Cloudflare release gates, and links to the docs/ set.",
+    "type": "document"
+  },
+  {
+    "id": "config:package.json",
+    "name": "package.json",
+    "filePath": "package.json",
+    "summary": "Single npm manifest for the storefront pinning Node 22.23.4 / npm 10.9.9, declaring the Next.js 15 and React 19 dependency set, and defining the script pipeline from `dev` through OpenNext bundle checks and the aggregate `ci` target.",
+    "type": "config"
+  },
+  {
+    "id": "config:tsconfig.json",
+    "name": "tsconfig.json",
+    "filePath": "tsconfig.json",
+    "summary": "TypeScript compiler configuration for the whole repository: strict ES2022 output with bundler module resolution and noEmit, JSON module support, the Next.js language plugin and the `@/*` -> `./src/*` path alias.",
+    "type": "config"
+  },
+  {
+    "id": "config:wrangler.jsonc",
+    "name": "wrangler.jsonc",
+    "filePath": "wrangler.jsonc",
+    "summary": "Cloudflare Workers deployment manifest for the local/staging validation worker: points `main` at custom-worker.ts and binds the D1 database, static asset directory, rate limits, cron triggers, email binding, provisioning workflow, vars and observability.",
+    "type": "config"
+  },
+  {
+    "id": "document:docs/ARCHITECTURE.md",
+    "name": "ARCHITECTURE.md",
+    "filePath": "docs/ARCHITECTURE.md",
+    "summary": "Describes the rdpmonster-storefront architecture: a single Next.js 15 App Router app built for Cloudflare Workers via OpenNext with custom-worker.ts as the entry, the D1/SQLite OrderRepository persistence and conditional-claim model, the Zeno payment seam, and durable provisioning through the ProvisionWorkflow.",
+    "type": "document"
+  },
+  {
+    "id": "document:docs/BACKUPS.md",
+    "name": "BACKUPS.md",
+    "filePath": "docs/BACKUPS.md",
+    "summary": "Operational runbook for scheduled D1-to-R2 backups and the restore drill, covering what is exported, integrity and verification rules, known limitations, one-time bucket and secret setup, and the recorded drill log.",
+    "type": "document"
+  },
+  {
+    "id": "document:docs/DEPLOYMENT.md",
+    "name": "DEPLOYMENT.md",
+    "filePath": "docs/DEPLOYMENT.md",
+    "summary": "End-to-end GitHub Actions and Cloudflare deployment guide covering prerequisites, GitHub checks and environments, repository variables and secrets, D1 migration handling, the provisioning Workflow, operational alerts, abuse protection, the staged production release flow and rollback.",
+    "type": "document"
+  },
+  {
+    "id": "document:docs/DEVELOPMENT.md",
+    "name": "DEVELOPMENT.md",
+    "filePath": "docs/DEVELOPMENT.md",
+    "summary": "Onboarding guide for local development: pinned Node and npm tooling commands, the runtime-versus-development dependency policy, ESLint/Prettier style rules, contribution workflow and where shared coding context lives.",
+    "type": "document"
+  },
+  {
+    "id": "document:docs/LEGAL.md",
+    "name": "LEGAL.md",
+    "filePath": "docs/LEGAL.md",
+    "summary": "Engineering checklist for the draft legal pages (/terms, /privacy, /refund, /acceptable-use): placeholders to replace in src/lib/legal.ts, policy decisions already reflected, the go-live checklist and the verification hooks across components and email.",
+    "type": "document"
+  },
+  {
+    "id": "document:docs/MONITORING.md",
+    "name": "MONITORING.md",
+    "filePath": "docs/MONITORING.md",
+    "summary": "Documents the built-in operational alerting system: structured operational_alert log lines, optional webhook delivery to Slack/Discord/Telegram, the full event catalogue, backup-freshness monitoring, configuration and the covering tests.",
+    "type": "document"
+  },
+  {
+    "id": "document:docs/PRODUCT.md",
+    "name": "PRODUCT.md",
+    "filePath": "docs/PRODUCT.md",
+    "summary": "Defines the product scope for WHATRDP: purpose and audience, the current implemented behavior (inventory, bearer-link orders, power controls, enabled checkout and fulfilment) and the intended-but-unfinished launch features.",
+    "type": "document"
+  },
+  {
+    "id": "document:docs/REPOSITORY-CLEANUP.md",
+    "name": "REPOSITORY-CLEANUP.md",
+    "filePath": "docs/REPOSITORY-CLEANUP.md",
+    "summary": "Maps the repository cleanup: how storefront/ was flattened to the root, package manifests consolidated, tests split and legacy assets removed, plus the intentional boundaries that were deliberately left unchanged.",
+    "type": "document"
+  },
+  {
+    "id": "document:docs/SECURITY.md",
+    "name": "SECURITY.md",
+    "filePath": "docs/SECURITY.md",
+    "summary": "Documents the security posture and known limitations: the bearer-link access model, credential-email handling, runtime secrets and stored data, GitHub Actions permission scoping and repository-distribution caveats.",
+    "type": "document"
+  },
+  {
+    "id": "document:docs/TEST_PLAN.md",
+    "name": "TEST_PLAN.md",
+    "filePath": "docs/TEST_PLAN.md",
+    "summary": "Test plan describing npm run ci coverage: unit tests, workerd/Miniflare integration tests over real packaged Next routes with native D1, packaging checks and the external boundaries that still require separate manual approval.",
+    "type": "document"
+  },
+  {
+    "id": "document:docs/cloudflare-migration-validation.md",
+    "name": "cloudflare-migration-validation.md",
+    "filePath": "docs/cloudflare-migration-validation.md",
+    "summary": "Records the Cloudflare compatibility validation: the retained hosting and runtime decisions (Next.js 15 plus OpenNext on Workers with native D1) and the current evidence, limits and remaining approval-gated checks.",
+    "type": "document"
+  },
+  {
+    "id": "config:.agents/agent_assets_metadata.toml",
+    "name": "agent_assets_metadata.toml",
+    "filePath": ".agents/agent_assets_metadata.toml",
+    "summary": "Replit agent asset manifest recording two uploaded PNGs — a \"Zeno webhook endpoints\" screenshot and the WhatRDP logo — with their GCS storage URIs, sizes and content hashes as [[outputs]] entries.",
+    "type": "config"
+  },
+  {
+    "id": "config:.github/dependabot.yml",
+    "name": "dependabot.yml",
+    "filePath": ".github/dependabot.yml",
+    "summary": "GitHub Dependabot configuration requesting weekly dependency-update pull requests for the npm ecosystem and for GitHub Actions, capped at five open PRs.",
+    "type": "config"
+  },
+  {
+    "id": "file:.node-version",
+    "name": ".node-version",
+    "filePath": ".node-version",
+    "summary": "Single-line runtime pin declaring Node.js 22.23.4 as the version the Cloudflare/Replit toolchain and build scripts expect.",
+    "type": "file"
+  },
+  {
+    "id": "file:.npmrc",
+    "name": ".npmrc",
+    "filePath": ".npmrc",
+    "summary": "npm configuration that maps canonical registry.npmjs.org lockfile URLs onto the environment's configured registry proxy, with a comment warning against overriding Replit's registry.",
+    "type": "file"
+  },
+  {
+    "id": "file:.prettierignore",
+    "name": ".prettierignore",
+    "filePath": ".prettierignore",
+    "summary": "Prettier exclusion list covering build output, generated artifacts, vendored storefront code, session/log files, and specific generated or baseline files such as next-env.d.ts, migrations/0001_orders.sql and package-lock.json.",
+    "type": "file"
+  },
+  {
+    "id": "file:.replit",
+    "name": ".replit",
+    "filePath": ".replit",
+    "summary": "Replit workspace definition pinning the nodejs-22 module on the stable-25_05 Nix channel, exposing ports 5000/5001, and defining a \"Project\" workflow that launches the \"Cloudflare local preview\" task via `npm run cf:preview`.",
+    "type": "file"
+  },
+  {
+    "id": "file:.replitignore",
+    "name": ".replitignore",
+    "filePath": ".replitignore",
+    "summary": "Replit snapshot/deploy ignore list excluding build output, generated artifacts, vendored storefront code, local state, environment secret files, and SQLite/database/log data.",
+    "type": "file"
+  },
+  {
+    "id": "file:cloudflare-modules.d.ts",
+    "name": "cloudflare-modules.d.ts",
+    "filePath": "cloudflare-modules.d.ts",
+    "summary": "Hand-written ambient declarations for the `cloudflare:workers` runtime module — WorkflowEntrypoint, WorkflowStep, WorkflowEvent and retry/step config — providing the Workflow types the app uses without adding @cloudflare/workers-types as a dependency.",
+    "type": "file"
+  },
+  {
+    "id": "document:commandcode/plans/whatrdp-redesign.md",
+    "name": "whatrdp-redesign.md",
+    "filePath": "commandcode/plans/whatrdp-redesign.md",
+    "summary": "Placeholder design-plan document for the whatRDP storefront redesign; the file is currently empty with no headings or content.",
+    "type": "document"
+  },
+  {
+    "id": "file:eslint.config.mjs",
+    "name": "eslint.config.mjs",
+    "filePath": "eslint.config.mjs",
+    "summary": "Flat ESLint configuration composing @eslint/js recommended, typescript-eslint recommended and eslint-plugin-react-hooks rules, with a broad ignore list and underscore-prefixed exemptions for unused vars.",
+    "type": "file"
+  },
+  {
+    "id": "file:next-env.d.ts",
+    "name": "next-env.d.ts",
+    "filePath": "next-env.d.ts",
+    "summary": "Next.js-generated ambient reference file pulling in the Next and image-type globals plus the generated route types; explicitly marked as not to be edited by hand.",
+    "type": "file"
+  },
+  {
+    "id": "file:next.config.ts",
+    "name": "next.config.ts",
+    "filePath": "next.config.ts",
+    "summary": "Next.js configuration enabling React strict mode, disabling the powered-by header, capping server-action bodies at 1 MB, swapping @/lib/database for the Cloudflare implementation during Cloudflare builds, and forcing no-store/noindex headers on order routes.",
+    "type": "file"
+  },
+  {
+    "id": "file:open-next.config.ts",
+    "name": "open-next.config.ts",
+    "filePath": "open-next.config.ts",
+    "summary": "OpenNext Cloudflare adapter configuration created via defineCloudflareConfig and left at defaults because all current routes are dynamic and no R2 incremental-cache binding is required.",
+    "type": "file"
+  },
+  {
+    "id": "file:scripts/check-release.ts",
+    "name": "check-release.ts",
+    "filePath": "scripts/check-release.ts",
+    "summary": "Release gate run after bundling: verifies the Cloudflare release directory contains the custom worker entry point, still exports the provisioning Workflow, and is free of SQL fixtures, native SQLite and removed payment-gateway references.",
+    "type": "file"
+  },
+  {
+    "id": "file:scripts/check-remote-migrations.ts",
+    "name": "check-remote-migrations.ts",
+    "filePath": "scripts/check-remote-migrations.ts",
+    "summary": "Post-approval, read-only readiness check that compares local SQL migrations with the remote D1 d1_migrations ledger and fails the deployment if any approved migration is missing; it never applies migrations itself.",
+    "type": "file"
+  },
+  {
+    "id": "file:scripts/normalize-lockfile.mjs",
+    "name": "normalize-lockfile.mjs",
+    "filePath": "scripts/normalize-lockfile.mjs",
+    "summary": "Post-install housekeeping script that rewrites package-lock.json `resolved` URLs from the internal package-firewall host back to the public npm registry while leaving integrity hashes and registry selection untouched.",
+    "type": "file"
+  },
+  {
+    "id": "file:src/app/globals.css",
+    "name": "globals.css",
+    "filePath": "src/app/globals.css",
+    "summary": "Hand-authored global stylesheet that implements the rdpmonster storefront design system: an OKLCH custom-property palette plus section styles for header, buttons, hero, terminal proof, catalogue, steps, spec sheet, FAQ, CTA, footer, catalogue error state, order console and legal pages.",
+    "type": "file"
+  },
+  {
+    "id": "file:tests/fixtures/worker-fixture.mjs",
+    "name": "worker-fixture.mjs",
+    "filePath": "tests/fixtures/worker-fixture.mjs",
+    "summary": "Test-only Worker wrapper around the built .open-next worker that adds a /__fixture/sql route for executing arbitrary prepared D1 statements; never referenced by the published wrangler config.",
+    "type": "file"
+  },
+  {
+    "id": "config:tests/fixtures/wrangler.jsonc",
+    "name": "wrangler.jsonc",
+    "filePath": "tests/fixtures/wrangler.jsonc",
+    "summary": "Disposable Wrangler configuration for tests: points `main` at worker-fixture.mjs, binds the built .open-next/assets directory and a throwaway D1 database named disposable-fixture with nodejs_compat flags.",
+    "type": "config"
+  }
+]

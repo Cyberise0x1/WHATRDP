@@ -1,0 +1,1347 @@
+{
+  "name": "rdpmonster-storefront",
+  "description": "A single Next.js/TypeScript application for reselling provider-managed remote servers (RDP), deployed to Cloudflare Workers via OpenNext with D1 for production storage and a Zeno payment gateway for USD checkout and durable fulfilment. Note: this project has over 100 source files; consider scoping analysis to a subdirectory for faster results.",
+  "languages": [
+    "css",
+    "javascript",
+    "json",
+    "jsonc",
+    "markdown",
+    "sql",
+    "toml",
+    "typescript",
+    "yaml"
+  ],
+  "frameworks": [
+    "Next.js",
+    "React",
+    "Cloudflare Workers",
+    "OpenNext",
+    "GSAP",
+    "GitHub Actions"
+  ],
+  "files": [
+    {
+      "path": ".agents/agent_assets_metadata.toml",
+      "language": "toml",
+      "sizeLines": 30,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".agents/memory/MEMORY.md",
+      "language": "markdown",
+      "sizeLines": 2,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/memory/decisions.md",
+      "language": "markdown",
+      "sizeLines": 563,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/memory/reseller-launch-scope.md",
+      "language": "markdown",
+      "sizeLines": 20,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".env.example",
+      "language": "config",
+      "sizeLines": 43,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "language": "yaml",
+      "sizeLines": 11,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".github/workflows/backup-d1.yml",
+      "language": "yaml",
+      "sizeLines": 42,
+      "fileCategory": "infra"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "language": "yaml",
+      "sizeLines": 39,
+      "fileCategory": "infra"
+    },
+    {
+      "path": ".github/workflows/deploy-production.yml",
+      "language": "yaml",
+      "sizeLines": 56,
+      "fileCategory": "infra"
+    },
+    {
+      "path": ".github/workflows/deploy-staging.yml",
+      "language": "yaml",
+      "sizeLines": 53,
+      "fileCategory": "infra"
+    },
+    {
+      "path": ".node-version",
+      "language": "unknown",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": ".npmrc",
+      "language": "unknown",
+      "sizeLines": 4,
+      "fileCategory": "code"
+    },
+    {
+      "path": ".prettierignore",
+      "language": "unknown",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": ".prettierrc.json",
+      "language": "json",
+      "sizeLines": 4,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".replit",
+      "language": "unknown",
+      "sizeLines": 37,
+      "fileCategory": "code"
+    },
+    {
+      "path": ".replitignore",
+      "language": "unknown",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "AGENTS.md",
+      "language": "markdown",
+      "sizeLines": 46,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "sizeLines": 95,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "cloudflare-env.d.ts",
+      "language": "typescript",
+      "sizeLines": 50,
+      "fileCategory": "code"
+    },
+    {
+      "path": "cloudflare-modules.d.ts",
+      "language": "typescript",
+      "sizeLines": 39,
+      "fileCategory": "code"
+    },
+    {
+      "path": "commandcode/plans/whatrdp-redesign.md",
+      "language": "markdown",
+      "sizeLines": 0,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "custom-worker.ts",
+      "language": "typescript",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "language": "markdown",
+      "sizeLines": 95,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/BACKUPS.md",
+      "language": "markdown",
+      "sizeLines": 172,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/DEPLOYMENT.md",
+      "language": "markdown",
+      "sizeLines": 283,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/DEVELOPMENT.md",
+      "language": "markdown",
+      "sizeLines": 45,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/LEGAL.md",
+      "language": "markdown",
+      "sizeLines": 85,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/MONITORING.md",
+      "language": "markdown",
+      "sizeLines": 148,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/PRODUCT.md",
+      "language": "markdown",
+      "sizeLines": 61,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/REPOSITORY-CLEANUP.md",
+      "language": "markdown",
+      "sizeLines": 26,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "language": "markdown",
+      "sizeLines": 83,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/TEST_PLAN.md",
+      "language": "markdown",
+      "sizeLines": 50,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/cloudflare-migration-validation.md",
+      "language": "markdown",
+      "sizeLines": 38,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "language": "javascript",
+      "sizeLines": 37,
+      "fileCategory": "code"
+    },
+    {
+      "path": "migrations/0001_orders.sql",
+      "language": "sql",
+      "sizeLines": 21,
+      "fileCategory": "data"
+    },
+    {
+      "path": "migrations/0002_payment_reference.sql",
+      "language": "sql",
+      "sizeLines": 6,
+      "fileCategory": "data"
+    },
+    {
+      "path": "migrations/0003_charge_currency.sql",
+      "language": "sql",
+      "sizeLines": 10,
+      "fileCategory": "data"
+    },
+    {
+      "path": "migrations/0004_webhook_events.sql",
+      "language": "sql",
+      "sizeLines": 8,
+      "fileCategory": "data"
+    },
+    {
+      "path": "migrations/0005_backup_heartbeat.sql",
+      "language": "sql",
+      "sizeLines": 17,
+      "fileCategory": "data"
+    },
+    {
+      "path": "migrations/0006_credentials_email.sql",
+      "language": "sql",
+      "sizeLines": 6,
+      "fileCategory": "data"
+    },
+    {
+      "path": "migrations/0007_power_control.sql",
+      "language": "sql",
+      "sizeLines": 17,
+      "fileCategory": "data"
+    },
+    {
+      "path": "next-env.d.ts",
+      "language": "typescript",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "next.config.ts",
+      "language": "typescript",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "open-next.config.ts",
+      "language": "typescript",
+      "sizeLines": 4,
+      "fileCategory": "code"
+    },
+    {
+      "path": "package.json",
+      "language": "json",
+      "sizeLines": 57,
+      "fileCategory": "config"
+    },
+    {
+      "path": "scripts/backup-cli.ts",
+      "language": "typescript",
+      "sizeLines": 106,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/check-release.ts",
+      "language": "typescript",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/check-remote-migrations.ts",
+      "language": "typescript",
+      "sizeLines": 37,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/export-orders-cli.ts",
+      "language": "typescript",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/export-orders.ts",
+      "language": "typescript",
+      "sizeLines": 99,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/lib/backup.ts",
+      "language": "typescript",
+      "sizeLines": 439,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/lib/deployment.ts",
+      "language": "typescript",
+      "sizeLines": 131,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/lib/production-policy.ts",
+      "language": "typescript",
+      "sizeLines": 44,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/normalize-lockfile.mjs",
+      "language": "javascript",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/prepare-deployment.ts",
+      "language": "typescript",
+      "sizeLines": 24,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/verify-production-policy.ts",
+      "language": "typescript",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(legal)/acceptable-use/page.tsx",
+      "language": "typescript",
+      "sizeLines": 92,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(legal)/layout.tsx",
+      "language": "typescript",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(legal)/privacy/page.tsx",
+      "language": "typescript",
+      "sizeLines": 177,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(legal)/refund/page.tsx",
+      "language": "typescript",
+      "sizeLines": 122,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(legal)/terms/page.tsx",
+      "language": "typescript",
+      "sizeLines": 136,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/anonymous-vps/page.tsx",
+      "language": "typescript",
+      "sizeLines": 83,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/api/catalog/route.ts",
+      "language": "typescript",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/api/checkout/route.ts",
+      "language": "typescript",
+      "sizeLines": 88,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/api/orders/[token]/actions/route.ts",
+      "language": "typescript",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/api/orders/[token]/route.ts",
+      "language": "typescript",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/api/webhooks/rdpmonster/route.ts",
+      "language": "typescript",
+      "sizeLines": 103,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/api/webhooks/zenobank/route.ts",
+      "language": "typescript",
+      "sizeLines": 147,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/globals.css",
+      "language": "css",
+      "sizeLines": 2017,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "language": "typescript",
+      "sizeLines": 41,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/order/[token]/page.tsx",
+      "language": "typescript",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "language": "typescript",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/CatalogueSection.tsx",
+      "language": "typescript",
+      "sizeLines": 58,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/Emblem.tsx",
+      "language": "typescript",
+      "sizeLines": 41,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/Faq.tsx",
+      "language": "typescript",
+      "sizeLines": 72,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/FinalCta.tsx",
+      "language": "typescript",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/Hero.tsx",
+      "language": "typescript",
+      "sizeLines": 88,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/HowItWorks.tsx",
+      "language": "typescript",
+      "sizeLines": 56,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/LegalContact.tsx",
+      "language": "typescript",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/OrderConsole.tsx",
+      "language": "typescript",
+      "sizeLines": 385,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/PlansConsole.tsx",
+      "language": "typescript",
+      "sizeLines": 353,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/PrivacySection.tsx",
+      "language": "typescript",
+      "sizeLines": 58,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/Reveal.tsx",
+      "language": "typescript",
+      "sizeLines": 41,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/SiteFooter.tsx",
+      "language": "typescript",
+      "sizeLines": 61,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/SiteHeader.tsx",
+      "language": "typescript",
+      "sizeLines": 61,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/SpecSheet.tsx",
+      "language": "typescript",
+      "sizeLines": 74,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/TerminalCard.tsx",
+      "language": "typescript",
+      "sizeLines": 120,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/faq-items.tsx",
+      "language": "typescript",
+      "sizeLines": 122,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/abuse.ts",
+      "language": "typescript",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/alerts.ts",
+      "language": "typescript",
+      "sizeLines": 221,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/backup-freshness.ts",
+      "language": "typescript",
+      "sizeLines": 98,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/catalog-labels.ts",
+      "language": "typescript",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/catalog.ts",
+      "language": "typescript",
+      "sizeLines": 54,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/checkout-config.ts",
+      "language": "typescript",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/checkout-policy.ts",
+      "language": "typescript",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/checkout.ts",
+      "language": "typescript",
+      "sizeLines": 250,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/crypto.ts",
+      "language": "typescript",
+      "sizeLines": 31,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/database.cloudflare.ts",
+      "language": "typescript",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/database.ts",
+      "language": "typescript",
+      "sizeLines": 59,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/email.ts",
+      "language": "typescript",
+      "sizeLines": 181,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/legal.ts",
+      "language": "typescript",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/order-actions.ts",
+      "language": "typescript",
+      "sizeLines": 133,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/order-status.ts",
+      "language": "typescript",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/orders.ts",
+      "language": "typescript",
+      "sizeLines": 121,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/payments.ts",
+      "language": "typescript",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/power-actions.ts",
+      "language": "typescript",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/pricing.ts",
+      "language": "typescript",
+      "sizeLines": 48,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/provision-flow.ts",
+      "language": "typescript",
+      "sizeLines": 172,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/provisioning.ts",
+      "language": "typescript",
+      "sizeLines": 83,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/rdpmonster.ts",
+      "language": "typescript",
+      "sizeLines": 391,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/reconcile.ts",
+      "language": "typescript",
+      "sizeLines": 193,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/signature.ts",
+      "language": "typescript",
+      "sizeLines": 46,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/storage/repository.ts",
+      "language": "typescript",
+      "sizeLines": 254,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/storage/schema.ts",
+      "language": "typescript",
+      "sizeLines": 60,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/storage/types.ts",
+      "language": "typescript",
+      "sizeLines": 48,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/store.ts",
+      "language": "typescript",
+      "sizeLines": 50,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/supplier-events.ts",
+      "language": "typescript",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/turnstile.ts",
+      "language": "typescript",
+      "sizeLines": 35,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/workflow-dispatch.ts",
+      "language": "typescript",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/zenobank.ts",
+      "language": "typescript",
+      "sizeLines": 163,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/workflows/provision.ts",
+      "language": "typescript",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/fixtures/worker-fixture.mjs",
+      "language": "javascript",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/fixtures/wrangler.jsonc",
+      "language": "jsonc",
+      "sizeLines": 15,
+      "fileCategory": "config"
+    },
+    {
+      "path": "tests/integration/cloudflare.test.ts",
+      "language": "typescript",
+      "sizeLines": 792,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/abuse.test.ts",
+      "language": "typescript",
+      "sizeLines": 36,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/alerts.test.ts",
+      "language": "typescript",
+      "sizeLines": 196,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/api-retries.test.ts",
+      "language": "typescript",
+      "sizeLines": 155,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/backup-freshness.test.ts",
+      "language": "typescript",
+      "sizeLines": 108,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/backup.test.ts",
+      "language": "typescript",
+      "sizeLines": 376,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/catalog-labels.test.ts",
+      "language": "typescript",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/checkout-policy.test.ts",
+      "language": "typescript",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/checkout.test.ts",
+      "language": "typescript",
+      "sizeLines": 418,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/deployment.test.ts",
+      "language": "typescript",
+      "sizeLines": 238,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/email.test.ts",
+      "language": "typescript",
+      "sizeLines": 240,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/legacy-storage.test.ts",
+      "language": "typescript",
+      "sizeLines": 58,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/monitoring-wiring.test.ts",
+      "language": "typescript",
+      "sizeLines": 143,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/node-driver.test.ts",
+      "language": "typescript",
+      "sizeLines": 112,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/power-actions.test.ts",
+      "language": "typescript",
+      "sizeLines": 324,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/production-policy.test.ts",
+      "language": "typescript",
+      "sizeLines": 65,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/provision-workflow.test.ts",
+      "language": "typescript",
+      "sizeLines": 314,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/reconcile.test.ts",
+      "language": "typescript",
+      "sizeLines": 253,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/signature.test.ts",
+      "language": "typescript",
+      "sizeLines": 58,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/supplier-events.test.ts",
+      "language": "typescript",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/turnstile.test.ts",
+      "language": "typescript",
+      "sizeLines": 63,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/zenobank.test.ts",
+      "language": "typescript",
+      "sizeLines": 100,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tsconfig.json",
+      "language": "json",
+      "sizeLines": 29,
+      "fileCategory": "config"
+    },
+    {
+      "path": "wrangler.jsonc",
+      "language": "jsonc",
+      "sizeLines": 41,
+      "fileCategory": "config"
+    }
+  ],
+  "totalFiles": 147,
+  "filteredByIgnore": 0,
+  "estimatedComplexity": "moderate",
+  "importMap": {
+    ".agents/agent_assets_metadata.toml": [],
+    ".agents/memory/MEMORY.md": [],
+    ".agents/memory/decisions.md": [],
+    ".agents/memory/reseller-launch-scope.md": [],
+    ".env.example": [],
+    ".github/dependabot.yml": [],
+    ".github/workflows/backup-d1.yml": [],
+    ".github/workflows/ci.yml": [],
+    ".github/workflows/deploy-production.yml": [],
+    ".github/workflows/deploy-staging.yml": [],
+    ".node-version": [],
+    ".npmrc": [],
+    ".prettierignore": [],
+    ".prettierrc.json": [],
+    ".replit": [],
+    ".replitignore": [],
+    "AGENTS.md": [],
+    "README.md": [],
+    "cloudflare-env.d.ts": [
+      "src/lib/storage/types.ts"
+    ],
+    "cloudflare-modules.d.ts": [],
+    "commandcode/plans/whatrdp-redesign.md": [],
+    "custom-worker.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/backup-freshness.ts",
+      "src/lib/reconcile.ts"
+    ],
+    "docs/ARCHITECTURE.md": [],
+    "docs/BACKUPS.md": [],
+    "docs/DEPLOYMENT.md": [],
+    "docs/DEVELOPMENT.md": [],
+    "docs/LEGAL.md": [],
+    "docs/MONITORING.md": [],
+    "docs/PRODUCT.md": [],
+    "docs/REPOSITORY-CLEANUP.md": [],
+    "docs/SECURITY.md": [],
+    "docs/TEST_PLAN.md": [],
+    "docs/cloudflare-migration-validation.md": [],
+    "eslint.config.mjs": [],
+    "migrations/0001_orders.sql": [],
+    "migrations/0002_payment_reference.sql": [],
+    "migrations/0003_charge_currency.sql": [],
+    "migrations/0004_webhook_events.sql": [],
+    "migrations/0005_backup_heartbeat.sql": [],
+    "migrations/0006_credentials_email.sql": [],
+    "migrations/0007_power_control.sql": [],
+    "next-env.d.ts": [],
+    "next.config.ts": [],
+    "open-next.config.ts": [],
+    "package.json": [],
+    "scripts/backup-cli.ts": [
+      "scripts/lib/backup.ts"
+    ],
+    "scripts/check-release.ts": [],
+    "scripts/check-remote-migrations.ts": [],
+    "scripts/export-orders-cli.ts": [
+      "scripts/export-orders.ts"
+    ],
+    "scripts/export-orders.ts": [],
+    "scripts/lib/backup.ts": [],
+    "scripts/lib/deployment.ts": [],
+    "scripts/lib/production-policy.ts": [
+      "scripts/lib/deployment.ts"
+    ],
+    "scripts/normalize-lockfile.mjs": [],
+    "scripts/prepare-deployment.ts": [
+      "scripts/lib/deployment.ts"
+    ],
+    "scripts/verify-production-policy.ts": [
+      "scripts/lib/production-policy.ts"
+    ],
+    "src/app/(legal)/acceptable-use/page.tsx": [
+      "src/components/Emblem.tsx",
+      "src/components/LegalContact.tsx"
+    ],
+    "src/app/(legal)/layout.tsx": [
+      "src/components/LegalContact.tsx",
+      "src/lib/legal.ts"
+    ],
+    "src/app/(legal)/privacy/page.tsx": [
+      "src/components/Emblem.tsx",
+      "src/components/LegalContact.tsx",
+      "src/lib/legal.ts"
+    ],
+    "src/app/(legal)/refund/page.tsx": [
+      "src/components/Emblem.tsx",
+      "src/components/LegalContact.tsx"
+    ],
+    "src/app/(legal)/terms/page.tsx": [
+      "src/components/Emblem.tsx",
+      "src/components/LegalContact.tsx",
+      "src/lib/legal.ts"
+    ],
+    "src/app/anonymous-vps/page.tsx": [
+      "src/components/CatalogueSection.tsx",
+      "src/components/Faq.tsx",
+      "src/components/FinalCta.tsx",
+      "src/components/Hero.tsx",
+      "src/components/HowItWorks.tsx",
+      "src/components/PrivacySection.tsx",
+      "src/lib/catalog.ts",
+      "src/lib/checkout-policy.ts"
+    ],
+    "src/app/api/catalog/route.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/catalog.ts",
+      "src/lib/rdpmonster.ts"
+    ],
+    "src/app/api/checkout/route.ts": [
+      "src/lib/abuse.ts",
+      "src/lib/alerts.ts",
+      "src/lib/checkout-config.ts",
+      "src/lib/checkout-policy.ts",
+      "src/lib/checkout.ts"
+    ],
+    "src/app/api/orders/[token]/actions/route.ts": [
+      "src/lib/order-actions.ts",
+      "src/lib/orders.ts"
+    ],
+    "src/app/api/orders/[token]/route.ts": [
+      "src/lib/orders.ts",
+      "src/lib/store.ts"
+    ],
+    "src/app/api/webhooks/rdpmonster/route.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/orders.ts",
+      "src/lib/signature.ts",
+      "src/lib/store.ts",
+      "src/lib/supplier-events.ts"
+    ],
+    "src/app/api/webhooks/zenobank/route.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/payments.ts",
+      "src/lib/store.ts",
+      "src/lib/workflow-dispatch.ts",
+      "src/lib/zenobank.ts"
+    ],
+    "src/app/globals.css": [],
+    "src/app/layout.tsx": [
+      "src/app/globals.css",
+      "src/components/SiteFooter.tsx",
+      "src/components/SiteHeader.tsx",
+      "src/lib/checkout-policy.ts"
+    ],
+    "src/app/order/[token]/page.tsx": [
+      "src/components/OrderConsole.tsx"
+    ],
+    "src/app/page.tsx": [
+      "src/components/CatalogueSection.tsx",
+      "src/components/Faq.tsx",
+      "src/components/FinalCta.tsx",
+      "src/components/Hero.tsx",
+      "src/components/HowItWorks.tsx",
+      "src/components/PrivacySection.tsx",
+      "src/components/SpecSheet.tsx",
+      "src/lib/catalog.ts",
+      "src/lib/checkout-policy.ts"
+    ],
+    "src/components/CatalogueSection.tsx": [
+      "src/components/Emblem.tsx",
+      "src/components/PlansConsole.tsx",
+      "src/components/Reveal.tsx",
+      "src/lib/catalog.ts"
+    ],
+    "src/components/Emblem.tsx": [],
+    "src/components/Faq.tsx": [
+      "src/components/Emblem.tsx",
+      "src/components/faq-items.tsx"
+    ],
+    "src/components/FinalCta.tsx": [],
+    "src/components/Hero.tsx": [
+      "src/components/TerminalCard.tsx",
+      "src/lib/catalog-labels.ts",
+      "src/lib/catalog.ts",
+      "src/lib/pricing.ts"
+    ],
+    "src/components/HowItWorks.tsx": [
+      "src/components/Emblem.tsx"
+    ],
+    "src/components/LegalContact.tsx": [
+      "src/lib/legal.ts"
+    ],
+    "src/components/OrderConsole.tsx": [
+      "src/components/Emblem.tsx",
+      "src/lib/legal.ts",
+      "src/lib/power-actions.ts",
+      "src/lib/pricing.ts"
+    ],
+    "src/components/PlansConsole.tsx": [
+      "src/lib/catalog-labels.ts",
+      "src/lib/catalog.ts",
+      "src/lib/checkout-config.ts",
+      "src/lib/legal.ts",
+      "src/lib/pricing.ts",
+      "src/lib/rdpmonster.ts"
+    ],
+    "src/components/PrivacySection.tsx": [
+      "src/components/Emblem.tsx"
+    ],
+    "src/components/Reveal.tsx": [],
+    "src/components/SiteFooter.tsx": [
+      "src/components/Emblem.tsx",
+      "src/lib/legal.ts"
+    ],
+    "src/components/SiteHeader.tsx": [
+      "src/components/Emblem.tsx"
+    ],
+    "src/components/SpecSheet.tsx": [
+      "src/components/Emblem.tsx"
+    ],
+    "src/components/TerminalCard.tsx": [
+      "src/components/Emblem.tsx"
+    ],
+    "src/components/faq-items.tsx": [],
+    "src/lib/abuse.ts": [],
+    "src/lib/alerts.ts": [],
+    "src/lib/backup-freshness.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/storage/types.ts"
+    ],
+    "src/lib/catalog-labels.ts": [],
+    "src/lib/catalog.ts": [
+      "src/lib/pricing.ts",
+      "src/lib/rdpmonster.ts"
+    ],
+    "src/lib/checkout-config.ts": [],
+    "src/lib/checkout-policy.ts": [
+      "src/lib/checkout-config.ts"
+    ],
+    "src/lib/checkout.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/catalog.ts",
+      "src/lib/pricing.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/store.ts",
+      "src/lib/turnstile.ts",
+      "src/lib/zenobank.ts"
+    ],
+    "src/lib/crypto.ts": [],
+    "src/lib/database.cloudflare.ts": [
+      "src/lib/storage/types.ts"
+    ],
+    "src/lib/database.ts": [
+      "src/lib/storage/schema.ts",
+      "src/lib/storage/types.ts"
+    ],
+    "src/lib/email.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/crypto.ts",
+      "src/lib/storage/repository.ts",
+      "src/lib/storage/types.ts"
+    ],
+    "src/lib/legal.ts": [],
+    "src/lib/order-actions.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/orders.ts",
+      "src/lib/power-actions.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/storage/types.ts",
+      "src/lib/store.ts"
+    ],
+    "src/lib/order-status.ts": [
+      "src/lib/storage/types.ts"
+    ],
+    "src/lib/orders.ts": [
+      "src/lib/crypto.ts",
+      "src/lib/order-status.ts",
+      "src/lib/power-actions.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/store.ts"
+    ],
+    "src/lib/payments.ts": [
+      "src/lib/storage/repository.ts"
+    ],
+    "src/lib/power-actions.ts": [],
+    "src/lib/pricing.ts": [],
+    "src/lib/provision-flow.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/email.ts",
+      "src/lib/order-status.ts",
+      "src/lib/provisioning.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/storage/repository.ts",
+      "src/lib/storage/types.ts"
+    ],
+    "src/lib/provisioning.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/storage/repository.ts"
+    ],
+    "src/lib/rdpmonster.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/power-actions.ts"
+    ],
+    "src/lib/reconcile.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/crypto.ts",
+      "src/lib/email.ts",
+      "src/lib/order-status.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/storage/repository.ts",
+      "src/lib/storage/types.ts"
+    ],
+    "src/lib/signature.ts": [],
+    "src/lib/storage/repository.ts": [
+      "src/lib/storage/types.ts"
+    ],
+    "src/lib/storage/schema.ts": [],
+    "src/lib/storage/types.ts": [],
+    "src/lib/store.ts": [
+      "src/lib/database.ts",
+      "src/lib/storage/repository.ts"
+    ],
+    "src/lib/supplier-events.ts": [],
+    "src/lib/turnstile.ts": [],
+    "src/lib/workflow-dispatch.ts": [],
+    "src/lib/zenobank.ts": [
+      "src/lib/alerts.ts"
+    ],
+    "src/workflows/provision.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/crypto.ts",
+      "src/lib/provision-flow.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/storage/repository.ts",
+      "src/lib/storage/types.ts"
+    ],
+    "tests/fixtures/worker-fixture.mjs": [],
+    "tests/fixtures/wrangler.jsonc": [],
+    "tests/integration/cloudflare.test.ts": [
+      "scripts/export-orders.ts",
+      "src/lib/crypto.ts",
+      "src/lib/payments.ts",
+      "src/lib/provisioning.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/storage/repository.ts",
+      "src/lib/storage/schema.ts",
+      "src/lib/storage/types.ts"
+    ],
+    "tests/unit/abuse.test.ts": [
+      "src/lib/abuse.ts"
+    ],
+    "tests/unit/alerts.test.ts": [
+      "src/lib/alerts.ts"
+    ],
+    "tests/unit/api-retries.test.ts": [
+      "src/lib/rdpmonster.ts"
+    ],
+    "tests/unit/backup-freshness.test.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/backup-freshness.ts",
+      "src/lib/storage/types.ts"
+    ],
+    "tests/unit/backup.test.ts": [
+      "scripts/lib/backup.ts"
+    ],
+    "tests/unit/catalog-labels.test.ts": [
+      "src/lib/catalog-labels.ts"
+    ],
+    "tests/unit/checkout-policy.test.ts": [
+      "src/lib/checkout-config.ts",
+      "src/lib/checkout-policy.ts"
+    ],
+    "tests/unit/checkout.test.ts": [
+      "src/lib/checkout.ts",
+      "src/lib/database.ts",
+      "src/lib/storage/repository.ts"
+    ],
+    "tests/unit/deployment.test.ts": [
+      "scripts/lib/deployment.ts"
+    ],
+    "tests/unit/email.test.ts": [
+      "src/lib/crypto.ts",
+      "src/lib/database.ts",
+      "src/lib/email.ts",
+      "src/lib/storage/repository.ts",
+      "src/lib/storage/types.ts"
+    ],
+    "tests/unit/legacy-storage.test.ts": [
+      "scripts/export-orders.ts",
+      "src/lib/database.ts"
+    ],
+    "tests/unit/monitoring-wiring.test.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/provisioning.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/storage/types.ts"
+    ],
+    "tests/unit/node-driver.test.ts": [
+      "src/lib/database.ts",
+      "src/lib/storage/repository.ts"
+    ],
+    "tests/unit/power-actions.test.ts": [
+      "src/lib/alerts.ts",
+      "src/lib/crypto.ts",
+      "src/lib/database.ts",
+      "src/lib/order-actions.ts",
+      "src/lib/orders.ts",
+      "src/lib/power-actions.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/storage/repository.ts"
+    ],
+    "tests/unit/production-policy.test.ts": [
+      "scripts/lib/production-policy.ts"
+    ],
+    "tests/unit/provision-workflow.test.ts": [
+      "src/lib/crypto.ts",
+      "src/lib/database.ts",
+      "src/lib/provision-flow.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/storage/repository.ts"
+    ],
+    "tests/unit/reconcile.test.ts": [
+      "src/lib/crypto.ts",
+      "src/lib/database.ts",
+      "src/lib/rdpmonster.ts",
+      "src/lib/reconcile.ts",
+      "src/lib/storage/repository.ts",
+      "src/lib/storage/types.ts"
+    ],
+    "tests/unit/signature.test.ts": [
+      "src/lib/signature.ts"
+    ],
+    "tests/unit/supplier-events.test.ts": [
+      "src/lib/supplier-events.ts"
+    ],
+    "tests/unit/turnstile.test.ts": [
+      "src/lib/turnstile.ts"
+    ],
+    "tests/unit/zenobank.test.ts": [
+      "src/lib/zenobank.ts"
+    ],
+    "tsconfig.json": [],
+    "wrangler.jsonc": []
+  }
+}

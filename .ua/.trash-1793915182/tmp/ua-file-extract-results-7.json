@@ -1,0 +1,940 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 3,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 3,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 3,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "scripts/backup-cli.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 106,
+      "nonEmptyLines": 96,
+      "functions": [
+        {
+          "name": "parseFlags",
+          "startLine": 14,
+          "endLine": 27,
+          "params": [
+            "args"
+          ]
+        },
+        {
+          "name": "required",
+          "startLine": 29,
+          "endLine": 33,
+          "params": [
+            "flags",
+            "name"
+          ]
+        },
+        {
+          "name": "environment",
+          "startLine": 35,
+          "endLine": 41,
+          "params": [
+            "flags"
+          ]
+        },
+        {
+          "name": "wrangler",
+          "startLine": 43,
+          "endLine": 54,
+          "params": [
+            "args"
+          ]
+        },
+        {
+          "name": "run",
+          "startLine": 56,
+          "endLine": 76,
+          "params": []
+        },
+        {
+          "name": "verify",
+          "startLine": 78,
+          "endLine": 94,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "parseFlags",
+          "callee": "arg.startsWith",
+          "lineNumber": 18
+        },
+        {
+          "caller": "parseFlags",
+          "callee": "value.startsWith",
+          "lineNumber": 20
+        },
+        {
+          "caller": "parseFlags",
+          "callee": "flags.set",
+          "lineNumber": 23
+        },
+        {
+          "caller": "parseFlags",
+          "callee": "arg.slice",
+          "lineNumber": 23
+        },
+        {
+          "caller": "required",
+          "callee": "flags.get(name)?.trim",
+          "lineNumber": 30
+        },
+        {
+          "caller": "required",
+          "callee": "flags.get",
+          "lineNumber": 30
+        },
+        {
+          "caller": "environment",
+          "callee": "required",
+          "lineNumber": 36
+        },
+        {
+          "caller": "wrangler",
+          "callee": "spawnSync",
+          "lineNumber": 44
+        },
+        {
+          "caller": "run",
+          "callee": "parseFlags",
+          "lineNumber": 57
+        },
+        {
+          "caller": "run",
+          "callee": "process.argv.slice",
+          "lineNumber": 57
+        },
+        {
+          "caller": "run",
+          "callee": "environment",
+          "lineNumber": 58
+        },
+        {
+          "caller": "run",
+          "callee": "required",
+          "lineNumber": 59
+        },
+        {
+          "caller": "run",
+          "callee": "required",
+          "lineNumber": 60
+        },
+        {
+          "caller": "run",
+          "callee": "mkdtemp",
+          "lineNumber": 61
+        },
+        {
+          "caller": "run",
+          "callee": "join",
+          "lineNumber": 61
+        },
+        {
+          "caller": "run",
+          "callee": "tmpdir",
+          "lineNumber": 61
+        },
+        {
+          "caller": "run",
+          "callee": "orchestrateBackup",
+          "lineNumber": 64
+        },
+        {
+          "caller": "run",
+          "callee": "console.log",
+          "lineNumber": 68
+        },
+        {
+          "caller": "run",
+          "callee": "console.log",
+          "lineNumber": 69
+        },
+        {
+          "caller": "run",
+          "callee": "console.log",
+          "lineNumber": 70
+        },
+        {
+          "caller": "run",
+          "callee": "console.log",
+          "lineNumber": 71
+        },
+        {
+          "caller": "run",
+          "callee": "JSON.stringify",
+          "lineNumber": 71
+        },
+        {
+          "caller": "run",
+          "callee": "console.log",
+          "lineNumber": 72
+        },
+        {
+          "caller": "run",
+          "callee": "rm",
+          "lineNumber": 74
+        },
+        {
+          "caller": "verify",
+          "callee": "parseFlags",
+          "lineNumber": 79
+        },
+        {
+          "caller": "verify",
+          "callee": "process.argv.slice",
+          "lineNumber": 79
+        },
+        {
+          "caller": "verify",
+          "callee": "required",
+          "lineNumber": 80
+        },
+        {
+          "caller": "verify",
+          "callee": "required",
+          "lineNumber": 81
+        },
+        {
+          "caller": "verify",
+          "callee": "parseManifest",
+          "lineNumber": 82
+        },
+        {
+          "caller": "verify",
+          "callee": "readFile",
+          "lineNumber": 82
+        },
+        {
+          "caller": "verify",
+          "callee": "flags.get",
+          "lineNumber": 84
+        },
+        {
+          "caller": "verify",
+          "callee": "parseCounts",
+          "lineNumber": 85
+        },
+        {
+          "caller": "verify",
+          "callee": "readFile",
+          "lineNumber": 85
+        },
+        {
+          "caller": "verify",
+          "callee": "verifyBackup",
+          "lineNumber": 86
+        },
+        {
+          "caller": "verify",
+          "callee": "console.log",
+          "lineNumber": 88
+        },
+        {
+          "caller": "verify",
+          "callee": "console.log",
+          "lineNumber": 89
+        },
+        {
+          "caller": "verify",
+          "callee": "result.tables.join",
+          "lineNumber": 89
+        },
+        {
+          "caller": "verify",
+          "callee": "console.log",
+          "lineNumber": 91
+        },
+        {
+          "caller": "verify",
+          "callee": "JSON.stringify",
+          "lineNumber": 91
+        },
+        {
+          "caller": "verify",
+          "callee": "console.log",
+          "lineNumber": 93
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/lib/backup.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 439,
+      "nonEmptyLines": 391,
+      "functions": [
+        {
+          "name": "backupKeys",
+          "startLine": 54,
+          "endLine": 61,
+          "params": [
+            "environment",
+            "at"
+          ]
+        },
+        {
+          "name": "sqlString",
+          "startLine": 63,
+          "endLine": 65,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "heartbeatSql",
+          "startLine": 71,
+          "endLine": 82,
+          "params": [
+            "input"
+          ]
+        },
+        {
+          "name": "parseCounts",
+          "startLine": 84,
+          "endLine": 114,
+          "params": [
+            "stdout"
+          ]
+        },
+        {
+          "name": "inspectBackupFile",
+          "startLine": 126,
+          "endLine": 165,
+          "params": [
+            "path"
+          ]
+        },
+        {
+          "name": "buildManifest",
+          "startLine": 167,
+          "endLine": 186,
+          "params": [
+            "input"
+          ]
+        },
+        {
+          "name": "parseManifest",
+          "startLine": 188,
+          "endLine": 226,
+          "params": [
+            "text"
+          ]
+        },
+        {
+          "name": "compareCounts",
+          "startLine": 245,
+          "endLine": 264,
+          "params": [
+            "expected",
+            "actual"
+          ]
+        },
+        {
+          "name": "verifyBackup",
+          "startLine": 273,
+          "endLine": 298,
+          "params": [
+            "path",
+            "manifest",
+            "restoredCounts"
+          ]
+        },
+        {
+          "name": "orchestrateBackup",
+          "startLine": 326,
+          "endLine": 439,
+          "params": [
+            "request",
+            "deps"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "BACKUP_PREFIX",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "RETENTION_DAYS",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "REQUIRED_TABLES",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "COUNTS_SQL",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "backupKeys",
+          "line": 54,
+          "isDefault": false
+        },
+        {
+          "name": "heartbeatSql",
+          "line": 71,
+          "isDefault": false
+        },
+        {
+          "name": "parseCounts",
+          "line": 84,
+          "isDefault": false
+        },
+        {
+          "name": "inspectBackupFile",
+          "line": 126,
+          "isDefault": false
+        },
+        {
+          "name": "buildManifest",
+          "line": 167,
+          "isDefault": false
+        },
+        {
+          "name": "parseManifest",
+          "line": 188,
+          "isDefault": false
+        },
+        {
+          "name": "compareCounts",
+          "line": 245,
+          "isDefault": false
+        },
+        {
+          "name": "verifyBackup",
+          "line": 273,
+          "isDefault": false
+        },
+        {
+          "name": "orchestrateBackup",
+          "line": 326,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "backupKeys",
+          "callee": "at\n    .toISOString()\n    .replace(/[-:]/g, \"\")\n    .replace",
+          "lineNumber": 55
+        },
+        {
+          "caller": "backupKeys",
+          "callee": "at\n    .toISOString()\n    .replace",
+          "lineNumber": 55
+        },
+        {
+          "caller": "backupKeys",
+          "callee": "at\n    .toISOString",
+          "lineNumber": 55
+        },
+        {
+          "caller": "sqlString",
+          "callee": "value.replace",
+          "lineNumber": 64
+        },
+        {
+          "caller": "heartbeatSql",
+          "callee": "[\n    \"INSERT INTO backup_heartbeat (environment, exported_at, sql_key, sha256, bytes)\",\n    `VALUES (${sqlString(input.environment)}, ${sqlString(input.exportedAt.toISOString())}, ${sqlString(input.sqlKey)}, ${sqlString(input.sha256)}, ${input.bytes})`,\n  ].join",
+          "lineNumber": 78
+        },
+        {
+          "caller": "heartbeatSql",
+          "callee": "sqlString",
+          "lineNumber": 80
+        },
+        {
+          "caller": "heartbeatSql",
+          "callee": "sqlString",
+          "lineNumber": 80
+        },
+        {
+          "caller": "heartbeatSql",
+          "callee": "input.exportedAt.toISOString",
+          "lineNumber": 80
+        },
+        {
+          "caller": "heartbeatSql",
+          "callee": "sqlString",
+          "lineNumber": 80
+        },
+        {
+          "caller": "heartbeatSql",
+          "callee": "sqlString",
+          "lineNumber": 80
+        },
+        {
+          "caller": "parseCounts",
+          "callee": "JSON.parse",
+          "lineNumber": 87
+        },
+        {
+          "caller": "parseCounts",
+          "callee": "Array.isArray",
+          "lineNumber": 91
+        },
+        {
+          "caller": "parseCounts",
+          "callee": "Array.isArray",
+          "lineNumber": 98
+        },
+        {
+          "caller": "parseCounts",
+          "callee": "(REQUIRED_TABLES as readonly string[]).includes",
+          "lineNumber": 103
+        },
+        {
+          "caller": "parseCounts",
+          "callee": "Number.isSafeInteger",
+          "lineNumber": 104
+        },
+        {
+          "caller": "parseCounts",
+          "callee": "REQUIRED_TABLES.filter",
+          "lineNumber": 111
+        },
+        {
+          "caller": "parseCounts",
+          "callee": "missing.join",
+          "lineNumber": 112
+        },
+        {
+          "caller": "inspectBackupFile",
+          "callee": "stat(path).catch",
+          "lineNumber": 127
+        },
+        {
+          "caller": "inspectBackupFile",
+          "callee": "stat",
+          "lineNumber": 127
+        },
+        {
+          "caller": "inspectBackupFile",
+          "callee": "file?.isFile",
+          "lineNumber": 128
+        },
+        {
+          "caller": "inspectBackupFile",
+          "callee": "createHash",
+          "lineNumber": 131
+        },
+        {
+          "caller": "inspectBackupFile",
+          "callee": "createReadStream",
+          "lineNumber": 138
+        },
+        {
+          "caller": "inspectBackupFile",
+          "callee": "stream.on",
+          "lineNumber": 139
+        },
+        {
+          "caller": "inspectBackupFile",
+          "callee": "Buffer.from",
+          "lineNumber": 140
+        },
+        {
+          "caller": "inspectBackupFile",
+          "callee": "hash.update",
+          "lineNumber": 142
+        },
+        {
+          "caller": "inspectBackupFile",
+          "callee": "decoder.write",
+          "lineNumber": 145
+        },
+        {
+          "caller": "inspectBackupFile",
+          "callee": "text.split",
+          "lineNumber": 146
+        },
+        {
+          "caller": "inspectBackupFile",
+          "callee": "lines.pop",
+          "lineNumber": 147
+        },
+        {
+          "caller": "inspectBackupFile",
+          "callee": "carry.slice",
+          "lineNumber": 148
+        },
+        {
+          "caller": "inspectBackupFile",
+          "callee": "TABLE_PATTERN.exec",
+          "lineNumber": 150
+        },
+        {
+          "caller": "inspectBackupFile",
+          "callee": "found.add",
+          "lineNumber": 151
+        },
+        {
+          "caller": "inspectBackupFile",
+          "callee": "match[1].toLowerCase",
+          "lineNumber": 151
+        },
+        {
+          "caller": "inspectBackupFile",
+          "callee": "stream.on",
+          "lineNumber": 154
+        },
+        {
+          "caller": "inspectBackupFile",
+          "callee": "stream.on",
+          "lineNumber": 155
+        },
+        {
+          "caller": "inspectBackupFile",
+          "callee": "TABLE_PATTERN.exec",
+          "lineNumber": 157
+        },
+        {
+          "caller": "inspectBackupFile",
+          "callee": "found.add",
+          "lineNumber": 158
+        },
+        {
+          "caller": "inspectBackupFile",
+          "callee": "match[1].toLowerCase",
+          "lineNumber": 158
+        },
+        {
+          "caller": "inspectBackupFile",
+          "callee": "resolve",
+          "lineNumber": 160
+        },
+        {
+          "caller": "inspectBackupFile",
+          "callee": "hash.digest",
+          "lineNumber": 164
+        },
+        {
+          "caller": "buildManifest",
+          "callee": "input.exportedAt.toISOString",
+          "lineNumber": 179
+        },
+        {
+          "caller": "parseManifest",
+          "callee": "JSON.parse",
+          "lineNumber": 191
+        },
+        {
+          "caller": "parseManifest",
+          "callee": "Number.isNaN",
+          "lineNumber": 204
+        },
+        {
+          "caller": "parseManifest",
+          "callee": "Date.parse",
+          "lineNumber": 204
+        },
+        {
+          "caller": "parseManifest",
+          "callee": "/^[a-f0-9]{64}$/.test",
+          "lineNumber": 210
+        },
+        {
+          "caller": "parseManifest",
+          "callee": "Number.isSafeInteger",
+          "lineNumber": 213
+        },
+        {
+          "caller": "parseManifest",
+          "callee": "Number.isSafeInteger",
+          "lineNumber": 221
+        },
+        {
+          "caller": "compareCounts",
+          "callee": "Object.entries",
+          "lineNumber": 250
+        },
+        {
+          "caller": "compareCounts",
+          "callee": "Number.isSafeInteger",
+          "lineNumber": 252
+        },
+        {
+          "caller": "compareCounts",
+          "callee": "missing.push",
+          "lineNumber": 253
+        },
+        {
+          "caller": "compareCounts",
+          "callee": "lower.push",
+          "lineNumber": 257
+        },
+        {
+          "caller": "compareCounts",
+          "callee": "higher.push",
+          "lineNumber": 259
+        },
+        {
+          "caller": "verifyBackup",
+          "callee": "inspectBackupFile",
+          "lineNumber": 278
+        },
+        {
+          "caller": "verifyBackup",
+          "callee": "REQUIRED_TABLES.filter",
+          "lineNumber": 284
+        },
+        {
+          "caller": "verifyBackup",
+          "callee": "inspection.tables.includes",
+          "lineNumber": 284
+        },
+        {
+          "caller": "verifyBackup",
+          "callee": "missingTables.join",
+          "lineNumber": 286
+        },
+        {
+          "caller": "verifyBackup",
+          "callee": "compareCounts",
+          "lineNumber": 291
+        },
+        {
+          "caller": "orchestrateBackup",
+          "callee": "database.trim",
+          "lineNumber": 331
+        },
+        {
+          "caller": "orchestrateBackup",
+          "callee": "bucket.trim",
+          "lineNumber": 332
+        },
+        {
+          "caller": "orchestrateBackup",
+          "callee": "backupKeys",
+          "lineNumber": 335
+        },
+        {
+          "caller": "orchestrateBackup",
+          "callee": "join",
+          "lineNumber": 336
+        },
+        {
+          "caller": "orchestrateBackup",
+          "callee": "join",
+          "lineNumber": 337
+        },
+        {
+          "caller": "orchestrateBackup",
+          "callee": "deps.run",
+          "lineNumber": 339
+        },
+        {
+          "caller": "orchestrateBackup",
+          "callee": "parseCounts",
+          "lineNumber": 350
+        },
+        {
+          "caller": "orchestrateBackup",
+          "callee": "deps.run",
+          "lineNumber": 352
+        },
+        {
+          "caller": "orchestrateBackup",
+          "callee": "(deps.inspect ?? inspectBackupFile)",
+          "lineNumber": 363
+        },
+        {
+          "caller": "orchestrateBackup",
+          "callee": "REQUIRED_TABLES.filter",
+          "lineNumber": 364
+        },
+        {
+          "caller": "orchestrateBackup",
+          "callee": "inspection.tables.includes",
+          "lineNumber": 364
+        },
+        {
+          "caller": "orchestrateBackup",
+          "callee": "buildManifest",
+          "lineNumber": 369
+        },
+        {
+          "caller": "orchestrateBackup",
+          "callee": "(deps.write ?? writeFile)",
+          "lineNumber": 378
+        },
+        {
+          "caller": "orchestrateBackup",
+          "callee": "JSON.stringify",
+          "lineNumber": 378
+        },
+        {
+          "caller": "orchestrateBackup",
+          "callee": "deps.run",
+          "lineNumber": 380
+        },
+        {
+          "caller": "orchestrateBackup",
+          "callee": "deps.run",
+          "lineNumber": 394
+        },
+        {
+          "caller": "orchestrateBackup",
+          "callee": "deps.run",
+          "lineNumber": 412
+        },
+        {
+          "caller": "orchestrateBackup",
+          "callee": "heartbeatSql",
+          "lineNumber": 419
+        },
+        {
+          "caller": "orchestrateBackup",
+          "callee": "console.warn",
+          "lineNumber": 429
+        },
+        {
+          "caller": "orchestrateBackup",
+          "callee": "JSON.stringify",
+          "lineNumber": 430
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 13,
+        "functionCount": 10,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/backup.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 376,
+      "nonEmptyLines": 348,
+      "functions": [
+        {
+          "name": "withTempDir",
+          "startLine": 43,
+          "endLine": 50,
+          "params": [
+            "fn"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "withTempDir",
+          "callee": "mkdtemp",
+          "lineNumber": 44
+        },
+        {
+          "caller": "withTempDir",
+          "callee": "join",
+          "lineNumber": 44
+        },
+        {
+          "caller": "withTempDir",
+          "callee": "tmpdir",
+          "lineNumber": 44
+        },
+        {
+          "caller": "withTempDir",
+          "callee": "fn",
+          "lineNumber": 46
+        },
+        {
+          "caller": "withTempDir",
+          "callee": "rm",
+          "lineNumber": 48
+        },
+        {
+          "caller": "run",
+          "callee": "calls.push",
+          "lineNumber": 157
+        },
+        {
+          "caller": "run",
+          "callee": "writeFileSync",
+          "lineNumber": 162
+        },
+        {
+          "caller": "run",
+          "callee": "args.indexOf",
+          "lineNumber": 162
+        },
+        {
+          "caller": "failing",
+          "callee": "calls.push",
+          "lineNumber": 242
+        },
+        {
+          "caller": "incomplete",
+          "callee": "calls.push",
+          "lineNumber": 263
+        },
+        {
+          "caller": "incomplete",
+          "callee": "writeFileSync",
+          "lineNumber": 266
+        },
+        {
+          "caller": "incomplete",
+          "callee": "args.indexOf",
+          "lineNumber": 266
+        },
+        {
+          "caller": "noCounts",
+          "callee": "calls.push",
+          "lineNumber": 287
+        },
+        {
+          "caller": "run",
+          "callee": "args.indexOf",
+          "lineNumber": 309
+        },
+        {
+          "caller": "run",
+          "callee": "command.includes",
+          "lineNumber": 310
+        },
+        {
+          "caller": "run",
+          "callee": "writeFileSync",
+          "lineNumber": 316
+        },
+        {
+          "caller": "run",
+          "callee": "args.indexOf",
+          "lineNumber": 316
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

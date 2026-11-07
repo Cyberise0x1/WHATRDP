@@ -1,0 +1,276 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 3,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 3,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 3,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "scripts/export-orders-cli.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 19,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/export-orders.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 99,
+      "nonEmptyLines": 96,
+      "functions": [
+        {
+          "name": "literal",
+          "startLine": 32,
+          "endLine": 40,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "exportOrders",
+          "startLine": 44,
+          "endLine": 99,
+          "params": [
+            "source",
+            "output"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "exportOrders",
+          "line": 44,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "literal",
+          "callee": "Number.isSafeInteger",
+          "lineNumber": 34
+        },
+        {
+          "caller": "literal",
+          "callee": "String",
+          "lineNumber": 34
+        },
+        {
+          "caller": "literal",
+          "callee": "value.includes",
+          "lineNumber": 36
+        },
+        {
+          "caller": "literal",
+          "callee": "value.replaceAll",
+          "lineNumber": 37
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "resolve",
+          "lineNumber": 45
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "relative",
+          "lineNumber": 46
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "resolve",
+          "lineNumber": 46
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "relativeOutput.startsWith",
+          "lineNumber": 47
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "isAbsolute",
+          "lineNumber": 47
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "resolve",
+          "lineNumber": 50
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "db.exec",
+          "lineNumber": 52
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "db\n        .prepare(\"PRAGMA table_info(orders)\")\n        .all()\n        .map",
+          "lineNumber": 54
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "db\n        .prepare(\"PRAGMA table_info(orders)\")\n        .all",
+          "lineNumber": 54
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "db\n        .prepare",
+          "lineNumber": 54
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "columns.map",
+          "lineNumber": 61
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "available.has",
+          "lineNumber": 62
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "available.has",
+          "lineNumber": 64
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "available.has",
+          "lineNumber": 65
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "available.has",
+          "lineNumber": 66
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "available.has",
+          "lineNumber": 69
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "available.has",
+          "lineNumber": 71
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "available.has",
+          "lineNumber": 75
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "available.has",
+          "lineNumber": 78
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "db.prepare(`SELECT ${select.join(\", \")} FROM orders ORDER BY id`).all",
+          "lineNumber": 82
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "db.prepare",
+          "lineNumber": 82
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "select.join",
+          "lineNumber": 82
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "rows.map",
+          "lineNumber": 83
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "rows\n      .map(\n        (row) =>\n          `INSERT INTO orders (${columns.join(\", \")}) VALUES (${columns.map((key) => literal(row[key])).join(\", \")});`,\n      )\n      .join",
+          "lineNumber": 86
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "rows\n      .map",
+          "lineNumber": 86
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "columns.join",
+          "lineNumber": 89
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "columns.map((key) => literal(row[key])).join",
+          "lineNumber": 89
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "columns.map",
+          "lineNumber": 89
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "literal",
+          "lineNumber": 89
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "db.exec",
+          "lineNumber": 92
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "mkdir",
+          "lineNumber": 93
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "dirname",
+          "lineNumber": 93
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "writeFile",
+          "lineNumber": 94
+        },
+        {
+          "caller": "exportOrders",
+          "callee": "db.close",
+          "lineNumber": 97
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/legacy-storage.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 58,
+      "nonEmptyLines": 57,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}
