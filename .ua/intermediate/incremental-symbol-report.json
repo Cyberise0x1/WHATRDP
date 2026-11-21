@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "ok": true,
+  "files": [
+    {
+      "filePath": ".replit",
+      "beforeCount": 1,
+      "afterCount": 1,
+      "beforeSymbolCount": 0,
+      "afterSymbolCount": 0,
+      "missing": [],
+      "replacements": []
+    }
+  ],
+  "unresolvedFiles": [],
+  "errors": [],
+  "baseCommit": "3ff2468f8417b70b28eb96b69724c077b275e402",
+  "headCommit": "007aacdca0c5b01dce4d2e2f17d28235e898bbee",
+  "graphHash": "c90171630bb6ee7071fe18659e6b417a87a377586045a39ac54b8a761800d08a"
+}

@@ -3,6 +3,7 @@
   "project": {
     "name": "rdpmonster-storefront",
     "languages": [
+      "config",
       "css",
       "javascript",
       "json",
@@ -11,6 +12,7 @@
       "sql",
       "toml",
       "typescript",
+      "unknown",
       "yaml"
     ],
     "frameworks": [
@@ -22,8 +24,8 @@
       "GitHub Actions"
     ],
     "description": "A single Next.js/TypeScript application for reselling provider-managed remote servers (RDP), deployed to Cloudflare Workers via OpenNext with D1 for production storage and a Zeno payment gateway for USD checkout and durable fulfilment. Note: this project has over 100 source files; consider scoping analysis to a subdirectory for faster results.",
-    "analyzedAt": "2026-11-05T21:44:32.128Z",
-    "gitCommitHash": "3ff2468f8417b70b28eb96b69724c077b275e402"
+    "analyzedAt": "2026-11-07T21:39:36.123Z",
+    "gitCommitHash": "007aacdca0c5b01dce4d2e2f17d28235e898bbee"
   },
   "nodes": [
     {
@@ -4690,21 +4692,6 @@
       "complexity": "simple"
     },
     {
-      "id": "file:.replit",
-      "type": "file",
-      "name": ".replit",
-      "filePath": ".replit",
-      "summary": "Replit workspace definition pinning the nodejs-22 module on the stable-25_05 Nix channel, exposing ports 5000/5001, and defining a \"Project\" workflow that launches the \"Cloudflare local preview\" task via `npm run cf:preview`.",
-      "tags": [
-        "configuration",
-        "dev-environment",
-        "deployment",
-        "replit"
-      ],
-      "complexity": "simple",
-      "languageNotes": "Replit's TOML dialect with nested array-of-tables ([workflows.workflow], [[workflows.workflow.tasks]]) and a webview output type for the preview port."
-    },
-    {
       "id": "file:.replitignore",
       "type": "file",
       "name": ".replitignore",
@@ -4930,6 +4917,21 @@
         "database"
       ],
       "complexity": "simple"
+    },
+    {
+      "id": "file:.replit",
+      "type": "file",
+      "name": ".replit",
+      "filePath": ".replit",
+      "summary": "Replit workspace definition pinning the nodejs-22 module on the stable-25_05 Nix channel, exposing ports 5000/5001/5002 to the outside, and defining a \"Project\" workflow that launches the \"Cloudflare local preview\" task via `npm run cf:preview`.",
+      "tags": [
+        "configuration",
+        "dev-environment",
+        "deployment",
+        "replit"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Replit's TOML dialect with nested array-of-tables ([workflows.workflow], [[workflows.workflow.tasks]]) and a webview output type for the preview port."
     }
   ],
   "edges": [
@@ -10204,13 +10206,6 @@
       "weight": 0.6
     },
     {
-      "source": "file:.replit",
-      "target": "config:package.json",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
       "source": "file:src/app/globals.css",
       "target": "file:src/app/layout.tsx",
       "type": "related",
@@ -10234,13 +10229,6 @@
     {
       "source": "file:.npmrc",
       "target": "file:scripts/normalize-lockfile.mjs",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:.node-version",
-      "target": "file:.replit",
       "type": "related",
       "direction": "forward",
       "weight": 0.5
@@ -10286,6 +10274,13 @@
       "type": "related",
       "direction": "forward",
       "weight": 0.5
+    },
+    {
+      "source": "file:.replit",
+      "target": "config:package.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
     }
   ],
   "layers": [

@@ -1,0 +1,7 @@
+{
+  "projectRoot": "/home/runner/workspace",
+  "batchFiles": [
+    {"path": ".replit", "language": "unknown", "sizeLines": 40, "fileCategory": "code"}
+  ],
+  "batchImportData": {".replit": []}
+}

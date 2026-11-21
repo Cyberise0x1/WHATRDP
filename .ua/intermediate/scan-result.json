@@ -108,7 +108,7 @@
     {
       "path": ".replit",
       "language": "unknown",
-      "sizeLines": 37,
+      "sizeLines": 40,
       "fileCategory": "code"
     },
     {
@@ -1343,5 +1343,6 @@
     ],
     "tsconfig.json": [],
     "wrangler.jsonc": []
-  }
+  },
+  "contentDigest": "ae840344b86f8ceb34cda7b588486808e63503b02aef1d23675c8f863debddaa"
 }

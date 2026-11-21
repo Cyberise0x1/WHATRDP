@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "baseCommit": "3ff2468f8417b70b28eb96b69724c077b275e402",
+  "headCommit": "007aacdca0c5b01dce4d2e2f17d28235e898bbee",
+  "files": [
+    {
+      "filePath": ".replit",
+      "nodes": [
+        {
+          "id": "file:.replit",
+          "type": "file",
+          "name": ".replit",
+          "filePath": ".replit",
+          "summary": "Replit workspace definition pinning the nodejs-22 module on the stable-25_05 Nix channel, exposing ports 5000/5001, and defining a \"Project\" workflow that launches the \"Cloudflare local preview\" task via `npm run cf:preview`.",
+          "tags": [
+            "configuration",
+            "dev-environment",
+            "deployment",
+            "replit"
+          ],
+          "complexity": "simple",
+          "languageNotes": "Replit's TOML dialect with nested array-of-tables ([workflows.workflow], [[workflows.workflow.tasks]]) and a webview output type for the preview port."
+        }
+      ],
+      "edges": []
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import type { Order, SqlDatabase } from "./types";
+import type { Order, OrderStatus, SqlDatabase } from "./types";
 
 type Patch = Partial<Omit<Order, "id" | "token" | "created_at">>;
 const PATCH_KEYS = new Set([
@@ -101,9 +101,16 @@ export class OrderRepository {
       .first<{ svix_id: string }>();
   }
 
-  async update(id: number, patch: Patch): Promise<Order> {
-    const entries = Object.entries(patch).filter(([, value]) => value !== undefined);
+  private fieldEntries(patch: Patch): [string, string | number | null][] {
+    const entries = Object.entries(patch).filter(
+      ([, value]) => value !== undefined,
+    ) as [string, string | number | null][];
     if (entries.some(([key]) => !PATCH_KEYS.has(key))) throw new Error("Unsupported order field");
+    return entries;
+  }
+
+  async update(id: number, patch: Patch): Promise<Order> {
+    const entries = this.fieldEntries(patch);
     if (!entries.length) {
       const row = await this.byId(id);
       if (!row) throw new Error("Order not found");
@@ -113,14 +120,51 @@ export class OrderRepository {
       .prepare(
         `UPDATE orders SET ${entries.map(([key]) => `${key} = ?`).join(", ")}, updated_at = ? WHERE id = ? RETURNING *`,
       )
-      .bind(
-        ...entries.map(([, value]) => value as string | number | null),
-        new Date().toISOString(),
-        id,
-      )
+      .bind(...entries.map(([, value]) => value), new Date().toISOString(), id)
       .first<Order>();
     if (!row) throw new Error("Order not found");
     return row;
+  }
+
+  /**
+   * Compare-and-swap update for supplier-driven writes.
+   *
+   * Returns null when another writer already moved the order, so a stale
+   * observation can never regress or resurrect a status. Callers must re-read
+   * rather than retrying the write with a fresh expectation.
+   */
+  updateStatus(id: number, expected: OrderStatus, patch: Patch): Promise<Order | null> {
+    const entries = this.fieldEntries(patch);
+    if (!entries.length) {
+      return this.byId(id).then((row) => (row?.status === expected ? row : null));
+    }
+    return this.db
+      .prepare(
+        `UPDATE orders SET ${entries.map(([key]) => `${key} = ?`).join(", ")}, updated_at = ? WHERE id = ? AND status = ? RETURNING *`,
+      )
+      .bind(...entries.map(([, value]) => value), new Date().toISOString(), id, expected)
+      .first<Order>();
+  }
+
+  /**
+   * Authoritative deletion. Cancellation beats a concurrent stale sync because
+   * the write is not conditional on the status the caller last read.
+   */
+  async cancel(id: number, error: string): Promise<Order> {
+    const row = await this.db
+      .prepare(
+        `UPDATE orders
+       SET status = 'CANCELLED', primary_ip = NULL, power_state = NULL,
+           power_checked_at = NULL, username = NULL, password_enc = NULL,
+           error = ?, updated_at = ?
+       WHERE id = ? AND status != 'CANCELLED' RETURNING *`,
+      )
+      .bind(error, new Date().toISOString(), id)
+      .first<Order>();
+    if (row) return row;
+    const existing = await this.byId(id);
+    if (!existing) throw new Error("Order not found");
+    return existing;
   }
 
   // One database write claims a verified payment. Duplicate webhooks cannot win twice.
@@ -232,13 +276,21 @@ export class OrderRepository {
   }
 
   // Bounded reconciliation query: only settled work that has not moved recently.
-  async stale(cutoff: string, limit = 25) {
+  // The caller passes the statuses it can actually act on, so parked PAID work
+  // cannot occupy the window and starve PROVISIONING syncs.
+  async stale(
+    cutoff: string,
+    limit = 25,
+    statuses: readonly OrderStatus[] = ["PAID", "PROVISIONING"],
+  ) {
+    if (!statuses.length) return [];
+    const placeholders = statuses.map(() => "?").join(", ");
     return (
       await this.db
         .prepare(
-          "SELECT * FROM orders WHERE status IN ('PAID','PROVISIONING') AND updated_at < ? ORDER BY updated_at ASC LIMIT ?",
+          `SELECT * FROM orders WHERE status IN (${placeholders}) AND updated_at < ? ORDER BY updated_at ASC LIMIT ?`,
         )
-        .bind(cutoff, limit)
+        .bind(...statuses, cutoff, limit)
         .all<Order>()
     ).results;
   }

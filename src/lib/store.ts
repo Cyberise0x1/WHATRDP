@@ -25,6 +25,16 @@ export async function getOrderByPaymentReference(id: string) {
 export async function updateOrder(id: number, patch: Parameters<OrderRepository["update"]>[1]) {
   return (await store()).update(id, patch);
 }
+export async function updateOrderStatus(
+  id: number,
+  expected: Parameters<OrderRepository["updateStatus"]>[1],
+  patch: Parameters<OrderRepository["updateStatus"]>[2],
+) {
+  return (await store()).updateStatus(id, expected, patch);
+}
+export async function cancelOrder(id: number, error: string) {
+  return (await store()).cancel(id, error);
+}
 export async function recentOrders(limit = 50) {
   return (await store()).recent(limit);
 }

@@ -1,9 +1,14 @@
 import { OrderRepository } from "./storage/repository";
-import type { Order, SqlDatabase } from "./storage/types";
+import type { Order, OrderStatus, SqlDatabase } from "./storage/types";
 import type { Server } from "./rdpmonster";
 import { getCredentials, getServer, isMissingServerError } from "./rdpmonster";
 import { encryptSecret } from "./crypto";
-import { mapServerStatus } from "./order-status";
+import {
+  canTransition,
+  mapServerStatus,
+  SERVER_GONE_MESSAGE,
+  syncErrorMessage,
+} from "./order-status";
 import { raiseAlert } from "./alerts";
 import { deliverCredentialsEmail, type DeliveryOutcome, type EmailBinding } from "./email";
 
@@ -80,13 +85,21 @@ export async function reconcileOrders(
     ((order: Order) => deliverCredentialsEmail(env, repo, order, { now: deps.now }));
 
   const result: ReconcileResult = { scanned: 0, dispatched: 0, synced: 0, reviewed: 0, emailed: 0 };
-  const stale = await repo.stale(cutoff, limit);
+  const provisioningEnabled =
+    env.PROVISIONING_ENABLED === "true" && Boolean(env.PROVISION_WORKFLOW);
+  // Only query work this run can act on. Skipped PAID rows never move their
+  // updated_at, so including them would let them occupy the bounded window and
+  // starve PROVISIONING syncs indefinitely.
+  const statuses: OrderStatus[] = provisioningEnabled
+    ? ["PAID", "PROVISIONING"]
+    : ["PROVISIONING"];
+  const stale = await repo.stale(cutoff, limit, statuses);
 
   for (const order of stale) {
     result.scanned += 1;
 
     if (order.status === "PAID") {
-      if (env.PROVISIONING_ENABLED !== "true" || !env.PROVISION_WORKFLOW) continue;
+      if (!provisioningEnabled) continue;
       try {
         await env.PROVISION_WORKFLOW.create({
           id: `order-${order.id}`,
@@ -109,18 +122,20 @@ export async function reconcileOrders(
     }
 
     if (!order.service_id) {
-      raiseAlert({
-        code: "provisioning_review_required",
-        severity: "critical",
-        message: "Provisioning was interrupted before a service was linked",
-        context: { orderId: order.id },
-      });
-      await repo.update(order.id, {
+      const reviewed = await repo.updateStatus(order.id, order.status, {
         status: "REVIEW_REQUIRED",
         error:
           "Provisioning intent has no linked service. Support must reconcile before any retry.",
       });
-      result.reviewed += 1;
+      if (reviewed) {
+        raiseAlert({
+          code: "provisioning_review_required",
+          severity: "critical",
+          message: "Provisioning was interrupted before a service was linked",
+          context: { orderId: order.id },
+        });
+        result.reviewed += 1;
+      }
       continue;
     }
 
@@ -128,12 +143,15 @@ export async function reconcileOrders(
       const server = await fetchServer(order.service_id, auth);
       const ip =
         server.ips?.find((entry) => entry.primary)?.address ?? server.ips?.[0]?.address ?? null;
-      const status = mapServerStatus(server.status);
-      let current = await repo.update(order.id, {
-        status,
+      const mapped = mapServerStatus(server.status, order.status);
+      const nextStatus = canTransition(order.status, mapped) ? mapped : order.status;
+      const updated = await repo.updateStatus(order.id, order.status, {
+        status: nextStatus,
         primary_ip: ip,
+        error: syncErrorMessage(server.status, nextStatus),
       });
-      if (status === "FAILED") {
+      let current = updated ?? (await repo.byId(order.id)) ?? order;
+      if (updated && nextStatus === "FAILED") {
         raiseAlert({
           code: "provisioning_failed",
           severity: "critical",
@@ -158,13 +176,7 @@ export async function reconcileOrders(
       result.synced += 1;
     } catch (error) {
       if (isMissingServerError(error)) {
-        await repo.update(order.id, {
-          status: "CANCELLED",
-          primary_ip: null,
-          username: null,
-          password_enc: null,
-          error: "This server is no longer available. It was cancelled or removed.",
-        });
+        await repo.cancel(order.id, SERVER_GONE_MESSAGE);
         result.synced += 1;
         continue;
       }

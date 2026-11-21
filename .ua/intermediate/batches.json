@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "louvain",
+  "totalFiles": 147,
+  "totalBatches": 1,
+  "exportsByPath": {
+    ".node-version": [],
+    ".npmrc": [],
+    ".prettierignore": [],
+    ".replit": [],
+    ".replitignore": [],
+    "cloudflare-env.d.ts": [],
+    "cloudflare-modules.d.ts": [],
+    "custom-worker.ts": [
+      "ProvisionWorkflow",
+      "DOQueueHandler",
+      "DOShardedTagCache"
+    ],
+    "eslint.config.mjs": [],
+    "next-env.d.ts": [],
+    "next.config.ts": [],
+    "open-next.config.ts": [],
+    "scripts/backup-cli.ts": [],
+    "scripts/check-release.ts": [],
+    "scripts/check-remote-migrations.ts": [],
+    "scripts/export-orders-cli.ts": [],
+    "scripts/export-orders.ts": [
+      "exportOrders"
+    ],
+    "scripts/lib/backup.ts": [
+      "BACKUP_PREFIX",
+      "RETENTION_DAYS",
+      "REQUIRED_TABLES",
+      "COUNTS_SQL",
+      "backupKeys",
+      "heartbeatSql",
+      "parseCounts",
+      "inspectBackupFile",
+      "buildManifest",
+      "parseManifest",
+      "compareCounts",
+      "verifyBackup",
+      "orchestrateBackup"
+    ],
+    "scripts/lib/deployment.ts": [
+      "FULFILMENT_ENABLED",
+      "provisioningEnabled",
+      "deploymentConfig",
+      "hasRequiredReviewers"
+    ],
+    "scripts/lib/production-policy.ts": [
+      "verifyProductionPolicy"
+    ],
+    "scripts/normalize-lockfile.mjs": [],
+    "scripts/prepare-deployment.ts": [],
+    "scripts/verify-production-policy.ts": [],
+    "src/app/(legal)/acceptable-use/page.tsx": [
+      "metadata",
+      "AcceptableUsePage"
+    ],
+    "src/app/(legal)/layout.tsx": [
+      "LegalLayout"
+    ],
+    "src/app/(legal)/privacy/page.tsx": [
+      "metadata",
+      "PrivacyPage"
+    ],
+    "src/app/(legal)/refund/page.tsx": [
+      "metadata",
+      "RefundPage"
+    ],
+    "src/app/(legal)/terms/page.tsx": [
+      "metadata",
+      "TermsPage"
+    ],
+    "src/app/anonymous-vps/page.tsx": [
+      "dynamic",
+      "metadata",
+      "AnonymousVpsPage"
+    ],
+    "src/app/api/catalog/route.ts": [
+      "runtime",
+      "dynamic",
+      "GET"
+    ],
+    "src/app/api/checkout/route.ts": [
+      "runtime",
+      "dynamic",
+      "POST"
+    ],
+    "src/app/api/orders/[token]/actions/route.ts": [
+      "runtime",
+      "dynamic",
+      "POST"
+    ],
+    "src/app/api/orders/[token]/route.ts": [
+      "runtime",
+      "dynamic",
+      "GET"
+    ],
+    "src/app/api/webhooks/rdpmonster/route.ts": [
+      "runtime",
+      "dynamic",
+      "POST"
+    ],
+    "src/app/api/webhooks/zenobank/route.ts": [
+      "runtime",
+      "dynamic",
+      "POST"
+    ],
+    "src/app/layout.tsx": [
+      "metadata",
+      "viewport",
+      "RootLayout"
+    ],
+    "src/app/order/[token]/page.tsx": [
+      "metadata",
+      "OrderPage"
+    ],
+    "src/app/page.tsx": [
+      "dynamic",
+      "HomePage"
+    ],
+    "src/components/CatalogueSection.tsx": [
+      "CatalogueSection"
+    ],
+    "src/components/Emblem.tsx": [
+      "Emblem"
+    ],
+    "src/components/Faq.tsx": [
+      "Faq"
+    ],
+    "src/components/FinalCta.tsx": [
+      "FinalCta"
+    ],
+    "src/components/Hero.tsx": [
+      "Hero"
+    ],
+    "src/components/HowItWorks.tsx": [
+      "HowItWorks"
+    ],
+    "src/components/LegalContact.tsx": [
+      "LegalContact"
+    ],
+    "src/components/OrderConsole.tsx": [
+      "OrderConsole"
+    ],
+    "src/components/PlansConsole.tsx": [
+      "PlansConsole"
+    ],
+    "src/components/PrivacySection.tsx": [
+      "PrivacySection"
+    ],
+    "src/components/Reveal.tsx": [
+      "Reveal"
+    ],
+    "src/components/SiteFooter.tsx": [
+      "SiteFooter"
+    ],
+    "src/components/SiteHeader.tsx": [
+      "SiteHeader"
+    ],
+    "src/components/SpecSheet.tsx": [
+      "SpecSheet"
+    ],
+    "src/components/TerminalCard.tsx": [
+      "TerminalCard"
+    ],
+    "src/components/faq-items.tsx": [
+      "HOME_FAQ_ITEMS",
+      "ANONYMOUS_FAQ_ITEMS"
+    ],
+    "src/lib/abuse.ts": [
+      "clientKey",
+      "allowCheckout"
+    ],
+    "src/lib/alerts.ts": [
+      "setAlertBackgroundScheduler",
+      "resetAlertThrottle",
+      "normalizeAlert",
+      "buildAlertPayload",
+      "deliverAlert",
+      "raiseAlert"
+    ],
+    "src/lib/backup-freshness.ts": [
+      "BACKUP_MAX_AGE_MS",
+      "backupEnvironment",
+      "checkBackupFreshness"
+    ],
+    "src/lib/catalog-labels.ts": [
+      "regionName",
+      "regionCode",
+      "tierName",
+      "tierCode",
+      "sortRegions",
+      "sortTiers"
+    ],
+    "src/lib/catalog.ts": [
+      "loadShopCatalog",
+      "priceForCycle"
+    ],
+    "src/lib/checkout-config.ts": [
+      "CHECKOUT_AVAILABLE",
+      "CHECKOUT_UNAVAILABLE_MESSAGE"
+    ],
+    "src/lib/checkout-policy.ts": [
+      "checkoutEnabled"
+    ],
+    "src/lib/checkout.ts": [
+      "CheckoutError",
+      "renewalReserveCents",
+      "parseCheckoutInput",
+      "formatAmount",
+      "createOrderCheckout"
+    ],
+    "src/lib/crypto.ts": [
+      "encryptSecret",
+      "decryptSecret"
+    ],
+    "src/lib/database.cloudflare.ts": [
+      "getDatabase"
+    ],
+    "src/lib/database.ts": [
+      "getDatabase"
+    ],
+    "src/lib/email.ts": [
+      "renderCredentialsEmail",
+      "deliverCredentialsEmail"
+    ],
+    "src/lib/legal.ts": [
+      "LEGAL_LAST_UPDATED",
+      "LEGAL_ENTITY",
+      "BACKER",
+      "LEGAL_LINKS",
+      "mailto"
+    ],
+    "src/lib/order-actions.ts": [
+      "performPowerAction"
+    ],
+    "src/lib/order-status.ts": [
+      "mapServerStatus"
+    ],
+    "src/lib/orders.ts": [
+      "orderLabel",
+      "SERVER_GONE_MESSAGE",
+      "cancelMissingOrder",
+      "powerStateIsFresh",
+      "refreshOrderState",
+      "syncOrder",
+      "publicOrder",
+      "refreshByToken"
+    ],
+    "src/lib/payments.ts": [
+      "acceptVerifiedPayment"
+    ],
+    "src/lib/power-actions.ts": [
+      "POWER_ACTIONS",
+      "POWER_ACTION_COOLDOWN_MS",
+      "POWER_REFRESH_INTERVAL_MS",
+      "isPowerAction"
+    ],
+    "src/lib/pricing.ts": [
+      "CYCLES",
+      "CYCLE_MONTHS",
+      "multiplier",
+      "retailCents",
+      "costCents",
+      "marginCents",
+      "formatUsd",
+      "formatMoney",
+      "perMonth",
+      "isCycle"
+    ],
+    "src/lib/provision-flow.ts": [
+      "runProvisionFlow"
+    ],
+    "src/lib/provisioning.ts": [
+      "classifyCreateFailure",
+      "runProvisioning"
+    ],
+    "src/lib/rdpmonster.ts": [
+      "ApiError",
+      "isMissingServerError",
+      "api",
+      "getCatalog",
+      "getAccount",
+      "getServer",
+      "findServerByLabel",
+      "quoteServerCapacity",
+      "createServer",
+      "getCredentials",
+      "powerAction",
+      "deleteServer"
+    ],
+    "src/lib/reconcile.ts": [
+      "reconcileOrders"
+    ],
+    "src/lib/signature.ts": [
+      "verifyWebhook"
+    ],
+    "src/lib/storage/repository.ts": [
+      "OrderRepository"
+    ],
+    "src/lib/storage/schema.ts": [
+      "SCHEMA"
+    ],
+    "src/lib/storage/types.ts": [],
+    "src/lib/store.ts": [
+      "Order",
+      "OrderStatus",
+      "orderRepository",
+      "createOrder",
+      "getOrderById",
+      "getOrderByToken",
+      "getOrderByServiceId",
+      "getOrderByPaymentReference",
+      "updateOrder",
+      "recentOrders",
+      "claimProvision",
+      "claimPowerAction",
+      "finishPowerAction",
+      "claimCredentials",
+      "claimPayment"
+    ],
+    "src/lib/supplier-events.ts": [
+      "classifySupplierEvent"
+    ],
+    "src/lib/turnstile.ts": [
+      "verifyTurnstile"
+    ],
+    "src/lib/workflow-dispatch.ts": [
+      "startProvisionWorkflow"
+    ],
+    "src/lib/zenobank.ts": [
+      "createCheckout",
+      "toMinorUnits",
+      "verifyZenoWebhook"
+    ],
+    "src/workflows/provision.ts": [
+      "ProvisionWorkflow"
+    ],
+    "tests/fixtures/worker-fixture.mjs": [],
+    "tests/integration/cloudflare.test.ts": [],
+    "tests/unit/abuse.test.ts": [],
+    "tests/unit/alerts.test.ts": [],
+    "tests/unit/api-retries.test.ts": [],
+    "tests/unit/backup-freshness.test.ts": [],
+    "tests/unit/backup.test.ts": [],
+    "tests/unit/catalog-labels.test.ts": [],
+    "tests/unit/checkout-policy.test.ts": [],
+    "tests/unit/checkout.test.ts": [],
+    "tests/unit/deployment.test.ts": [],
+    "tests/unit/email.test.ts": [],
+    "tests/unit/legacy-storage.test.ts": [],
+    "tests/unit/monitoring-wiring.test.ts": [],
+    "tests/unit/node-driver.test.ts": [],
+    "tests/unit/power-actions.test.ts": [],
+    "tests/unit/production-policy.test.ts": [],
+    "tests/unit/provision-workflow.test.ts": [],
+    "tests/unit/reconcile.test.ts": [],
+    "tests/unit/signature.test.ts": [],
+    "tests/unit/supplier-events.test.ts": [],
+    "tests/unit/turnstile.test.ts": [],
+    "tests/unit/zenobank.test.ts": []
+  },
+  "batches": [
+    {
+      "batchIndex": 14,
+      "files": [
+        {
+          "path": ".replit",
+          "language": "unknown",
+          "sizeLines": 40,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        ".replit": []
+      },
+      "neighborMap": {}
+    }
+  ]
+}

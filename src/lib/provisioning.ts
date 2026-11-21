@@ -75,9 +75,11 @@ export async function runProvisioning(
         supplierCode: failure.supplierCode,
       },
     });
-    return store.update(id, {
-      status: failure.certainRejection ? "FAILED" : "REVIEW_REQUIRED",
-      error: failure.customerMessage,
-    });
+    return (
+      (await store.updateStatus(id, "PROVISIONING", {
+        status: failure.certainRejection ? "FAILED" : "REVIEW_REQUIRED",
+        error: failure.customerMessage,
+      })) ?? (await store.byId(id))
+    );
   }
 }

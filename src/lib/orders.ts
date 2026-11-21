@@ -1,8 +1,23 @@
 import { getCredentials, getServer, isMissingServerError } from "./rdpmonster";
 import { decryptSecret, encryptSecret } from "./crypto";
 import { POWER_REFRESH_INTERVAL_MS } from "./power-actions";
-import { claimCredentials, getOrderById, getOrderByToken, updateOrder, type Order } from "./store";
-import { mapServerStatus } from "./order-status";
+import {
+  cancelOrder,
+  claimCredentials,
+  getOrderById,
+  getOrderByToken,
+  updateOrderStatus,
+  type Order,
+} from "./store";
+import {
+  canTransition,
+  isAutomationTerminal,
+  mapServerStatus,
+  SERVER_GONE_MESSAGE,
+  syncErrorMessage,
+} from "./order-status";
+
+export { SERVER_GONE_MESSAGE } from "./order-status";
 
 export function orderLabel(order: Order): string {
   return `web-${order.token}`;
@@ -13,19 +28,8 @@ export interface RefreshedOrder {
   power: string | null;
 }
 
-export const SERVER_GONE_MESSAGE =
-  "This server is no longer available. It was cancelled or removed.";
-
 export function cancelMissingOrder(orderId: number): Promise<Order> {
-  return updateOrder(orderId, {
-    status: "CANCELLED",
-    primary_ip: null,
-    power_state: null,
-    power_checked_at: null,
-    username: null,
-    password_enc: null,
-    error: SERVER_GONE_MESSAGE,
-  });
+  return cancelOrder(orderId, SERVER_GONE_MESSAGE);
 }
 
 export function powerStateIsFresh(order: Order, now = Date.now()): boolean {
@@ -40,7 +44,7 @@ export async function refreshOrderState(
   options: { recordError?: boolean } = {},
 ): Promise<RefreshedOrder> {
   if (!order.service_id) return { order, power: order.power_state };
-  if (order.status === "FAILED" || order.status === "CANCELLED") {
+  if (isAutomationTerminal(order.status)) {
     return { order, power: order.power_state };
   }
   if (!force && order.status === "ACTIVE" && order.password_enc) {
@@ -53,13 +57,24 @@ export async function refreshOrderState(
     const server = await getServer(order.service_id);
     const ip =
       server.ips?.find((entry) => entry.primary)?.address ?? server.ips?.[0]?.address ?? null;
+    const mapped = mapServerStatus(server.status, order.status);
+    const nextStatus = canTransition(order.status, mapped) ? mapped : order.status;
 
-    current = await updateOrder(order.id, {
-      status: mapServerStatus(server.status),
+    const updated = await updateOrderStatus(order.id, order.status, {
+      status: nextStatus,
       primary_ip: ip,
       power_state: server.power ?? null,
       power_checked_at: new Date().toISOString(),
+      error: syncErrorMessage(server.status, nextStatus),
     });
+
+    // A concurrent writer moved the order. Keep its newer state instead of
+    // replaying an older supplier observation.
+    if (!updated) {
+      const raced = (await getOrderById(order.id)) ?? order;
+      return { order: raced, power: raced.power_state };
+    }
+    current = updated;
 
     if (server.status === "ACTIVE" && !current.password_enc) {
       const credentials = await getCredentials(order.service_id);
@@ -80,8 +95,11 @@ export async function refreshOrderState(
       return { order: current, power: current.power_state };
     }
     const message = "Status check failed. Contact support if this persists.";
-    const updated = await updateOrder(order.id, { error: message });
-    return { order: updated, power: updated.power_state };
+    const updated = await updateOrderStatus(order.id, current.status, { error: message });
+    return {
+      order: updated ?? (await getOrderById(order.id)) ?? current,
+      power: current.power_state,
+    };
   }
 }
 
