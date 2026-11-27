@@ -113,6 +113,10 @@ test("provisioning rejections and uncertainty raise distinct alerts", async () =
   const store = {
     claimProvision: async () => order,
     update: async (_id: number, patch: Partial<Order>) => ({ ...order, ...patch }),
+    updateStatus: async (_id: number, _expected: Order["status"], patch: Partial<Order>) => ({
+      ...order,
+      ...patch,
+    }),
     byId: async () => order,
   };
   const repo = store as unknown as Parameters<typeof runProvisioning>[0];

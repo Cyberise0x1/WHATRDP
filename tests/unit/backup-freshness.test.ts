@@ -26,6 +26,24 @@ function database(row: { exported_at: string } | null, throws = false): SqlDatab
   return { prepare: () => statement };
 }
 
+function flakyDatabase(row: { exported_at: string }, failures: number): SqlDatabase {
+  let attempts = 0;
+  const statement: SqlStatement = {
+    bind() {
+      return statement;
+    },
+    async first<T>() {
+      attempts += 1;
+      if (attempts <= failures) throw new Error("D1 temporarily unavailable");
+      return row as T;
+    },
+    async all<T>() {
+      return { results: [] as T[] };
+    },
+  };
+  return { prepare: () => statement };
+}
+
 function recorder() {
   const alerts: AlertInput[] = [];
   return {
@@ -85,15 +103,29 @@ test("a missing heartbeat is treated as a stale backup", async () => {
   assert.match(String(recorded.alerts[0].message), /No verified D1 backup/);
 });
 
-test("an unreadable heartbeat table does not break the scheduled handler", async () => {
+test("a transient heartbeat read failure recovers without alerting", async () => {
+  const recorded = recorder();
+  const result = await checkBackupFreshness(
+    flakyDatabase({ exported_at: new Date(NOW.getTime() - 1 * 3_600_000).toISOString() }, 2),
+    "cloudflare-staging",
+    { now: NOW, alert: recorded.alert },
+  );
+  assert.equal(result, "fresh");
+  assert.deepEqual(recorded.alerts, []);
+});
+
+test("a persistent heartbeat read failure reports a safe reason after retries", async () => {
   const recorded = recorder();
   const result = await checkBackupFreshness(database(null, true), "cloudflare-staging", {
     now: NOW,
     alert: recorded.alert,
   });
   assert.equal(result, "unavailable");
-  assert.equal(recorded.alerts[0].code, "backup_freshness_unavailable");
-  assert.equal(recorded.alerts[0].severity, "critical");
+  assert.deepEqual(recorded.alerts[0].context, {
+    environment: "staging",
+    reason: "schema_missing",
+    attempts: 3,
+  });
 });
 
 test("non-deployed environments skip the check entirely", async () => {

@@ -85,23 +85,21 @@ export async function reconcileOrders(
     ((order: Order) => deliverCredentialsEmail(env, repo, order, { now: deps.now }));
 
   const result: ReconcileResult = { scanned: 0, dispatched: 0, synced: 0, reviewed: 0, emailed: 0 };
-  const provisioningEnabled =
-    env.PROVISIONING_ENABLED === "true" && Boolean(env.PROVISION_WORKFLOW);
+  const workflow = env.PROVISION_WORKFLOW;
+  const provisioningEnabled = env.PROVISIONING_ENABLED === "true" && Boolean(workflow);
   // Only query work this run can act on. Skipped PAID rows never move their
   // updated_at, so including them would let them occupy the bounded window and
   // starve PROVISIONING syncs indefinitely.
-  const statuses: OrderStatus[] = provisioningEnabled
-    ? ["PAID", "PROVISIONING"]
-    : ["PROVISIONING"];
+  const statuses: OrderStatus[] = provisioningEnabled ? ["PAID", "PROVISIONING"] : ["PROVISIONING"];
   const stale = await repo.stale(cutoff, limit, statuses);
 
   for (const order of stale) {
     result.scanned += 1;
 
     if (order.status === "PAID") {
-      if (!provisioningEnabled) continue;
+      if (!provisioningEnabled || !workflow) continue;
       try {
-        await env.PROVISION_WORKFLOW.create({
+        await workflow.create({
           id: `order-${order.id}`,
           params: { orderId: order.id },
         });

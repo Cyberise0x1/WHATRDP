@@ -104,7 +104,7 @@ test("PAID orders are not dispatched while provisioning is disabled", async () =
   await backdate(stale.id);
 
   const result = await reconcileOrders({ ...env, PROVISIONING_ENABLED: "false" }, { repo });
-  assert.equal(result.scanned, 1);
+  assert.equal(result.scanned, 0);
   assert.equal(result.dispatched, 0);
   assert.deepEqual(dispatched, []);
   assert.equal((await repo.byId(stale.id))?.status, "PAID");

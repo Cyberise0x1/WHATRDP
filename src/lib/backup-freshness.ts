@@ -3,6 +3,7 @@ import { raiseAlert, type AlertInput } from "./alerts";
 
 /** A daily backup is still healthy at 26 h; beyond that the schedule slipped. */
 export const BACKUP_MAX_AGE_MS = 26 * 60 * 60 * 1000;
+const HEARTBEAT_READ_ATTEMPTS = 3;
 
 export type BackupEnvironment = "staging" | "production";
 export type BackupFreshness = "fresh" | "stale" | "missing" | "skipped" | "unavailable";
@@ -36,20 +37,35 @@ export async function checkBackupFreshness(
   const alert = deps.alert ?? ((input: AlertInput) => raiseAlert(input));
   const now = deps.now ?? new Date();
 
-  let row: { exported_at: string } | null;
-  try {
-    row = await db
-      .prepare(
-        "SELECT exported_at FROM backup_heartbeat WHERE environment = ? ORDER BY exported_at DESC LIMIT 1",
-      )
-      .bind(environment)
-      .first<{ exported_at: string }>();
-  } catch {
+  let row: { exported_at: string } | null = null;
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= HEARTBEAT_READ_ATTEMPTS; attempt += 1) {
+    try {
+      row = await db
+        .prepare(
+          "SELECT exported_at FROM backup_heartbeat WHERE environment = ? ORDER BY exported_at DESC LIMIT 1",
+        )
+        .bind(environment)
+        .first<{ exported_at: string }>();
+      lastError = undefined;
+      break;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+
+  if (lastError !== undefined) {
+    const errorText = lastError instanceof Error ? lastError.message.toLowerCase() : "";
+    const reason = errorText.includes("no such table")
+      ? "schema_missing"
+      : errorText
+        ? "d1_unavailable"
+        : "query_failed";
     alert({
       code: "backup_freshness_unavailable",
       severity: "critical",
       message: "The backup heartbeat could not be read",
-      context: { environment },
+      context: { environment, reason, attempts: HEARTBEAT_READ_ATTEMPTS },
       cooldownMs: 6 * 60 * 60 * 1000,
     });
     return "unavailable";
