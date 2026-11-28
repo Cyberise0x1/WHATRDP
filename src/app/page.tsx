@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { loadShopCatalog, type ShopCatalog } from "@/lib/catalog";
 import { checkoutEnabled } from "@/lib/checkout-policy";
 import { Hero } from "@/components/Hero";
@@ -6,9 +7,14 @@ import { HowItWorks } from "@/components/HowItWorks";
 import { SpecSheet } from "@/components/SpecSheet";
 import { PrivacySection } from "@/components/PrivacySection";
 import { Faq } from "@/components/Faq";
+import { FaqJsonLd } from "@/components/FaqJsonLd";
 import { FinalCta } from "@/components/FinalCta";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default async function HomePage() {
   let shop: ShopCatalog | undefined;
@@ -45,6 +51,7 @@ export default async function HomePage() {
       <SpecSheet />
       <PrivacySection index="04" />
       <Faq />
+      <FaqJsonLd variant="home" />
       <FinalCta />
     </>
   );

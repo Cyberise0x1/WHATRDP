@@ -6,6 +6,7 @@ import { LEGAL_ENTITY } from "@/lib/legal";
 export const metadata: Metadata = {
   title: "Terms of Service — WHATRDP",
   description: "The terms that govern WHATRDP orders, provisioning, payments and server use.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

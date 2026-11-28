@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Emblem } from "@/components/Emblem";
 import { BACKER, LEGAL_ENTITY, LEGAL_LINKS, mailto } from "@/lib/legal";
 
@@ -7,13 +8,13 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="footer-main">
-        <a className="brand footer-brand" href="/" aria-label="WHATRDP home">
+        <Link className="brand footer-brand" href="/" aria-label="WHATRDP home">
           <Emblem className="footer-emblem" />
           <span className="brand-text">
             <span className="brand-name">WHATRDP</span>
             <span className="brand-sub">KNOWING WHAT REMOTE MEANS</span>
           </span>
-        </a>
+        </Link>
         <p className="footer-tag">Anonymous Windows RDP and Linux VPS.</p>
         <p className="footer-note">
           No KYC, no account. Email-only credential delivery. Crypto checkout in USD via Zeno. EU +
@@ -29,17 +30,17 @@ export function SiteFooter() {
       <div className="footer-links">
         <div>
           <span className="footer-label">SITE</span>
-          <a href="/anonymous-vps">Anonymous</a>
-          <a href="/#catalogue">Servers</a>
-          <a href="/#how-it-works">How it works</a>
-          <a href="/#faq">FAQ</a>
+          <Link href="/anonymous-vps">Anonymous</Link>
+          <Link href="/#catalogue">Servers</Link>
+          <Link href="/#how-it-works">How it works</Link>
+          <Link href="/#faq">FAQ</Link>
         </div>
         <div>
           <span className="footer-label">LEGAL</span>
           {LEGAL_LINKS.map((link) => (
-            <a key={link.href} href={link.href}>
+            <Link key={link.href} href={link.href}>
               {link.label}
-            </a>
+            </Link>
           ))}
         </div>
         <div>

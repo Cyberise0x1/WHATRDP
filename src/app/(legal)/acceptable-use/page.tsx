@@ -5,6 +5,7 @@ import { LegalContact } from "@/components/LegalContact";
 export const metadata: Metadata = {
   title: "Acceptable Use Policy — WHATRDP",
   description: "The rules for using a WHATRDP server and what happens when they are broken.",
+  alternates: { canonical: "/acceptable-use" },
 };
 
 export default function AcceptableUsePage() {

@@ -102,9 +102,10 @@ export class OrderRepository {
   }
 
   private fieldEntries(patch: Patch): [string, string | number | null][] {
-    const entries = Object.entries(patch).filter(
-      ([, value]) => value !== undefined,
-    ) as [string, string | number | null][];
+    const entries = Object.entries(patch).filter(([, value]) => value !== undefined) as [
+      string,
+      string | number | null,
+    ][];
     if (entries.some(([key]) => !PATCH_KEYS.has(key))) throw new Error("Unsupported order field");
     return entries;
   }

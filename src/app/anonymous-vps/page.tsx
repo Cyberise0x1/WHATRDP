@@ -6,6 +6,7 @@ import { CatalogueSection } from "@/components/CatalogueSection";
 import { PrivacySection } from "@/components/PrivacySection";
 import { HowItWorks } from "@/components/HowItWorks";
 import { Faq } from "@/components/Faq";
+import { FaqJsonLd } from "@/components/FaqJsonLd";
 import { FinalCta } from "@/components/FinalCta";
 
 export const dynamic = "force-dynamic";
@@ -14,6 +15,13 @@ export const metadata: Metadata = {
   title: "Anonymous VPS — No KYC, crypto checkout — WHATRDP",
   description:
     "Anonymous Windows RDP and Linux VPS. No ID, no account, email-only delivery, crypto checkout in USD, EU and US locations.",
+  alternates: { canonical: "/anonymous-vps" },
+  openGraph: {
+    url: "/anonymous-vps",
+    title: "Anonymous VPS — No KYC, crypto checkout — WHATRDP",
+    description:
+      "Anonymous Windows RDP and Linux VPS. No ID, no account, email-only delivery, crypto checkout in USD, EU and US locations.",
+  },
 };
 
 const STATS = [
@@ -77,6 +85,7 @@ export default async function AnonymousVpsPage() {
         heading="Anonymous questions."
         intro="What we collect, what we do not, and how the service works. If something is still unclear, ask before you pay."
       />
+      <FaqJsonLd variant="anonymous" />
       <FinalCta />
     </>
   );

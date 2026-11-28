@@ -5,6 +5,7 @@ import { LegalContact } from "@/components/LegalContact";
 export const metadata: Metadata = {
   title: "Refund Policy — WHATRDP",
   description: "When WHATRDP refunds a payment, how to request one, and the limits.",
+  alternates: { canonical: "/refund" },
 };
 
 export default function RefundPage() {

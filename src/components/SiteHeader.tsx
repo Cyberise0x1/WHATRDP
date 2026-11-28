@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Emblem } from "@/components/Emblem";
 
 const NAV = [
@@ -23,35 +24,35 @@ export function SiteHeader({ checkoutOpen }: { checkoutOpen: boolean }) {
       </div>
 
       <div className="header-main">
-        <a className="brand" href="/" aria-label="WHATRDP home">
+        <Link className="brand" href="/" aria-label="WHATRDP home">
           <Emblem className="brand-emblem" />
           <span className="brand-text">
             <span className="brand-name">WHATRDP</span>
             <span className="brand-sub">KNOWING WHAT REMOTE MEANS</span>
           </span>
-        </a>
+        </Link>
 
         <nav className="site-nav" aria-label="Primary">
           {NAV.map((item) => (
-            <a key={item.href} href={item.href}>
+            <Link key={item.href} href={item.href}>
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="header-actions">
-          <a className="button primary small" href="/#catalogue">
+          <Link className="button primary small" href="/#catalogue">
             DEPLOY
-          </a>
+          </Link>
           <details className="mobile-menu">
             <summary>MENU</summary>
             <nav className="mobile-menu-panel" aria-label="Primary mobile">
               {NAV.map((item) => (
-                <a key={item.href} href={item.href}>
+                <Link key={item.href} href={item.href}>
                   {item.label}
-                </a>
+                </Link>
               ))}
-              <a href="/#catalogue">DEPLOY</a>
+              <Link href="/#catalogue">DEPLOY</Link>
             </nav>
           </details>
         </div>

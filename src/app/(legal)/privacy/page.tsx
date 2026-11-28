@@ -6,6 +6,7 @@ import { LEGAL_ENTITY } from "@/lib/legal";
 export const metadata: Metadata = {
   title: "Privacy Policy — WHATRDP",
   description: "What WHATRDP collects, why it is used, who receives it, and your rights.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
