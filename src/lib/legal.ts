@@ -6,8 +6,8 @@ export const LEGAL_ENTITY = {
   address: "[REGISTERED ADDRESS]",
   jurisdiction: "[JURISDICTION]",
   companyNumber: "[COMPANY / RC NUMBER, IF APPLICABLE]",
-  contactEmail: "[CONTACT EMAIL]",
-  supportEmail: "[SUPPORT EMAIL]",
+  contactEmail: "hello@whatrdp.com",
+  supportEmail: "hello@whatrdp.com",
   website: "https://whatrdp.com",
 } as const;
 

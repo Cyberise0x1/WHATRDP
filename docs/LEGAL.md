@@ -22,8 +22,8 @@ links are in `src/lib/legal.ts`.
 | `LEGAL_ENTITY.address`       | `[REGISTERED ADDRESS]`                 | Business address                        |
 | `LEGAL_ENTITY.jurisdiction`  | `[JURISDICTION]`                       | Governing-law country/state             |
 | `LEGAL_ENTITY.companyNumber` | `[COMPANY / RC NUMBER, IF APPLICABLE]` | Registration number or “not applicable” |
-| `LEGAL_ENTITY.contactEmail`  | `[CONTACT EMAIL]`                      | Monitored legal/privacy inbox           |
-| `LEGAL_ENTITY.supportEmail`  | `[SUPPORT EMAIL]`                      | Monitored support inbox                 |
+| `LEGAL_ENTITY.contactEmail`  | `hello@whatrdp.com`                    | Monitored legal/privacy inbox           |
+| `LEGAL_ENTITY.supportEmail`  | `hello@whatrdp.com`                    | Monitored support inbox                 |
 
 Also replace the generic “5 business days” and “10 business days” commitments in
 the Refund Policy if the operating team cannot meet them.
@@ -59,7 +59,11 @@ the Refund Policy if the operating team cannot meet them.
 ## Go-live checklist
 
 - [ ] Replace every bracketed placeholder in `src/lib/legal.ts`
-- [ ] Create and monitor the legal and support inboxes
+      (contact and support emails are set to `hello@whatrdp.com`; entity name,
+      address, jurisdiction and company number remain bracketed)
+- [x] Create and monitor the legal and support inboxes — both resolve to the
+      `hello@whatrdp.com` Mailflare inbox (inbound via Cloudflare Email Routing,
+      D-044)
 - [ ] Confirm the registered entity, address, RC number and governing law
 - [ ] Have Nigerian counsel review the terms, privacy and refund positions
 - [ ] If selling to the EU/UK, review the consumer withdrawal waiver and the
