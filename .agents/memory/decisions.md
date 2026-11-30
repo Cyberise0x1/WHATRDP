@@ -561,3 +561,37 @@ Format: `- **D-00N · YYYY-MM-DD · <decider>** — <decision>. <why / consequen
   **How to apply:** keep alert context scalar and credential-free, keep
   customer-facing order errors generic, and use the recorded codes when
   reconciling with the platform.
+
+- **D-044 · 2026-11-30 · CommandCode** — `whatrdp.com` runs office mail through
+  the self-hosted Mailflare Worker (`mailflare`), served at
+  `https://mail.whatrdp.com` (proxied `AAAA 100::` + Worker route
+  `mail.whatrdp.com/*`, because the API token cannot use Workers custom
+  domains). Receiving is Cloudflare Email Routing (apex MX
+  `route1/2/3.mx.cloudflare.net` + apex SPF; catch-all and per-address rules
+  route to the `mailflare` Worker). Outbound stays **Cloudflare Email Sending**
+  (the storefront's `EMAIL_FROM = orders@whatrdp.com` uses the same sending
+  subdomain `4c24ef2a…`). DMARC stays `v=DMARC1; p=reject`. The Mailflare
+  `domains` row must be `status=active` with the real `zone_id` — inbound
+  resolution only delivers active domains, so the original `manual`/`pending`
+  stub would have dropped mail despite correct DNS.
+  **Why:** the owner wants professional `@whatrdp.com` mailboxes without a
+  hosted mail provider, all on the existing Cloudflare account.
+  **How to apply:** never replace the apex MX with another receiver while
+  Cloudflare Email Routing is the chosen inbound path; keep `mail.whatrdp.com`
+  pointing at the `mailflare` Worker; treat the Mailflare domain row's
+  `status`/`zone_id` as authoritative and re-check them after any Mailflare
+  upgrade or domain re-add.
+
+- **D-045 · 2026-11-30 · CommandCode** — Resend is provisioned as an optional
+  **manual** sending fallback for `whatrdp.com` (domain verified; sending
+  records `resend._domainkey` TXT, `send` MX/TXT, `rsend` CNAME published; the
+  `send` MX is on the subdomain so Cloudflare Email Routing is unaffected; key
+  stored as the Worker secret `RESEND_API_KEY`). Active `sending_provider`
+  remains `cloudflare`. There is deliberately **no** cap- or error-based
+  automatic failover — Mailflare uses one sending provider per domain and the
+  switch is manual.
+  **Why:** the owner wanted a backup if Cloudflare sending capacity is ever hit,
+  without disturbing the working Cloudflare path.
+  **How to apply:** to fall back, switch the domain's sending provider to Resend
+  in the Mailflare UI (or set `sending_provider='resend'`); do not add Resend as
+  a *receiving* provider (that would replace the Cloudflare Email Routing MX).
