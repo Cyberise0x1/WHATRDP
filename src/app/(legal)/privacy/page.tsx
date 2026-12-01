@@ -157,9 +157,12 @@ export default function PrivacyPage() {
 
       <h2>9. Cookies and similar technology</h2>
       <p>
-        We do not use advertising or analytics cookies. Cloudflare Turnstile may set a cookie or use
-        browser signals to distinguish humans from automated checkout abuse. The hosted Zeno
-        checkout may use its own cookies and storage; those are governed by Zeno&apos;s policy.
+        We do not use advertising cookies or cookie-based analytics. For aggregate traffic
+        statistics we use Cloudflare Web Analytics, a cookieless measurement service that counts
+        page views without cookies, cross-site identifiers or fingerprinting. Cloudflare Turnstile
+        may set a cookie or use browser signals to distinguish humans from automated checkout abuse.
+        The hosted Zeno checkout may use its own cookies and storage; those are governed by
+        Zeno&apos;s policy.
       </p>
 
       <h2>10. Children</h2>

@@ -595,3 +595,21 @@ Format: `- **D-00N · YYYY-MM-DD · <decider>** — <decision>. <why / consequen
   **How to apply:** to fall back, switch the domain's sending provider to Resend
   in the Mailflare UI (or set `sending_provider='resend'`); do not add Resend as
   a *receiving* provider (that would replace the Cloudflare Email Routing MX).
+
+- **D-046 · 2026-12-01 · user (requested), CommandCode (delivery)** — The
+  storefront adopts cookieless **Cloudflare Web Analytics**. The layout renders
+  the Beacon only when `CF_WEB_ANALYTICS_TOKEN` (a public Worker var, empty by
+  default) is non-empty; the token is carried from the repo variable through
+  `scripts/lib/deployment.ts` in both deploy workflows. CSP now allows
+  `static.cloudflareinsights.com` (script) and `cloudflareinsights.com` (report).
+  The same pass added a custom `not-found.tsx`, a skeleton `loading.tsx`, and
+  restored the OG image on `/anonymous-vps` (its `openGraph` override had
+  dropped `images`). The privacy policy discloses the cookieless service.
+  **Why:** the owner wanted analytics plus the missing 404/loading/OG gaps, with
+  no advertising or consent-banner burden.
+  **Consequence:** with the token unset nothing is emitted (supported no-op);
+  the privacy policy still truthfully says no advertising or cookie analytics.
+  **How to apply:** create a Web Analytics site in Cloudflare, set repo var
+  `CF_WEB_ANALYTICS_TOKEN`, redeploy. Keep the analytics cookieless; adding any
+  cookie/fingerprinting tracker requires a consent flow and a policy change.
+  Do not re-introduce an `openGraph` override without `images` on any page.

@@ -104,6 +104,8 @@ export function deploymentConfig(
       DEPLOYMENT_TARGET: `cloudflare-${environment}`,
       // Public site key; the secret is a Worker secret set out of band.
       TURNSTILE_SITE_KEY: vars.TURNSTILE_SITE_KEY?.trim() ?? "",
+      // Public Cloudflare Web Analytics site token; empty disables the beacon.
+      CF_WEB_ANALYTICS_TOKEN: vars.CF_WEB_ANALYTICS_TOKEN?.trim() ?? "",
       // Cloudflare Email Service sender and the origin used in order links.
       EMAIL_FROM: vars.EMAIL_FROM?.trim() ?? "",
       PUBLIC_BASE_URL: publicBaseUrl,

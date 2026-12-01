@@ -21,6 +21,21 @@ export const metadata: Metadata = {
     title: "Anonymous VPS — No KYC, crypto checkout — WHATRDP",
     description:
       "Anonymous Windows RDP and Linux VPS. No ID, no account, email-only delivery, crypto checkout in USD, EU and US locations.",
+    images: [
+      {
+        url: "/brand/whatrdp-og.png",
+        width: 1200,
+        height: 630,
+        alt: "WHATRDP — anonymous remote desktops, no KYC, crypto checkout.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Anonymous VPS — No KYC, crypto checkout — WHATRDP",
+    description:
+      "Anonymous Windows RDP and Linux VPS. No ID, no account, email-only delivery, crypto checkout in USD, EU and US locations.",
+    images: ["/brand/whatrdp-og.png"],
   },
 };
 

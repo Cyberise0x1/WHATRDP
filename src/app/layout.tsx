@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { OrganizationJsonLd } from "@/components/OrganizationJsonLd";
+import { WebAnalytics } from "@/components/WebAnalytics";
 import { checkoutEnabled } from "@/lib/checkout-policy";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader checkoutOpen={checkoutEnabled()} />
         <main>{children}</main>
         <SiteFooter />
+        <WebAnalytics token={process.env.CF_WEB_ANALYTICS_TOKEN} />
       </body>
     </html>
   );

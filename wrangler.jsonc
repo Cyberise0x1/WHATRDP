@@ -34,6 +34,7 @@
     "PROVISIONING_ENABLED": "false",
     "DEPLOYMENT_TARGET": "cloudflare-staging",
     "TURNSTILE_SITE_KEY": "",
+    "CF_WEB_ANALYTICS_TOKEN": "",
     "EMAIL_FROM": "",
     "PUBLIC_BASE_URL": "",
   },

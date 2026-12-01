@@ -158,6 +158,7 @@ test("wrangler bindings match what the application expects", async () => {
   assert.equal(config.workflows[0].name, "rdpmonster-local-provision");
   assert.deepEqual(config.triggers, { crons: ["*/5 * * * *"] });
   assert.deepEqual(config.send_email, [{ name: "EMAIL" }]);
+  assert.equal(config.vars.CF_WEB_ANALYTICS_TOKEN, "");
   assert.equal(config.vars.EMAIL_FROM, "");
   assert.equal(config.vars.PUBLIC_BASE_URL, "");
   assert.equal(config.compatibility_date, "2026-07-01");

@@ -81,6 +81,7 @@ Provision distinct Workers and D1 databases after approval. Names must end in
 | `STAGING_HOSTNAME`              | Optional custom domain for staging; when set, the public `*.workers.dev` route is disabled and a custom-domain route is created |
 | `PRODUCTION_HOSTNAME`           | Custom domain for production. Set this before a production release; without it the Worker serves only on `*.workers.dev`        |
 | `EMAIL_FROM`                    | Verified Cloudflare Email Service sender, e.g. `WHATRDP <orders@whatrdp.com>`. Empty disables credential email                  |
+| `CF_WEB_ANALYTICS_TOKEN`        | Public Cloudflare Web Analytics site token. Empty disables the cookieless Beacon script                                         |
 | `STAGING_PUBLIC_BASE_URL`       | Bare `https://` origin used in order links, e.g. the staging `*.workers.dev` URL                                                |
 | `PRODUCTION_PUBLIC_BASE_URL`    | Bare `https://` origin used in order links, normally `https://whatrdp.com`                                                      |
 
@@ -97,6 +98,15 @@ shows credentials; the Worker raises `email_not_configured` instead of sending.
 Store **separate** `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` credentials
 in each GitHub environment. Limit tokens to the approved account and required
 Worker/D1 operations; avoid global account keys.
+
+### Analytics
+
+Cloudflare Web Analytics is cookieless and adds no consent burden. Create a site
+for the storefront under **Web Analytics** in the Cloudflare dashboard, copy its
+**site token**, and set the repository variable `CF_WEB_ANALYTICS_TOKEN`. The
+layout renders the Beacon only when the variable is non-empty, and the CSP allows
+`static.cloudflareinsights.com` (script) and `cloudflareinsights.com` (report).
+Leaving it empty is a supported no-op.
 
 In the protected **production** GitHub environment, additionally configure
 `PRODUCTION_POLICY_READ_TOKEN`: a fine-grained GitHub token limited to this one
