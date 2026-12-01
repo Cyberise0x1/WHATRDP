@@ -16,14 +16,14 @@ links are in `src/lib/legal.ts`.
 
 ## Placeholders to replace
 
-| Constant                     | Current value                          | Required before publish                 |
-| ---------------------------- | -------------------------------------- | --------------------------------------- |
-| `LEGAL_ENTITY.legalName`     | `[LEGAL ENTITY NAME]`                  | Registered entity or sole-trader name   |
-| `LEGAL_ENTITY.address`       | `[REGISTERED ADDRESS]`                 | Business address                        |
-| `LEGAL_ENTITY.jurisdiction`  | `[JURISDICTION]`                       | Governing-law country/state             |
-| `LEGAL_ENTITY.companyNumber` | `[COMPANY / RC NUMBER, IF APPLICABLE]` | Registration number or “not applicable” |
-| `LEGAL_ENTITY.contactEmail`  | `hello@whatrdp.com`                    | Monitored legal/privacy inbox           |
-| `LEGAL_ENTITY.supportEmail`  | `hello@whatrdp.com`                    | Monitored support inbox                 |
+| Constant                     | Current value             | Required before publish                 |
+| ---------------------------- | ------------------------- | --------------------------------------- |
+| `LEGAL_ENTITY.legalName`     | `CYBERISE TECHNOLOGY LTD` | Registered entity or sole-trader name   |
+| `LEGAL_ENTITY.address`       | `[REGISTERED ADDRESS]`    | Business address                        |
+| `LEGAL_ENTITY.jurisdiction`  | `Nigeria`                 | Governing-law country/state             |
+| `LEGAL_ENTITY.companyNumber` | `RC2022561`               | Registration number or “not applicable” |
+| `LEGAL_ENTITY.contactEmail`  | `hello@whatrdp.com`       | Monitored legal/privacy inbox           |
+| `LEGAL_ENTITY.supportEmail`  | `hello@whatrdp.com`       | Monitored support inbox                 |
 
 Also replace the generic “5 business days” and “10 business days” commitments in
 the Refund Policy if the operating team cannot meet them.
@@ -59,12 +59,15 @@ the Refund Policy if the operating team cannot meet them.
 ## Go-live checklist
 
 - [ ] Replace every bracketed placeholder in `src/lib/legal.ts`
-      (contact and support emails are set to `hello@whatrdp.com`; entity name,
-      address, jurisdiction and company number remain bracketed)
+      (name = `CYBERISE TECHNOLOGY LTD`, jurisdiction = Nigeria, RC number =
+      `RC2022561`, emails = `hello@whatrdp.com` are set; **registered street
+      address is still bracketed**)
 - [x] Create and monitor the legal and support inboxes — both resolve to the
       `hello@whatrdp.com` Mailflare inbox (inbound via Cloudflare Email Routing,
       D-044)
-- [ ] Confirm the registered entity, address, RC number and governing law
+- [x] Confirm the registered entity, address, RC number and governing law —
+      owner supplied CYBERISE TECHNOLOGY LTD, RC2022561, Nigeria (address
+      pending)
 - [ ] Have Nigerian counsel review the terms, privacy and refund positions
 - [ ] If selling to the EU/UK, review the consumer withdrawal waiver and the
       links-only consent model
