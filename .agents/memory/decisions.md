@@ -613,3 +613,16 @@ Format: `- **D-00N · YYYY-MM-DD · <decider>** — <decision>. <why / consequen
   `CF_WEB_ANALYTICS_TOKEN`, redeploy. Keep the analytics cookieless; adding any
   cookie/fingerprinting tracker requires a consent flow and a policy change.
   Do not re-introduce an `openGraph` override without `images` on any page.
+
+- **D-047 · 2026-12-02 · user (requested), CommandCode (delivery)** — Google
+  discoverability is handled at the edge, not in app code. Search Console
+  verification is the apex DNS TXT record `google-site-verification=UtnMvDwl8…`
+  (record id `3c2e2c9d…`), so no HTML verification tag exists in the app; do not
+  add one. The zone sets Cloudflare **Always Use HTTPS** = `on` (zone
+  `7df42079…`) so `http://` returns 301 to `https://` for apex, `www` and deep
+  paths; HSTS preload is already on.
+  **Why:** the site was already in Google's index but plain HTTP served 200 and
+  the inner pages were not showing in `site:` results.
+  **How to apply:** keep HTTP→HTTPS at the Cloudflare zone setting rather than a
+  Worker redirect; treat sitemap submission/indexing requests as a manual Search
+  Console step (no Google API credentials are provisioned in this environment).
