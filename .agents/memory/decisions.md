@@ -624,5 +624,15 @@ Format: `- **D-00N · YYYY-MM-DD · <decider>** — <decision>. <why / consequen
   **Why:** the site was already in Google's index but plain HTTP served 200 and
   the inner pages were not showing in `site:` results.
   **How to apply:** keep HTTP→HTTPS at the Cloudflare zone setting rather than a
-  Worker redirect; treat sitemap submission/indexing requests as a manual Search
-  Console step (no Google API credentials are provisioned in this environment).
+  Worker redirect.
+
+- **D-048 · 2026-12-02 · CommandCode** — The sitemap's `<lastmod>` is a real
+  content date, `SITE_CONTENT_UPDATED` in `src/lib/site.ts`, not a build-time
+  `new Date()`. Service-account keys are blocked by an org policy, so Search
+  Console work uses an owner-authorized Desktop OAuth client scoped to
+  `webmasters`; "request indexing" stays manual because the Indexing API only
+  covers JobPosting/BroadcastEvent.
+  **Why:** stamping every URL as changed on each request trains Google to ignore
+  `lastmod`, and `/anonymous-vps` was unknown to Google despite being linked.
+  **How to apply:** bump `SITE_CONTENT_UPDATED` whenever public copy changes;
+  never reintroduce a dynamic timestamp in `sitemap.ts`.
