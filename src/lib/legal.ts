@@ -1,9 +1,8 @@
-export const LEGAL_LAST_UPDATED = "1 December 2026";
+export const LEGAL_LAST_UPDATED = "2 December 2026";
 
 export const LEGAL_ENTITY = {
   tradingName: "WHATRDP",
   legalName: "CYBERISE TECHNOLOGY LTD",
-  address: "[REGISTERED ADDRESS]",
   jurisdiction: "Nigeria",
   companyNumber: "RC2022561",
   contactEmail: "hello@whatrdp.com",

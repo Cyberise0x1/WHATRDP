@@ -25,7 +25,7 @@ export default function TermsPage() {
 
       <h2>1. Who we are</h2>
       <p>
-        WHATRDP is a trading name of {LEGAL_ENTITY.legalName}, registered at {LEGAL_ENTITY.address},{" "}
+        WHATRDP is a trading name of {LEGAL_ENTITY.legalName}, registered in{" "}
         {LEGAL_ENTITY.jurisdiction}. Company or registration number: {LEGAL_ENTITY.companyNumber}.
         WHATRDP is a Cyberise project. You can contact us at <LegalContact />.
       </p>

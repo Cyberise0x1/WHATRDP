@@ -1,8 +1,8 @@
-# Legal pages — draft and go-live checklist
+# Legal pages — go-live checklist
 
-Status: **draft**. The pages exist and are linked from the footer, checkout and
-order page, but they contain bracketed placeholders and have not been reviewed by
-a lawyer. Do not publish them until the checklist below is complete.
+Status: **published**. The pages exist and are linked from the footer, checkout and
+order page, and contain no bracketed placeholders. The registered street address is
+intentionally omitted. They have not been reviewed by a lawyer.
 
 Routes:
 
@@ -19,7 +19,7 @@ links are in `src/lib/legal.ts`.
 | Constant                     | Current value             | Required before publish                 |
 | ---------------------------- | ------------------------- | --------------------------------------- |
 | `LEGAL_ENTITY.legalName`     | `CYBERISE TECHNOLOGY LTD` | Registered entity or sole-trader name   |
-| `LEGAL_ENTITY.address`       | `[REGISTERED ADDRESS]`    | Business address                        |
+| `LEGAL_ENTITY.address`       | _(intentionally omitted)_ | Not published                           |
 | `LEGAL_ENTITY.jurisdiction`  | `Nigeria`                 | Governing-law country/state             |
 | `LEGAL_ENTITY.companyNumber` | `RC2022561`               | Registration number or “not applicable” |
 | `LEGAL_ENTITY.contactEmail`  | `hello@whatrdp.com`       | Monitored legal/privacy inbox           |
@@ -58,10 +58,10 @@ the Refund Policy if the operating team cannot meet them.
 
 ## Go-live checklist
 
-- [ ] Replace every bracketed placeholder in `src/lib/legal.ts`
+- [x] Replace every bracketed placeholder in `src/lib/legal.ts`
       (name = `CYBERISE TECHNOLOGY LTD`, jurisdiction = Nigeria, RC number =
-      `RC2022561`, emails = `hello@whatrdp.com` are set; **registered street
-      address is still bracketed**)
+      `RC2022561`, emails = `hello@whatrdp.com` are set; the registered street
+      address is intentionally omitted)
 - [x] Create and monitor the legal and support inboxes — both resolve to the
       `hello@whatrdp.com` Mailflare inbox (inbound via Cloudflare Email Routing,
       D-044)

@@ -9,8 +9,8 @@ export default function LegalLayout({ children }: { children: React.ReactNode })
       <footer className="legal-meta">
         <p>
           Last updated {LEGAL_LAST_UPDATED}. These policies apply to {LEGAL_ENTITY.website} and are
-          operated by {LEGAL_ENTITY.legalName}, {LEGAL_ENTITY.address}, {LEGAL_ENTITY.jurisdiction}.
-          Contact: <LegalContact />.
+          operated by {LEGAL_ENTITY.legalName}, {LEGAL_ENTITY.jurisdiction}. Contact:{" "}
+          <LegalContact />.
         </p>
         <nav className="legal-links" aria-label="Legal policies">
           {LEGAL_LINKS.map((link) => (

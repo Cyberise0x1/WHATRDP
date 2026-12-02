@@ -25,9 +25,9 @@ export default function PrivacyPage() {
 
       <h2>1. Who is responsible</h2>
       <p>
-        {LEGAL_ENTITY.legalName}, {LEGAL_ENTITY.address}, {LEGAL_ENTITY.jurisdiction}, is the
-        controller of the personal data described here. WHATRDP is its trading name and a Cyberise
-        project. Privacy questions and requests: <LegalContact />.
+        {LEGAL_ENTITY.legalName}, {LEGAL_ENTITY.jurisdiction}, is the controller of the personal
+        data described here. WHATRDP is its trading name and a Cyberise project. Privacy questions
+        and requests: <LegalContact />.
       </p>
 
       <h2>2. What we collect</h2>
