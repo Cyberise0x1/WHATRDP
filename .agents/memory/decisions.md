@@ -636,3 +636,35 @@ Format: `- **D-00N · YYYY-MM-DD · <decider>** — <decision>. <why / consequen
   `lastmod`, and `/anonymous-vps` was unknown to Google despite being linked.
   **How to apply:** bump `SITE_CONTENT_UPDATED` whenever public copy changes;
   never reintroduce a dynamic timestamp in `sitemap.ts`.
+
+- **D-049 · 2026-12-02 · user (requested), CommandCode (assessment)** — **No
+  customer accounts.** Better Auth is evaluated and deliberately not adopted for
+  the storefront. Customers stay identified by the order token only: 24 random
+  bytes, base64url, stored plaintext and used as a bearer lookup
+  (`repository.ts`). The "no KYC, no account, email-only delivery" promise on
+  the homepage and in the legal pages is a product decision, not a gap; adding
+  sign-in would be a positioning and privacy-policy change, not an upgrade.
+  **Why:** auth would contradict the one thing the product sells. No auth library
+  exists in the tree today (five dependencies total), and none of the storefront
+  flows need a user identity.
+  **How to apply:** do not add `better-auth`, Clerk, NextAuth or any session table
+  to serve customers. Keep the token as a bearer credential: treat leaking it as
+  a compromise and rotate it in the database.
+
+- **D-050 · 2026-12-02 · CommandCode (assessment, deferred)** — If an **operator
+  cockpit** is built, Better Auth is the chosen library for *staff only*. It runs
+  on the existing stack: a per-request instance over `env.DB` (the same
+  `getCloudflareContext({ async: true })` pattern as `database.cloudflare.ts`),
+  its own forward migration for `user`/`session`/`account`/`verification`, and
+  the existing Cloudflare `EMAIL` binding for `emailOTP`/`magicLink` send. Use
+  `databaseHooks.user.create.before` with an email allowlist for sign-up, and
+  `session.cookieCache` (`compact`, ~5 min) only for staff, accepting that a
+  revoked session stays live on other devices until the cache expires.
+  **Why:** the alerting and power/order action paths currently have no actor —
+  `power-actions.ts` and `order-actions.ts` are driven by a bearer token, so
+  "who rebooted this server" is unanswerable. A staff identity makes every alert
+  and audit row carry a real `user_id`.
+  **How to apply:** scope it to staff surfaces only; never expose it to
+  customers. Do not copy third-party tutorials that add Kysely or Drizzle — the
+  D1 adapter needs neither, and schema generation can run against D1 directly.
+  Treat `better-auth` and its plugins as dependencies you must pin and upgrade.
