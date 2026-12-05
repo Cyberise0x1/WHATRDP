@@ -65,7 +65,7 @@ export function deploymentConfig(
       throw new Error("An approved public base URL must be a bare https:// origin");
     }
   }
-  const betterAuthUrl = vars.BETTER_AUTH_URL?.trim() ?? "";
+  const betterAuthUrl = vars[`${prefix}_BETTER_AUTH_URL`]?.trim() ?? "";
   if (betterAuthUrl) {
     let parsed: URL;
     try {

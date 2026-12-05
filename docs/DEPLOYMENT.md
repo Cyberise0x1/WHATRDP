@@ -87,7 +87,8 @@ Provision distinct Workers and D1 databases after approval. Names must end in
 | `STAGING_PUBLIC_BASE_URL`       | Bare `https://` origin used in order links, e.g. the staging `*.workers.dev` URL                                                |
 | `PRODUCTION_PUBLIC_BASE_URL`    | Bare `https://` origin used in order links, normally `https://whatrdp.com`                                                      |
 | `STAFF_EMAILS`                  | Comma-separated staff allowlist for the operator console. Empty admits nobody (fails closed)                                    |
-| `BETTER_AUTH_URL`               | Bare `https://` origin Better Auth uses for the environment; must match the public origin                                       |
+| `STAGING_BETTER_AUTH_URL`       | Bare `https://` origin staging Better Auth uses; normally the staging `*.workers.dev` URL                                       |
+| `PRODUCTION_BETTER_AUTH_URL`    | Bare `https://` origin production Better Auth uses; normally `https://whatrdp.com`                                              |
 
 ### Credential email domain
 

@@ -44,7 +44,7 @@ jobs:
           CF_WEB_ANALYTICS_TOKEN: ${{ vars.CF_WEB_ANALYTICS_TOKEN }}
           EMAIL_FROM: ${{ vars.EMAIL_FROM }}
           STAFF_EMAILS: ${{ vars.STAFF_EMAILS }}
-          BETTER_AUTH_URL: ${{ vars.BETTER_AUTH_URL }}
+          STAGING_BETTER_AUTH_URL: ${{ vars.STAGING_BETTER_AUTH_URL }}
           PRODUCTION_D1_DATABASE_ID: ${{ vars.PRODUCTION_D1_DATABASE_ID }}
       - name: Verify schema and deploy the normal Worker
         run: |

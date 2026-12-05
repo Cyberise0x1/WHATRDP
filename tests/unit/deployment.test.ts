@@ -248,7 +248,7 @@ test("staff console vars are normalised and validated", () => {
     {
       ...approved,
       STAFF_EMAILS: " Owner@Example.test , ops@example.test ",
-      BETTER_AUTH_URL: "https://staging.example.test",
+      STAGING_BETTER_AUTH_URL: "https://staging.example.test",
     },
     {},
   );
@@ -267,6 +267,33 @@ test("staff console vars are normalised and validated", () => {
     "https://whatrdp.com/",
     "not-a-url",
   ]) {
-    assert.throws(() => deploymentConfig("staging", { ...approved, BETTER_AUTH_URL: invalid }, {}));
+    assert.throws(() =>
+      deploymentConfig("staging", { ...approved, STAGING_BETTER_AUTH_URL: invalid }, {}),
+    );
   }
+});
+
+test("the Better Auth URL is per environment", () => {
+  const staging = deploymentConfig(
+    "staging",
+    { ...approved, STAGING_BETTER_AUTH_URL: "https://staging.example.test" },
+    {},
+  );
+  assert.equal(staging.vars.BETTER_AUTH_URL, "https://staging.example.test");
+
+  const production = deploymentConfig(
+    "production",
+    { ...approved, PRODUCTION_BETTER_AUTH_URL: "https://whatrdp.com" },
+    {},
+  );
+  assert.equal(production.vars.BETTER_AUTH_URL, "https://whatrdp.com");
+  assert.notEqual(production.vars.BETTER_AUTH_URL, staging.vars.BETTER_AUTH_URL);
+
+  // A value only for the other environment must not leak across.
+  const stagingNoUrl = deploymentConfig(
+    "staging",
+    { ...approved, PRODUCTION_BETTER_AUTH_URL: "https://whatrdp.com" },
+    {},
+  );
+  assert.equal(stagingNoUrl.vars.BETTER_AUTH_URL, "");
 });
