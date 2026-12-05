@@ -15,9 +15,11 @@ retryable and never cancel an order.
 Order URLs are **bearer credentials**: anyone with a valid link can view that
 order and, once `ACTIVE`, its revealed server credentials and power controls
 (start, reboot, graceful shutdown and force-off). The owner accepted bearer
-links as the access model for the controlled pilot (D-022, extended by D-039);
-customer accounts and ownership checks remain future hardening, not a current
-feature. Delete, reinstall, rescue, console access and password reset are not
+links as the access model for the controlled pilot (D-022, extended by D-039).
+Optional customer accounts (D-051) add a signed-in order list using emailed
+one-time codes, but the token remains the primary credential and ownership
+checks beyond email verification are still future hardening. Delete, reinstall,
+rescue, console access and password reset are not
 exposed through the order link. Power actions are rate-limited per order to one
 accepted request per 10 seconds and recorded in the `power_actions` audit table
 (order id, action, outcome and timestamps only; never credentials or tokens).
@@ -26,14 +28,23 @@ Responses and pages are `private, no-store` with `no-referrer` and
 `X-Robots-Tag: noindex`, and order tokens must never be logged or shared.
 A per-IP checkout rate limit and Turnstile verification are deployed (D-023);
 both Turnstile keys are configured on staging and production. Operational
-alerting is implemented (D-028/D-029); staff access controls remain out of scope
-for the pilot.
+alerting is implemented (D-028/D-029). The staff console requires a
+`STAFF_EMAILS` allowlist entry and no `staff_revocations` row on every request;
+the `role` column is informational and is never the authorization check.
+Customer sign-in uses the same Better Auth instance, but customer sessions are
+only accepted by `/account` pages. Sign-in codes are single-use and expire after
+10 minutes; OTP sends for non-staff addresses are Turnstile-gated when the
+secret is configured.
 
 ## Secrets and stored data
 
 - Runtime bindings: `RDP_MONSTER_API_TOKEN`, `APP_SECRET`, `RDPM_WEBHOOK_SECRET`,
-  `ZENO_WEBHOOK_SECRET`, the optional `ALERT_WEBHOOK_URL`, and the Cloudflare
-  Email Service `EMAIL` send binding with `EMAIL_FROM` / `PUBLIC_BASE_URL` vars.
+  `ZENO_WEBHOOK_SECRET`, `BETTER_AUTH_SECRET`, the optional `ALERT_WEBHOOK_URL`,
+  and the Cloudflare Email Service `EMAIL` send binding with `EMAIL_FROM` /
+  `PUBLIC_BASE_URL` vars. `STAFF_EMAILS` and `BETTER_AUTH_URL` are public vars.
+- Better Auth session cookies are `httpOnly`, `SameSite=Lax`, sent only over
+  HTTPS in deployed environments, and expire after 8 hours. Never log session
+  tokens or sign-in codes.
 - Credential email deliberately contains the server password (owner decision,
   D-031). It is sent over provider TLS but is stored by the recipient's mail
   service and survives forwarding: treat the mailbox as part of the credential.

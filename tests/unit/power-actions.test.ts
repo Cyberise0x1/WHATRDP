@@ -115,7 +115,10 @@ after(async () => {
 
 test("rejects actions outside the allowlist without a supplier call", async () => {
   const order = await makeActiveOrder();
-  const result = await performPowerAction(order.token, { action: "delete" });
+  const result = await performPowerAction(
+    { kind: "customer", token: order.token },
+    { action: "delete" },
+  );
   assert.equal(result.ok, false);
   if (!result.ok) {
     assert.equal(result.status, 400);
@@ -131,7 +134,10 @@ test("refuses power actions for an order that is not active", async () => {
     cycle: "MONTHLY",
     amountCents: 1599,
   });
-  const result = await performPowerAction(order.token, { action: "start" });
+  const result = await performPowerAction(
+    { kind: "customer", token: order.token },
+    { action: "start" },
+  );
   assert.equal(result.ok, false);
   if (!result.ok) {
     assert.equal(result.status, 409);
@@ -144,7 +150,10 @@ test("sends an allowlisted action and returns the refreshed power state", async 
   const order = await makeActiveOrder();
   stubSupplier({ serverPower: "RUNNING" });
 
-  const result = await performPowerAction(order.token, { action: "reboot" });
+  const result = await performPowerAction(
+    { kind: "customer", token: order.token },
+    { action: "reboot" },
+  );
   assert.equal(result.ok, true);
   if (result.ok) {
     assert.equal(result.power, "RUNNING");
@@ -162,7 +171,10 @@ test("power actions are rate limited per order and audited", async () => {
   const order = await makeActiveOrder();
   stubSupplier({ serverPower: "RUNNING" });
 
-  const first = await performPowerAction(order.token, { action: "reboot" });
+  const first = await performPowerAction(
+    { kind: "customer", token: order.token },
+    { action: "reboot" },
+  );
   assert.equal(first.ok, true);
 
   const db = await getDatabase();
@@ -176,7 +188,10 @@ test("power actions are rate limited per order and audited", async () => {
   );
 
   const callsAfterFirst = calls.length;
-  const limited = await performPowerAction(order.token, { action: "start" });
+  const limited = await performPowerAction(
+    { kind: "customer", token: order.token },
+    { action: "start" },
+  );
   assert.equal(limited.ok, false);
   if (!limited.ok) {
     assert.equal(limited.status, 429);
@@ -190,7 +205,10 @@ test("power actions are rate limited per order and audited", async () => {
     .bind(new Date(Date.now() - POWER_REFRESH_INTERVAL_MS - 1_000).toISOString(), order.id)
     .all();
 
-  const retried = await performPowerAction(order.token, { action: "start" });
+  const retried = await performPowerAction(
+    { kind: "customer", token: order.token },
+    { action: "start" },
+  );
   assert.equal(retried.ok, true);
   const outcomes = await db
     .prepare("SELECT outcome FROM power_actions WHERE order_id = ? ORDER BY id")
@@ -206,7 +224,10 @@ test("marks the order cancelled when the supplier reports the server missing", a
   const order = await makeActiveOrder();
   stubSupplier({ actionStatus: 404, actionBody: { error: "not_found" } });
 
-  const result = await performPowerAction(order.token, { action: "shutdown" });
+  const result = await performPowerAction(
+    { kind: "customer", token: order.token },
+    { action: "shutdown" },
+  );
   assert.equal(result.ok, false);
   if (!result.ok) {
     assert.equal(result.status, 409);
@@ -225,7 +246,10 @@ test("maps a supplier conflict without changing the order", async () => {
   const order = await makeActiveOrder();
   stubSupplier({ actionStatus: 409, actionBody: { error: "service_not_active" } });
 
-  const result = await performPowerAction(order.token, { action: "start" });
+  const result = await performPowerAction(
+    { kind: "customer", token: order.token },
+    { action: "start" },
+  );
   assert.equal(result.ok, false);
   if (!result.ok) {
     assert.equal(result.status, 409);
@@ -252,7 +276,10 @@ test("a failed power action raises a WHATRDP alert carrying the platform error",
   };
   resetAlertThrottle();
   try {
-    const result = await performPowerAction(order.token, { action: "reboot" });
+    const result = await performPowerAction(
+      { kind: "customer", token: order.token },
+      { action: "reboot" },
+    );
     assert.equal(result.ok, false);
     if (!result.ok) {
       assert.equal(result.status, 502);
@@ -321,4 +348,32 @@ test("a failed forced refresh keeps a live order unchanged", async () => {
   const stored = await repo.byId(order.id);
   assert.equal(stored?.status, "ACTIVE");
   assert.equal(stored?.error, null);
+});
+
+test("a customer action records no actor, a staff action records the session user", async () => {
+  const order = await makeActiveOrder();
+  stubSupplier();
+
+  const customer = await performPowerAction(
+    { kind: "customer", token: order.token },
+    { action: "start" },
+  );
+  assert.equal(customer.ok, true);
+
+  const customerRow = await repo.recentActivity(1).then((rows) => rows[0]);
+  assert.equal(customerRow.actor_id, null);
+
+  // The cooldown is per order, so move past it before the staff action.
+  const db = await getDatabase();
+  await db.prepare("DELETE FROM power_actions").all();
+
+  const staff = await performPowerAction(
+    { kind: "staff", orderId: order.id, actorId: "user_fixture_1" },
+    { action: "reboot" },
+  );
+  assert.equal(staff.ok, true);
+
+  const staffRow = await repo.recentActivity(1).then((rows) => rows[0]);
+  assert.equal(staffRow.actor_id, "user_fixture_1");
+  assert.equal(staffRow.action, "reboot");
 });

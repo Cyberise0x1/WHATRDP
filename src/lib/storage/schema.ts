@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS orders (
   amount_cents INTEGER NOT NULL,
   status TEXT NOT NULL DEFAULT 'PENDING_PAYMENT',
   email TEXT,
+  user_id TEXT,
   service_id TEXT,
   primary_ip TEXT,
   power_state TEXT,
@@ -31,6 +32,7 @@ CREATE TABLE IF NOT EXISTS orders (
 );
 CREATE INDEX IF NOT EXISTS idx_orders_service ON orders(service_id);
 CREATE INDEX IF NOT EXISTS idx_orders_payment_reference ON orders(payment_reference);
+CREATE INDEX IF NOT EXISTS idx_orders_user ON orders(user_id);
 CREATE TABLE IF NOT EXISTS webhook_events (
   svix_id TEXT PRIMARY KEY,
   type TEXT NOT NULL,
@@ -41,11 +43,14 @@ CREATE TABLE IF NOT EXISTS power_actions (
   order_id INTEGER NOT NULL,
   action TEXT NOT NULL,
   outcome TEXT NOT NULL,
+  actor_id TEXT,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_power_actions_order_created
   ON power_actions(order_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_power_actions_actor
+  ON power_actions(actor_id, created_at DESC);
 CREATE TABLE IF NOT EXISTS backup_heartbeat (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   environment TEXT NOT NULL,

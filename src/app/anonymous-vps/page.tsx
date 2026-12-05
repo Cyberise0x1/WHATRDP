@@ -14,13 +14,13 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Anonymous VPS — No KYC, crypto checkout — WHATRDP",
   description:
-    "Anonymous Windows RDP and Linux VPS. No ID, no account, email-only delivery, crypto checkout in USD, EU and US locations.",
+    "Anonymous Windows RDP and Linux VPS. No ID, no account needed, email delivery with an optional account, crypto checkout in USD, EU and US locations.",
   alternates: { canonical: "/anonymous-vps" },
   openGraph: {
     url: "/anonymous-vps",
     title: "Anonymous VPS — No KYC, crypto checkout — WHATRDP",
     description:
-      "Anonymous Windows RDP and Linux VPS. No ID, no account, email-only delivery, crypto checkout in USD, EU and US locations.",
+      "Anonymous Windows RDP and Linux VPS. No ID, no account needed, email delivery with an optional account, crypto checkout in USD, EU and US locations.",
     images: [
       {
         url: "/brand/whatrdp-og.png",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Anonymous VPS — No KYC, crypto checkout — WHATRDP",
     description:
-      "Anonymous Windows RDP and Linux VPS. No ID, no account, email-only delivery, crypto checkout in USD, EU and US locations.",
+      "Anonymous Windows RDP and Linux VPS. No ID, no account needed, email delivery with an optional account, crypto checkout in USD, EU and US locations.",
     images: ["/brand/whatrdp-og.png"],
   },
 };
@@ -69,13 +69,13 @@ export default async function AnonymousVpsPage() {
       <Hero
         plan={shop?.plans[0] ?? null}
         checkoutOpen={checkoutOpen}
-        kicker="NO KYC · NO ACCOUNT · CRYPTO ONLY"
+        kicker="NO KYC · NO ACCOUNT NEEDED · CRYPTO ONLY"
         title={
           <>
             A server that doesn&apos;t <span className="accent-line">need your name.</span>
           </>
         }
-        lede="Windows RDP and Linux VPS with full administrator access. Email is the only identifier: no ID, no phone, no account. Pay in USD crypto and connect when provisioning finishes."
+        lede="Windows RDP and Linux VPS with full administrator access. Email is the only identifier we ask for: no ID, no phone, no account needed. Pay in USD crypto and connect when provisioning finishes. An account is optional."
         primaryLabel="DEPLOY ANONYMOUSLY"
         secondaryHref="#privacy"
         secondaryLabel="WHAT ANONYMOUS MEANS"

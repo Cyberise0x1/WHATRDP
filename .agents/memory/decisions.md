@@ -668,3 +668,23 @@ Format: `- **D-00N · YYYY-MM-DD · <decider>** — <decision>. <why / consequen
   customers. Do not copy third-party tutorials that add Kysely or Drizzle — the
   D1 adapter needs neither, and schema generation can run against D1 directly.
   Treat `better-auth` and its plugins as dependencies you must pin and upgrade.
+
+- **D-051 · 2026-12-04 · user (requested), CommandCode (delivery)** — **Optional
+  customer accounts.** Checkout and delivery remain email-only and the order
+  token remains the access model. After purchase, a customer can sign in with a
+  6-digit code sent to the order email (Better Auth `emailOTP`, no password) to
+  see every order paid with that address. Orders are auto-linked by verified
+  email on the first account visit (`orders.user_id`, forward migration `0009`);
+  an order already linked to another user is never reassigned. Marketing and
+  legal copy changes from “no account” to “no account needed”. Staff
+  authorization is re-checked on every request against `STAFF_EMAILS` and
+  `staff_revocations`; the `role` column is informational only.
+  **Why:** optional accounts improve repeat-purchase support without adding
+  pre-payment friction or changing the anonymous checkout promise. Sharing one
+  Better Auth instance means a customer session must be untrusted on every staff
+  surface, and “a session exists” is not authorization.
+  **How to apply:** keep `/account` session-only and `/staff` allowlist-only;
+  never make an account mandatory for checkout or delivery; never link orders by
+  email without proving control of the address with the one-time code. Keep
+  `BETTER_AUTH_SECRET` a Worker secret. This supersedes the customer-account
+  prohibition in D-049 and extends D-050 to customers.

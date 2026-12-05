@@ -14,6 +14,7 @@ import {
 } from "@/lib/catalog-labels";
 import { CHECKOUT_UNAVAILABLE_MESSAGE } from "@/lib/checkout-config";
 import { LEGAL_LINKS } from "@/lib/legal";
+import { loadTurnstileScript, turnstileApi } from "@/lib/turnstile-client";
 
 interface Props {
   plans: ShopPlan[];
@@ -21,18 +22,6 @@ interface Props {
   turnstileSiteKey?: string;
   checkoutAvailable: boolean;
 }
-
-interface TurnstileApi {
-  getResponse(): string | undefined;
-  reset(): void;
-}
-
-function turnstileApi(): TurnstileApi | undefined {
-  if (typeof window === "undefined") return undefined;
-  return (window as unknown as { turnstile?: TurnstileApi }).turnstile;
-}
-
-const TURNSTILE_SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js";
 
 function cycleLabel(cycle: Cycle): string {
   if (cycle === "MONTHLY") return "1 MO";
@@ -52,14 +41,7 @@ export function PlansConsole({ plans, osTemplates, turnstileSiteKey, checkoutAva
 
   useEffect(() => {
     if (!turnstileSiteKey) return;
-    const id = "cf-turnstile-script";
-    if (document.getElementById(id)) return;
-    const script = document.createElement("script");
-    script.id = id;
-    script.src = TURNSTILE_SCRIPT;
-    script.async = true;
-    script.defer = true;
-    document.head.appendChild(script);
+    loadTurnstileScript();
   }, [turnstileSiteKey]);
 
   async function startCheckout(sku: string) {

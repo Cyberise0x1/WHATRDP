@@ -58,3 +58,28 @@ export async function claimPayment(
 ) {
   return (await store()).claimPayment(id, reference, amount, currency);
 }
+
+export async function orderStatusCounts() {
+  return (await store()).statusCounts();
+}
+export async function powerHistoryForOrder(orderId: number, limit = 25) {
+  return (await store()).powerHistoryForOrder(orderId, limit);
+}
+export async function recentActivity(limit = 100) {
+  return (await store()).recentActivity(limit);
+}
+export async function claimPowerActionForActor(
+  orderId: number,
+  action: string,
+  actorId: string | null,
+  cooldownMs?: number,
+) {
+  return (await store()).claimPowerActionForActor(orderId, action, actorId, cooldownMs);
+}
+
+export async function claimOrdersForUser(userId: string, email: string) {
+  return (await store()).claimOrdersForUser(userId, email);
+}
+export async function ordersForUser(userId: string, limit?: number) {
+  return (await store()).ordersForUser(userId, limit);
+}

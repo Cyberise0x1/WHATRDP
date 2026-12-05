@@ -65,6 +65,26 @@ export function deploymentConfig(
       throw new Error("An approved public base URL must be a bare https:// origin");
     }
   }
+  const betterAuthUrl = vars.BETTER_AUTH_URL?.trim() ?? "";
+  if (betterAuthUrl) {
+    let parsed: URL;
+    try {
+      parsed = new URL(betterAuthUrl);
+    } catch {
+      throw new Error("BETTER_AUTH_URL must be a bare https:// origin");
+    }
+    if (parsed.protocol !== "https:" || parsed.origin !== betterAuthUrl) {
+      throw new Error("BETTER_AUTH_URL must be a bare https:// origin");
+    }
+  }
+  // Fail closed: an entry that is not an address must not silently grant access,
+  // and an unparseable list would be worse than an empty one.
+  const staffEmails = (vars.STAFF_EMAILS ?? "")
+    .split(",")
+    .map((entry) => entry.trim().toLowerCase())
+    .filter((entry) => entry.length > 0);
+  const invalidStaff = staffEmails.filter((email) => !/^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/.test(email));
+  if (invalidStaff.length) throw new Error("STAFF_EMAILS must contain bare email addresses");
   return {
     ...base,
     name,
@@ -109,6 +129,9 @@ export function deploymentConfig(
       // Cloudflare Email Service sender and the origin used in order links.
       EMAIL_FROM: vars.EMAIL_FROM?.trim() ?? "",
       PUBLIC_BASE_URL: publicBaseUrl,
+      // Staff console. Grants are deploy-time; revocations are database rows.
+      STAFF_EMAILS: staffEmails.join(","),
+      BETTER_AUTH_URL: betterAuthUrl,
     },
     // A configured hostname becomes a custom domain and the public
     // *.workers.dev route is disabled. Without one, the Worker stays on

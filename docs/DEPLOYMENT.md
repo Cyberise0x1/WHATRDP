@@ -11,7 +11,9 @@ certificate. Staging serves
 `https://whatrdp-staging.cyberise2020.workers.dev`. Worker secrets
 `APP_SECRET`, `RDP_MONSTER_API_TOKEN`, `RDPM_WEBHOOK_SECRET`, `ZENO_API_KEY`,
 `ZENO_WEBHOOK_SECRET`, `TURNSTILE_SECRET_KEY` and `ALERT_WEBHOOK_URL` are set on
-both through the dashboard (Telegram, 2026-11-01). Credential email uses the
+both through the dashboard (Telegram, 2026-11-01). The staff/account auth surfaces
+also require the Worker secret `BETTER_AUTH_SECRET` on both (D-051). Generate it
+with `openssl rand -base64 32` and never print or commit it. Credential email uses the
 Cloudflare Email Service `send_email` binding (`EMAIL`); the domain is onboarded
 and `EMAIL_FROM` is set. The storefront renders and `/api/catalog` returns 200.
 Staging ran one real order (order 4, $15.99 USDC) to `ACTIVE` and delivered its
@@ -84,6 +86,8 @@ Provision distinct Workers and D1 databases after approval. Names must end in
 | `CF_WEB_ANALYTICS_TOKEN`        | Public Cloudflare Web Analytics site token. Empty disables the cookieless Beacon script                                         |
 | `STAGING_PUBLIC_BASE_URL`       | Bare `https://` origin used in order links, e.g. the staging `*.workers.dev` URL                                                |
 | `PRODUCTION_PUBLIC_BASE_URL`    | Bare `https://` origin used in order links, normally `https://whatrdp.com`                                                      |
+| `STAFF_EMAILS`                  | Comma-separated staff allowlist for the operator console. Empty admits nobody (fails closed)                                    |
+| `BETTER_AUTH_URL`               | Bare `https://` origin Better Auth uses for the environment; must match the public origin                                       |
 
 ### Credential email domain
 
@@ -135,6 +139,14 @@ backup, and reconcile real orders before any remote change.
 the `power_actions` audit/throttle table. It was applied to staging and
 production on 2026-11-04. It is additive and nullable; rolling back the Worker
 alone leaves the table and columns in place, which is safe.
+
+`0008_staff_auth.sql` adds the Better Auth core tables, staff revocations and
+`power_actions.actor_id`. `0009_customer_accounts.sql` adds nullable
+`orders.user_id` and `idx_orders_user` (D-051). Both are additive; `0009` must be
+applied manually before a release that uses it. Rolling back the Worker leaves
+the nullable column and index in place, which is safe. The release check fails
+if either migration is pending, so apply them through the approved migration
+process first.
 
 The immutable baseline contains the historical gateway column. The additive
 second migration copies it to `payment_reference` and supplies USD currency.

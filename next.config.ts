@@ -70,12 +70,28 @@ const nextConfig: NextConfig = {
       ],
     }));
 
+    // Staff and account consoles plus auth endpoints: never cached, never indexed.
+    const privateHeaders = [
+      "/staff/:path*",
+      "/account/:path*",
+      "/api/staff/:path*",
+      "/api/auth/:path*",
+    ].map((source) => ({
+      source,
+      headers: [
+        { key: "Cache-Control", value: "private, no-store" },
+        { key: "Referrer-Policy", value: "same-origin" },
+        { key: "X-Robots-Tag", value: "noindex, nofollow" },
+      ],
+    }));
+
     return [
       {
         source: "/:path*",
         headers: securityHeaders,
       },
       ...orderHeaders,
+      ...privateHeaders,
     ];
   },
 };

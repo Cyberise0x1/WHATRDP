@@ -217,8 +217,15 @@ test("the renderer always includes the order link when a base URL is configured"
   assert.match(message.text, /https:\/\/whatrdp\.com\/refund/);
   assert.match(message.text, /https:\/\/whatrdp\.com\/privacy/);
   assert.match(message.text, /https:\/\/whatrdp\.com\/acceptable-use/);
+  assert.match(message.text, /https:\/\/whatrdp\.com\/account/);
   assert.match(message.html ?? "", /href="https:\/\/whatrdp\.com\/terms"/);
   assert.match(message.html ?? "", /href="https:\/\/whatrdp\.com\/acceptable-use"/);
+  assert.match(message.html ?? "", /href="https:\/\/whatrdp\.com\/account"/);
+
+  // The optional account line must never carry the bearer order token.
+  const accountLine = message.text.split("\n").find((line) => line.includes("/account"));
+  assert.ok(accountLine);
+  assert.doesNotMatch(accountLine, /token_fixture/);
   assert.equal(message.subject, "Your WHATRDP server is ready (#9)");
 });
 
@@ -235,6 +242,8 @@ test("the renderer omits policy links when no public base URL is configured", ()
   const message = renderCredentialsEmail(order, "pw");
   assert.doesNotMatch(message.text, /\/terms/);
   assert.doesNotMatch(message.text, /\/refund/);
+  assert.doesNotMatch(message.text, /\/account/);
   assert.doesNotMatch(message.html ?? "", /\/terms/);
   assert.doesNotMatch(message.html ?? "", /\/acceptable-use/);
+  assert.doesNotMatch(message.html ?? "", /\/account/);
 });

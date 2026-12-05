@@ -8,7 +8,7 @@ export function FinalCta() {
           <br />
           Connect.
         </h2>
-        <p>No KYC, no account. Pay in USD crypto; we provision, you connect.</p>
+        <p>No KYC, no account needed. Pay in USD crypto; we provision, you connect.</p>
       </div>
       <a className="button primary" href="#catalogue">
         DEPLOY ANONYMOUSLY

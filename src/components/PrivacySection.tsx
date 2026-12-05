@@ -18,8 +18,8 @@ const PILLARS = [
   },
   {
     label: "Accounts",
-    value: "NONE",
-    detail: "The order link is the credential; keep it private.",
+    value: "OPTIONAL",
+    detail: "No account is needed. Sign in with an emailed code to keep orders together.",
   },
 ] as const;
 
@@ -32,8 +32,9 @@ export function PrivacySection({ index = "04" }: { index?: string }) {
       <div className="section-head">
         <h2>Anonymous by design.</h2>
         <p>
-          No identity check, no customer account, no card trail. Email is the only identifier we ask
-          for, and crypto is the only payment rail.
+          No identity check, no card trail. Email is the only identifier we ask for, and crypto is
+          the only payment rail. An account is optional and never required to buy or receive
+          credentials.
         </p>
       </div>
 

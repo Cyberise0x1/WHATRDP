@@ -22,6 +22,11 @@ export const HOME_FAQ_ITEMS: FaqItem[] = [
       "No. We do not ask for a government ID, phone number, selfie, card or billing address. Checkout requires an email address so we can deliver your credentials.",
   },
   {
+    question: "Do I need an account?",
+    answer:
+      "No. Checkout and delivery work with just an email. After purchase you can optionally sign in with an emailed code to keep every order paid with that address in one place.",
+  },
+  {
     question: "What data do you keep?",
     answer:
       "Your email, the order and payment reference, the server details and its status. We do not sell data or use advertising trackers. The Privacy Policy lists every category and recipient.",
@@ -78,6 +83,11 @@ export const ANONYMOUS_FAQ_ITEMS: FaqItem[] = [
     question: "Do I need ID or KYC?",
     answer:
       "No. We do not ask for a government ID, phone number, selfie, card or billing address. Checkout requires an email address so we can deliver your credentials.",
+  },
+  {
+    question: "Do I need an account?",
+    answer:
+      "No. Checkout and delivery work with just an email. After purchase you can optionally sign in with an emailed code to keep every order paid with that address in one place.",
   },
   {
     question: "What data do you keep?",

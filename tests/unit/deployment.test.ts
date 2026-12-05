@@ -71,6 +71,8 @@ test("deployment always overrides fixture entry points and unsafe feature flags"
   assert.equal(config.vars.TURNSTILE_SITE_KEY, "");
   assert.equal(config.vars.EMAIL_FROM, "");
   assert.equal(config.vars.PUBLIC_BASE_URL, "");
+  assert.equal(config.vars.STAFF_EMAILS, "");
+  assert.equal(config.vars.BETTER_AUTH_URL, "");
   assert.equal(config.ratelimits[0].name, "CHECKOUT_RATE_LIMIT");
   assert.equal(config.ratelimits[0].simple.period, 60);
 });
@@ -161,6 +163,8 @@ test("wrangler bindings match what the application expects", async () => {
   assert.equal(config.vars.CF_WEB_ANALYTICS_TOKEN, "");
   assert.equal(config.vars.EMAIL_FROM, "");
   assert.equal(config.vars.PUBLIC_BASE_URL, "");
+  assert.equal(config.vars.STAFF_EMAILS, "");
+  assert.equal(config.vars.BETTER_AUTH_URL, "");
   assert.equal(config.compatibility_date, "2026-07-01");
   assert.ok(config.compatibility_flags.includes("nodejs_compat"));
   assert.ok(config.compatibility_flags.includes("global_fetch_strictly_public"));
@@ -235,5 +239,34 @@ test("the email sender and public base URL are per environment and validated", (
     assert.throws(() =>
       deploymentConfig("production", { ...approved, PRODUCTION_PUBLIC_BASE_URL: invalid }, {}),
     );
+  }
+});
+
+test("staff console vars are normalised and validated", () => {
+  const withStaff = deploymentConfig(
+    "staging",
+    {
+      ...approved,
+      STAFF_EMAILS: " Owner@Example.test , ops@example.test ",
+      BETTER_AUTH_URL: "https://staging.example.test",
+    },
+    {},
+  );
+  assert.equal(withStaff.vars.STAFF_EMAILS, "owner@example.test,ops@example.test");
+  assert.equal(withStaff.vars.BETTER_AUTH_URL, "https://staging.example.test");
+
+  // Empty stays empty: the allowlist then admits nobody (fails closed).
+  assert.equal(deploymentConfig("staging", approved, {}).vars.STAFF_EMAILS, "");
+
+  assert.throws(() =>
+    deploymentConfig("staging", { ...approved, STAFF_EMAILS: "not-an-address" }, {}),
+  );
+  for (const invalid of [
+    "http://whatrdp.com",
+    "https://whatrdp.com/path",
+    "https://whatrdp.com/",
+    "not-a-url",
+  ]) {
+    assert.throws(() => deploymentConfig("staging", { ...approved, BETTER_AUTH_URL: invalid }, {}));
   }
 });

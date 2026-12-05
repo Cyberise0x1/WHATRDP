@@ -18,7 +18,9 @@ Cyberise project.
 - Existing bearer-link orders can display service status and encrypted-at-rest
   credentials. `ACTIVE` orders also expose live power controls (start, reboot,
   graceful shutdown and force-off) with inline confirmation for disruptive
-  actions. These links are secrets, not a replacement for customer accounts.
+  actions. These links are secrets. Optional customer accounts (D-051) add a
+  signed-in order list using emailed one-time codes, but the order link remains
+  the credential.
 - Provider HMAC verification and authoritative service-status synchronization.
 - Conditional payment/provisioning claims, bounded read retries and review
   handling for ambiguous billable requests.
@@ -42,16 +44,15 @@ Cyberise project.
 
 - Zeno crypto checkout with customer-owned wallet delivery, verified and deduped
   notifications, authoritative settlement and charged USD amount matching.
-- Customer accounts and ownership checks beyond the accepted bearer-link
-  model (D-022), and restricted support/admin tools.
+- Ownership checks beyond the accepted bearer-link model (D-022) and restricted
+  support/admin tools beyond the operator console.
 - Durable outbox/background fulfilment, recovery and shared supplier rate limits.
 - Explicit renewal and cancellation policies. Refund and partial-payment
   positions are drafted in the legal pages; renewal and cancellation are still
   handled manually.
-- Privacy, terms, refund and acceptable-use pages are drafted under
-  `src/app/(legal)`. Entity/contact placeholders and legal review are still
-  required before publication. Invoices, transaction records, support and dispute
-  handling remain unimplemented.
+- Privacy, terms, refund and acceptable-use pages are published under
+  `src/app/(legal)`; review status is tracked in `docs/LEGAL.md`. Invoices,
+  transaction records, support and dispute handling remain unimplemented.
 
 Before enabling sales, verify merchant/provider eligibility, current supplier
 products and balance, pricing/margin/FX policy, operating reserves, licences,

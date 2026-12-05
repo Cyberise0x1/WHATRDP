@@ -25,8 +25,11 @@ export default function AcceptableUsePage() {
       <h2>1. Your responsibility</h2>
       <p>
         You are responsible for all activity under your server, credentials and order link,
-        including activity by anyone you allow to use the server. Keep the order link private. It is
-        a bearer credential: anyone who has it can view the order and its connection details.
+        including activity by anyone you allow to use the server. Keep the order link, account
+        sign-in codes and active account sessions private. The order link is a bearer credential:
+        anyone who has it can view the order and its connection details. If you create an optional
+        account, anyone with access to that mailbox or an active session can see the orders paid
+        with that address.
       </p>
 
       <h2>2. Prohibited activity</h2>
@@ -62,9 +65,10 @@ export default function AcceptableUsePage() {
       <h2>3. Security</h2>
       <p>
         Keep the operating system, applications and credentials secure. Use strong passwords,
-        restrict remote access where possible, and apply security updates. If you believe your
-        server or order link has been compromised, contact us immediately so we can help contain it.
-        You remain responsible for activity that occurs before containment.
+        restrict remote access where possible, and apply security updates. Do not share sign-in
+        codes. If you believe your server, order link or account session has been compromised,
+        contact us immediately so we can help contain it. You remain responsible for activity that
+        occurs before containment.
       </p>
 
       <h2>4. Enforcement</h2>

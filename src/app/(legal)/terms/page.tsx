@@ -43,7 +43,9 @@ export default function TermsPage() {
       <p>
         You must be at least 18 years old and legally able to enter a contract. You must provide an
         email address you control. You are responsible for keeping the order link and the mailbox
-        secure, because either can reveal server credentials.
+        secure, because either can reveal server credentials. Creating an account is optional. If
+        you create one, keep access to that mailbox and any emailed sign-in code secure; signing in
+        does not replace the order link, which remains a bearer credential.
       </p>
 
       <h2>4. Orders and acceptance</h2>
@@ -68,8 +70,9 @@ export default function TermsPage() {
         Provisioning starts after settlement. It is automated, but installation time depends on the
         underlying infrastructure and can vary. When the server is active, the IP address, username
         and password appear on the order page and are emailed once to the address used at checkout.
-        Keep the order link private: anyone who has it can view the credentials. We can reset the
-        password on request.
+        Keep the order link private: anyone who has it can view the credentials. An optional account
+        can list orders paid with the same email, but the order page remains the authoritative
+        record for each order. We can reset the password on request.
       </p>
 
       <h2>7. Acceptable use</h2>

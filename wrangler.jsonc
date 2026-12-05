@@ -37,6 +37,10 @@
     "CF_WEB_ANALYTICS_TOKEN": "",
     "EMAIL_FROM": "",
     "PUBLIC_BASE_URL": "",
+    // Staff console. Empty STAFF_EMAILS admits nobody; the secret
+    // BETTER_AUTH_SECRET is a Worker secret, never a var.
+    "STAFF_EMAILS": "",
+    "BETTER_AUTH_URL": "",
   },
   "observability": { "enabled": true },
 }

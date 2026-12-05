@@ -790,3 +790,26 @@ test("public catalogue UI offers checkout when the switch is on", async () => {
   assert.match(html, />Checkout</);
   assert.doesNotMatch(html, /Payments unavailable/);
 });
+
+test("the customer-account migration links orders to a verified user", async () => {
+  const columns = await sql<{ results: { name: string }[] }>(
+    "PRAGMA table_info(orders)",
+    [],
+    "all",
+  );
+  assert.ok(columns.results.some((column) => column.name === "user_id"));
+
+  const order = await repo.create({
+    planSku: "europe/1",
+    os: "windows-2022",
+    cycle: "MONTHLY",
+    amountCents: 1599,
+    email: "buyer@example.test",
+  });
+  const claim = await repo.claimOrdersForUser("user_fixture", "buyer@example.test");
+  assert.deepEqual(
+    claim.results.map((row) => row.id),
+    [order.id],
+  );
+  assert.equal((await repo.byId(order.id))?.user_id, "user_fixture");
+});

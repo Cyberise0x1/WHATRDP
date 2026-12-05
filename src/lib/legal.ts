@@ -1,4 +1,4 @@
-export const LEGAL_LAST_UPDATED = "2 December 2026";
+export const LEGAL_LAST_UPDATED = "4 December 2026";
 
 export const LEGAL_ENTITY = {
   tradingName: "WHATRDP",

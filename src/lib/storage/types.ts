@@ -21,6 +21,7 @@ export interface Order {
   quote_expires_at: string | null;
   status: OrderStatus;
   email: string | null;
+  user_id: string | null;
   service_id: string | null;
   primary_ip: string | null;
   power_state: string | null;

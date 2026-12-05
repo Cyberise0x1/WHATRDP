@@ -10,12 +10,12 @@ export const SITE_NAME = "WHATRDP";
 
 // Date the public copy last changed, used as the sitemap <lastmod>. Bump it when
 // visible content changes; a build-time timestamp is a lie and Google ignores it.
-export const SITE_CONTENT_UPDATED = "2026-12-02";
+export const SITE_CONTENT_UPDATED = "2026-12-04";
 
 export const SITE_TAGLINE = "Anonymous remote desktops, provisioned.";
 
 export const SITE_DESCRIPTION =
-  "Anonymous Windows RDP and Linux VPS with full administrator access. No KYC, no account, email-only delivery, crypto checkout in USD, EU + US.";
+  "Anonymous Windows RDP and Linux VPS with full administrator access. No KYC, no account needed, email delivery with an optional account, crypto checkout in USD, EU + US.";
 
 // Indexable routes. Order pages are deliberately excluded (they are bearer
 // credentials carrying noindex headers).

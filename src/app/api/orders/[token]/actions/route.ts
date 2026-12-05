@@ -20,7 +20,8 @@ export async function POST(request: Request, context: { params: Promise<{ token:
     );
   }
 
-  const result = await performPowerAction(token, payload);
+  // Customer path: the bearer token identifies the order, no staff actor.
+  const result = await performPowerAction({ kind: "customer", token }, payload);
   if (!result.ok) {
     const headers = result.retryAfter
       ? { ...NO_STORE, "Retry-After": String(result.retryAfter) }

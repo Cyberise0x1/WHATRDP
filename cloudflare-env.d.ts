@@ -46,5 +46,11 @@ declare global {
     DEPLOYMENT_TARGET?: string;
     // Optional generic alert webhook; absent means structured logs only.
     ALERT_WEBHOOK_URL?: string;
+    // Staff console (D-050). Signing in requires membership of STAFF_EMAILS and
+    // the absence of a staff_revocations row. Empty STAFF_EMAILS admits nobody.
+    STAFF_EMAILS?: string;
+    BETTER_AUTH_URL?: string;
+    // Worker secret set out of band; never a var and never in workflow YAML.
+    BETTER_AUTH_SECRET?: string;
   }
 }

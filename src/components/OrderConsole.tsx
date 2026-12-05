@@ -373,6 +373,12 @@ export function OrderConsole({ token }: { token: string }) {
         and control the server. We can reset the password at any time on request.
       </p>
 
+      <p className="session-note">
+        Optional: <a href="/account/login">sign in with the email you used at checkout</a> to keep
+        this order and future ones together. This order link still works on its own, with no
+        account.
+      </p>
+
       <div className="session-legal">
         {LEGAL_LINKS.map((link) => (
           <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">

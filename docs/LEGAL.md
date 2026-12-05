@@ -43,7 +43,9 @@ the Refund Policy if the operating team cannot meet them.
   especially for the EU/UK withdrawal waiver.
 - No uptime/SLA promise. The supplier controls the hardware, network and install
   time.
-- 18+ only, no customer accounts, bearer order links remain the access model.
+- 18+ only. Customer accounts are optional (D-051): sign-in is an emailed
+  one-time code, no password is stored, and the bearer order link remains the
+  access model. The privacy policy discloses account data and the session cookie.
 - Order/payment records are retained for service, dispute, tax and legal needs;
   encrypted D1 backups expire after 35 days.
 - Order data is shared with Cloudflare (hosting, D1, email, backups, Turnstile),
@@ -80,6 +82,22 @@ the Refund Policy if the operating team cannot meet them.
 - [ ] Run `npm run ci`
 - [ ] Release through the gated workflow only after review
 - [ ] Re-check the live pages after release
+
+## Optional account deletion runbook
+
+An account deletion request is a support action, not a self-service control. With
+approval, delete the auth rows for that user id and detach past orders:
+
+```sql
+DELETE FROM session WHERE user_id = ?;
+DELETE FROM account WHERE user_id = ?;
+DELETE FROM user WHERE id = ?;
+UPDATE orders SET user_id = NULL WHERE user_id = ?;
+```
+
+Order records, payment references and credentials are retained for the reasons in
+the privacy policy. Never log the account email, session token or sign-in code
+while handling the request.
 
 ## Verification hooks
 

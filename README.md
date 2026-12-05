@@ -8,10 +8,11 @@ for production storage. The actual servers remain with RDP.monster.
 are implemented and enabled in both environments after one staging order was
 verified end to end (D-032); production was released on 2026-11-02 (D-033).
 Production changes only through the gated `Deploy production` workflow.
-Customer accounts, refunds and dispute handling remain out of scope for the
-pilot. Legal pages are drafted under `src/app/(legal)`, but they contain
-entity/contact placeholders and must not be published until those are replaced
-and the copy is reviewed.
+Refunds and dispute handling remain out of scope for the pilot. Customer accounts
+are optional: checkout and delivery stay email-only, and an account can be
+created after purchase with an emailed one-time code (D-051). Legal pages are
+published under `src/app/(legal)`; review status is tracked in
+`docs/LEGAL.md`.
 
 ## Local development
 

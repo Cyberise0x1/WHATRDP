@@ -11,6 +11,7 @@ const columns = [
   "amount_cents",
   "status",
   "email",
+  "user_id",
   "service_id",
   "primary_ip",
   "username",
@@ -77,6 +78,7 @@ export async function exportOrders(source: string, output: string) {
         return `NULL AS ${column}`;
       if (column === "credentials_email_attempts" && !available.has(column))
         return `0 AS ${column}`;
+      if (column === "user_id" && !available.has(column)) return `NULL AS ${column}`;
       return column;
     });
     const rows = db.prepare(`SELECT ${select.join(", ")} FROM orders ORDER BY id`).all();

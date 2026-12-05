@@ -29,7 +29,8 @@ const SPECS = [
   {
     label: "Delivery",
     value: "PAGE + EMAIL",
-    detail: "Credentials appear when the server is active; one email is sent.",
+    detail:
+      "Credentials appear when the server is active; one email is sent. An optional account keeps orders together.",
   },
   {
     label: "Checkout",
@@ -39,7 +40,7 @@ const SPECS = [
   {
     label: "Support",
     value: "EMAIL ONLY",
-    detail: "No account or phone support. We handle orders by email.",
+    detail: "No phone line. Email is enough to reach us, and no account is needed.",
   },
 ] as const;
 

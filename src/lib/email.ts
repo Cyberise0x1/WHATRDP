@@ -74,6 +74,13 @@ export function renderCredentialsEmail(
     ...(base
       ? [
           "",
+          `Optional: sign in with this address at ${base}/account to keep all your orders together.`,
+          "No password is needed — we email a code.",
+        ]
+      : []),
+    ...(base
+      ? [
+          "",
           `Terms: ${base}/terms`,
           `Refund policy: ${base}/refund`,
           `Privacy: ${base}/privacy`,
@@ -103,6 +110,12 @@ export function renderCredentialsEmail(
     "<p>Connect with Remote Desktop (mstsc) using the details above.</p>",
     "<p>Treat the order link as a password: anyone who has it can view these credentials. " +
       "We can reset the password at any time on request.</p>",
+    ...(base
+      ? [
+          `<p>Optional: <a href="${escapeHtml(`${base}/account`)}">sign in with this address</a> ` +
+            "to keep all your orders together. No password is needed — we email a code.</p>",
+        ]
+      : []),
     ...(base
       ? [
           `<p><a href="${escapeHtml(`${base}/terms`)}">Terms</a> · ` +

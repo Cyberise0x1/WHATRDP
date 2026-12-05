@@ -17,8 +17,8 @@ export function SiteFooter() {
         </Link>
         <p className="footer-tag">Anonymous Windows RDP and Linux VPS.</p>
         <p className="footer-note">
-          No KYC, no account. Email-only credential delivery. Crypto checkout in USD via Zeno. EU +
-          US.
+          No KYC, no account needed. Email credential delivery; an optional account keeps orders
+          together. Crypto checkout in USD via Zeno. EU + US.
         </p>
         <p className="footer-note">
           <a href={BACKER.url} target="_blank" rel="noopener noreferrer">

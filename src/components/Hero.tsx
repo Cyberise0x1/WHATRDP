@@ -46,7 +46,7 @@ export function Hero({
       A remote desktop <span className="accent-line">without the wait.</span>
     </>
   ),
-  lede = "Full administrator access on Windows and Linux servers. No ID, no account: pay in USD crypto and connect when provisioning finishes.",
+  lede = "Full administrator access on Windows and Linux servers. No ID, no account needed: pay in USD crypto and connect when provisioning finishes. An account is optional.",
   primaryHref = "#catalogue",
   primaryLabel = "DEPLOY A SERVER",
   secondaryHref = "/anonymous-vps",

@@ -48,6 +48,14 @@ export default function PrivacyPage() {
         </li>
       </ul>
 
+      <h3>Account data (optional)</h3>
+      <p>
+        You do not need an account to buy or receive credentials. If you choose to sign in after
+        purchase, we store your email address, an internal account identifier, the session record
+        (IP address and user agent) and which orders were paid with that address. Sign-in is by a
+        one-time code emailed to that address; we do not store a password.
+      </p>
+
       <h3>Payment data</h3>
       <p>
         Zeno hosts the checkout and processes the payment. We receive the checkout reference,
@@ -134,7 +142,9 @@ export default function PrivacyPage() {
       <p>
         If you ask us to delete data we do not need to keep, we will do so, subject to legal
         obligations and backup expiry. Backups are not individually edited, so a deletion may take
-        up to the backup retention period to propagate.
+        up to the backup retention period to propagate. Optional account records are kept until you
+        ask us to delete them; deleting the account detaches past orders from it, while the order
+        records remain for the reasons above.
       </p>
 
       <h2>7. Security</h2>
@@ -150,9 +160,10 @@ export default function PrivacyPage() {
         Depending on where you live, you may have the right to access, correct, delete, restrict or
         object to processing, receive a portable copy, or withdraw consent. You may also complain to
         your local supervisory authority, including the Nigeria Data Protection Commission, or the
-        data-protection authority where you live. We do not operate customer accounts, so requests
-        are handled by contact rather than a self-service dashboard. We may need to verify your
-        identity before acting.
+        data-protection authority where you live. Customer accounts are optional. You can sign in
+        with an emailed code to see orders paid with your address; account deletion and other
+        requests are handled by contact rather than a self-service dashboard. We may need to verify
+        your identity before acting.
       </p>
 
       <h2>9. Cookies and similar technology</h2>
@@ -161,8 +172,10 @@ export default function PrivacyPage() {
         statistics we use Cloudflare Web Analytics, a cookieless measurement service that counts
         page views without cookies, cross-site identifiers or fingerprinting. Cloudflare Turnstile
         may set a cookie or use browser signals to distinguish humans from automated checkout abuse.
-        The hosted Zeno checkout may use its own cookies and storage; those are governed by
-        Zeno&apos;s policy.
+        If you sign in to the optional account or the staff console, we set an essential session
+        cookie (httpOnly, SameSite=Lax, up to 8 hours) so you stay signed in. It is not used for
+        advertising or analytics. The hosted Zeno checkout may use its own cookies and storage;
+        those are governed by Zeno&apos;s policy.
       </p>
 
       <h2>10. Children</h2>

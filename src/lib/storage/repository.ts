@@ -193,20 +193,30 @@ export class OrderRepository {
   }
 
   // One accepted power action per order per window. The conditional insert is
-  // atomic, so concurrent requests cannot both reach the supplier.
+  // atomic, so concurrent requests cannot both reach the supplier. actor_id is
+  // null for customer-driven actions and the session user id for staff.
   claimPowerAction(orderId: number, action: string, cooldownMs = 10_000) {
+    return this.claimPowerActionForActor(orderId, action, null, cooldownMs);
+  }
+
+  claimPowerActionForActor(
+    orderId: number,
+    action: string,
+    actorId: string | null,
+    cooldownMs = 10_000,
+  ) {
     const now = new Date();
     const cutoff = new Date(now.getTime() - Math.max(0, cooldownMs)).toISOString();
     return this.db
       .prepare(
-        `INSERT INTO power_actions (order_id, action, outcome, created_at, updated_at)
-       SELECT ?, ?, 'requested', ?, ?
+        `INSERT INTO power_actions (order_id, action, outcome, actor_id, created_at, updated_at)
+       SELECT ?, ?, 'requested', ?, ?, ?
        WHERE NOT EXISTS (
          SELECT 1 FROM power_actions WHERE order_id = ? AND created_at > ?
        )
        RETURNING id`,
       )
-      .bind(orderId, action, now.toISOString(), now.toISOString(), orderId, cutoff)
+      .bind(orderId, action, actorId, now.toISOString(), now.toISOString(), orderId, cutoff)
       .first<{ id: number }>();
   }
 
@@ -304,4 +314,83 @@ export class OrderRepository {
         .all<Order>()
     ).results;
   }
+
+  // Staff console reads. These are deliberately full-table reads bounded by a
+  // limit; the console is a low-traffic operator surface, not a public API.
+  async statusCounts(): Promise<{ status: OrderStatus; count: number }[]> {
+    return (
+      await this.db
+        .prepare("SELECT status, COUNT(*) AS count FROM orders GROUP BY status")
+        .all<{ status: OrderStatus; count: number }>()
+    ).results;
+  }
+
+  async powerHistoryForOrder(orderId: number, limit = 25) {
+    return (
+      await this.db
+        .prepare(
+          `SELECT id, order_id, action, outcome, actor_id, created_at
+         FROM power_actions WHERE order_id = ? ORDER BY id DESC LIMIT ?`,
+        )
+        .bind(orderId, limit)
+        .all<PowerActionRecord>()
+    ).results;
+  }
+
+  async recentActivity(limit = 100) {
+    return (
+      await this.db
+        .prepare(
+          `SELECT id, order_id, action, outcome, actor_id, created_at
+         FROM power_actions ORDER BY id DESC LIMIT ?`,
+        )
+        .bind(limit)
+        .all<PowerActionRecord>()
+    ).results;
+  }
+
+  // Account linkage. A verified email claims only unlinked orders; an order
+  // already linked to another user is never reassigned.
+  claimOrdersForUser(userId: string, email: string) {
+    return this.db
+      .prepare(
+        `UPDATE orders SET user_id = ?, updated_at = ?
+       WHERE user_id IS NULL AND lower(email) = ?
+       RETURNING id`,
+      )
+      .bind(userId, new Date().toISOString(), email.trim().toLowerCase())
+      .all<{ id: number }>();
+  }
+
+  async ordersForUser(userId: string, limit = 100) {
+    return (
+      await this.db
+        .prepare(
+          `SELECT id, token, plan_sku, os, cycle, status, amount_cents, created_at
+         FROM orders WHERE user_id = ? ORDER BY created_at DESC, id DESC LIMIT ?`,
+        )
+        .bind(userId, limit)
+        .all<AccountOrderSummary>()
+    ).results;
+  }
+}
+
+export interface AccountOrderSummary {
+  id: number;
+  token: string;
+  plan_sku: string;
+  os: string;
+  cycle: string;
+  status: OrderStatus;
+  amount_cents: number;
+  created_at: string;
+}
+
+export interface PowerActionRecord {
+  id: number;
+  order_id: number;
+  action: string;
+  outcome: string;
+  actor_id: string | null;
+  created_at: string;
 }

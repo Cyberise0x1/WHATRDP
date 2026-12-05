@@ -1,7 +1,13 @@
 import { cancelMissingOrder, refreshOrderState, SERVER_GONE_MESSAGE } from "./orders";
 import { isPowerAction, POWER_ACTION_COOLDOWN_MS } from "./power-actions";
 import { ApiError, isMissingServerError, powerAction } from "./rdpmonster";
-import { claimPowerAction, finishPowerAction, getOrderByToken } from "./store";
+import {
+  claimPowerAction,
+  claimPowerActionForActor,
+  finishPowerAction,
+  getOrderById,
+  getOrderByToken,
+} from "./store";
 import { raiseAlert } from "./alerts";
 import type { Order } from "./storage/types";
 
@@ -9,11 +15,20 @@ export type PowerActionResult =
   | { ok: true; order: Order; power: string | null }
   | { ok: false; status: number; error: string; message: string; retryAfter?: number };
 
+// A customer reaches their own order by bearer token; a staff member reaches any
+// order by id and is recorded as the actor. Keeping one implementation means the
+// supplier call, cooldown and alerts cannot drift between the two paths.
+export type PowerSubject =
+  { kind: "customer"; token: string } | { kind: "staff"; orderId: number; actorId: string };
+
 export async function performPowerAction(
-  token: string,
+  subject: PowerSubject,
   payload: unknown,
 ): Promise<PowerActionResult> {
-  const order = await getOrderByToken(token);
+  const order =
+    subject.kind === "customer"
+      ? await getOrderByToken(subject.token)
+      : await getOrderById(subject.orderId);
   if (!order) {
     return { ok: false, status: 404, error: "not_found", message: "This order does not exist." };
   }
@@ -36,7 +51,10 @@ export async function performPowerAction(
     };
   }
 
-  const audit = await claimPowerAction(order.id, action, POWER_ACTION_COOLDOWN_MS);
+  const actorId = subject.kind === "staff" ? subject.actorId : null;
+  const audit = actorId
+    ? await claimPowerActionForActor(order.id, action, actorId, POWER_ACTION_COOLDOWN_MS)
+    : await claimPowerAction(order.id, action, POWER_ACTION_COOLDOWN_MS);
   if (!audit) {
     return {
       ok: false,
@@ -68,7 +86,16 @@ export async function performPowerAction(
       code: "power_action_failed",
       severity,
       message: "A WHATRDP server power action failed",
-      context: { orderId: order.id, action, outcome, supplierStatus, supplierCode },
+      // actorId is a staff user id, never an email: alerts scrub anything that
+      // looks like an address.
+      context: {
+        orderId: order.id,
+        action,
+        outcome,
+        supplierStatus,
+        supplierCode,
+        ...(actorId ? { actorId } : {}),
+      },
     });
 
   try {
