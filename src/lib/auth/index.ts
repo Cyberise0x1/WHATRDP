@@ -11,22 +11,35 @@ import { betterAuth } from "better-auth/minimal";
 import { emailOTP } from "better-auth/plugins";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getDatabase } from "@/lib/database";
+import type { SqlDatabase } from "@/lib/storage/types";
 import { staffAdapter } from "./adapter";
 import { AUTH_SCHEMA_OPTIONS } from "./schema";
 import { authAudience } from "./audience";
-import { sendCustomerOtp, sendStaffOtp } from "./email";
+import { sendCustomerOtp, sendStaffOtp, type OtpEmailEnv } from "./email";
 
-export async function getAuth() {
-  const { env } = await getCloudflareContext({ async: true });
-  const db = await getDatabase();
+export interface AuthEnv extends OtpEmailEnv {
+  BETTER_AUTH_SECRET?: string;
+  BETTER_AUTH_URL?: string;
+  STAFF_EMAILS?: string;
+}
 
-  return betterAuth({
+/**
+ * Builds the Better Auth options from live bindings. Exported so a test can run
+ * the real instance (send → verify) over an in-memory database; the Cloudflare
+ * lookup lives only in getAuth().
+ */
+export function createAuthOptions(db: SqlDatabase, env: AuthEnv) {
+  return {
     ...AUTH_SCHEMA_OPTIONS,
     database: staffAdapter(db),
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,
     trustedOrigins: env.PUBLIC_BASE_URL ? [env.PUBLIC_BASE_URL] : [],
     session: {
+      // Keep the snake_case column mapping from AUTH_SCHEMA_OPTIONS; this block
+      // must not replace it or Better Auth inserts camelCase columns that do not
+      // exist (e.g. "table session has no column named expiresAt").
+      ...AUTH_SCHEMA_OPTIONS.session,
       expiresIn: 60 * 60 * 8, // one shift
       updateAge: 60 * 60,
       // Short cache: revocation lags by at most this window.
@@ -69,7 +82,13 @@ export async function getAuth() {
       // Better Auth's own generator; the tables use TEXT ids.
       database: { generateId: () => crypto.randomUUID() },
     },
-  });
+  } satisfies Parameters<typeof betterAuth>[0];
+}
+
+export async function getAuth() {
+  const { env } = await getCloudflareContext({ async: true });
+  const db = await getDatabase();
+  return betterAuth(createAuthOptions(db, env));
 }
 
 export type StaffAuth = Awaited<ReturnType<typeof getAuth>>;
