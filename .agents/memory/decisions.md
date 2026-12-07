@@ -688,3 +688,18 @@ Format: `- **D-00N · YYYY-MM-DD · <decider>** — <decision>. <why / consequen
   email without proving control of the address with the one-time code. Keep
   `BETTER_AUTH_SECRET` a Worker secret. This supersedes the customer-account
   prohibition in D-049 and extends D-050 to customers.
+
+- **D-052 · 2026-12-07 · user (requested), CommandCode (delivery)** — Auth D-051
+  is **live in production** at `57c7258` (Worker version
+  `56ef8783-0bff-4734-ac13-4c0171564bc2`). Migrations `0008`+`0009` were applied
+  forward-only to `whatrdp-production` after a verified R2 backup
+  (`20261207T111509Z`, heartbeat recorded); production ledger is now 9. Deploy
+  run 47812552199 passed the `production` reviewer gate and the Worker serves
+  `/staff`, `/account` and `/api/auth`. Rollback target if needed is the previous
+  version `c2a2f6a7-8222-4a73-b403-6c517d9806b0` (2026-12-02).
+  **Why:** the session-insert bug (`expiresAt` camelCase on the `session` table)
+  was fixed in `57c7258` and confirmed on staging before promoting.
+  **How to apply:** the migrations are additive and already recorded; never
+  re-run them. A real emailed-OTP sign-in still needs one owner-driven click from
+  a controlled mailbox — treat that, not the endpoint 200s, as the final smoke
+  test.
