@@ -700,6 +700,7 @@ Format: `- **D-00N · YYYY-MM-DD · <decider>** — <decision>. <why / consequen
   **Why:** the session-insert bug (`expiresAt` camelCase on the `session` table)
   was fixed in `57c7258` and confirmed on staging before promoting.
   **How to apply:** the migrations are additive and already recorded; never
-  re-run them. A real emailed-OTP sign-in still needs one owner-driven click from
-  a controlled mailbox — treat that, not the endpoint 200s, as the final smoke
-  test.
+  re-run them. **End-to-end sign-in is confirmed** — the owner received the
+  emailed code and completed a real login on `whatrdp.com` (2026-12-07), so the
+  full send → verify → session path works in production. Treat any future change
+  to the `session` field map or OTP flow as needing the same live check.
