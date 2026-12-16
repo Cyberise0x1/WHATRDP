@@ -15,7 +15,7 @@ export default async function ConsoleLayout({ children }: { children: React.Reac
           <Link href="/staff/activity">Activity</Link>
         </nav>
         <div className="staff-identity">
-          <span title={staff.email}>{staff.name}</span>
+          <span title={staff.email}>{staff.name || staff.email}</span>
           <SignOutButton />
         </div>
       </header>

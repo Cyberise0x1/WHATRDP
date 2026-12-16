@@ -13,9 +13,10 @@ export const metadata: Metadata = {
 export default async function StaffLoginPage() {
   // Already signed in: skip the form.
   if (await getStaffSession()) redirect("/staff");
+  const turnstileSiteKey = process.env.TURNSTILE_SITE_KEY?.trim() || undefined;
   return (
     <main className="staff-shell">
-      <StaffLoginForm />
+      <StaffLoginForm turnstileSiteKey={turnstileSiteKey} />
     </main>
   );
 }

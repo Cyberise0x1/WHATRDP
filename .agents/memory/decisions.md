@@ -704,3 +704,24 @@ Format: `- **D-00N · YYYY-MM-DD · <decider>** — <decision>. <why / consequen
   emailed code and completed a real login on `whatrdp.com` (2026-12-07), so the
   full send → verify → session path works in production. Treat any future change
   to the `session` field map or OTP flow as needing the same live check.
+
+- **D-053 · 2026-12-16 · user (requested), CommandCode (delivery)** — **Auth
+  pipeline hardening from audit.** Turnstile now gates every OTP send when
+  `TURNSTILE_SECRET_KEY` is configured: the staff login renders the widget and
+  there is no allowlist exemption or response oracle. Better Auth rate limiting
+  is explicitly enabled and keys on `cf-connecting-ip`; OTPs are stored hashed;
+  unused emailOTP HTTP endpoints are disabled via `disabledPaths`; session
+  lookups are memoized per request with `React.cache`; fresh Node dev databases
+  include the auth tables; the staff header falls back to email when `name` is
+  empty. The `user.role` schema default drift is locked by a test matching
+  migration 0008 (`DEFAULT 'staff'`); no table rebuild migration.
+  **Why:** the audit found the staff exemption could reveal allowlist membership
+  and bypass Turnstile for staff addresses, plaintext OTP storage, implicit
+  rate-limit enablement and spoofable IP header handling, exposed inert OTP
+  endpoints, and local dev missing auth tables.
+  **How to apply:** keep OTP sends gated for all addresses and pass
+  `TURNSTILE_SITE_KEY` to both login forms; never use the `role` column for
+  authorization. Better Auth's limiter remains in-memory per isolate: a durable
+  limiter (Cloudflare binding or D1 storage, which needs adapter `incrementOne`
+  and a table) is a follow-up, not part of this change. No migrations or secrets
+  changed.

@@ -45,6 +45,18 @@ export function createAuthOptions(db: SqlDatabase, env: AuthEnv) {
       // Short cache: revocation lags by at most this window.
       cookieCache: { enabled: true, maxAge: 60 },
     },
+    // Explicit: Better Auth otherwise derives this from NODE_ENV at import time.
+    rateLimit: { enabled: true },
+    // Only the sign-in code flow and session endpoints are used over HTTP.
+    disabledPaths: [
+      "/email-otp/verify-email",
+      "/email-otp/check-verification-otp",
+      "/email-otp/request-password-reset",
+      "/email-otp/reset-password",
+      "/forget-password/email-otp",
+      "/email-otp/request-email-change",
+      "/email-otp/change-email",
+    ],
     // No emailAndPassword block: password endpoints stay absent. The only way in
     // is a one-time code sent to the address.
     plugins: [
@@ -52,7 +64,9 @@ export function createAuthOptions(db: SqlDatabase, env: AuthEnv) {
         otpLength: 6,
         expiresIn: 600,
         allowedAttempts: 3,
+        storeOTP: "hashed",
         async sendVerificationOTP({ email, otp, type }) {
+          // The other OTP types are disabled in disabledPaths above.
           if (type !== "sign-in") return;
           // Staff addresses get the console copy; every other address gets the
           // account copy. Both arrive through the same Code button, so the
@@ -79,6 +93,8 @@ export function createAuthOptions(db: SqlDatabase, env: AuthEnv) {
       },
     },
     advanced: {
+      // Cloudflare sets this header at the edge; x-forwarded-for is spoofable.
+      ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] },
       // Better Auth's own generator; the tables use TEXT ids.
       database: { generateId: () => crypto.randomUUID() },
     },

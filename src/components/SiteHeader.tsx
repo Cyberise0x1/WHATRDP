@@ -41,6 +41,9 @@ export function SiteHeader({ checkoutOpen }: { checkoutOpen: boolean }) {
         </nav>
 
         <div className="header-actions">
+          <Link className="button ghost small" href="/account/login">
+            SIGN IN
+          </Link>
           <Link className="button primary small" href="/#catalogue">
             DEPLOY
           </Link>
@@ -52,6 +55,7 @@ export function SiteHeader({ checkoutOpen }: { checkoutOpen: boolean }) {
                   {item.label}
                 </Link>
               ))}
+              <Link href="/account/login">SIGN IN</Link>
               <Link href="/#catalogue">DEPLOY</Link>
             </nav>
           </details>

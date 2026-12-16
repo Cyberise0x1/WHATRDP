@@ -17,6 +17,16 @@ test("ordinary Node development retains the SQLite driver on an isolated fixture
       cycle: "MONTHLY",
       amountCents: 1599,
     });
+
+    const db = await getDatabase();
+    for (const table of ["user", "session", "account", "verification", "staff_revocations"]) {
+      const row = await db
+        .prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?")
+        .bind(table)
+        .first<{ name: string }>();
+      assert.equal(row?.name, table);
+    }
+
     await repo.update(order.id, { payment_reference: "payment_node_fixture" });
     assert.equal((await repo.byToken(order.token))?.plan_sku, "europe/1");
     assert.ok(await repo.claimPayment(order.id, "payment_node_fixture", 1599));

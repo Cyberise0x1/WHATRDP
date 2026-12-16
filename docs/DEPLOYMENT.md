@@ -251,6 +251,10 @@ Turnstile is **config-gated and must be enabled before public sales**:
 - With the secret present, checkout requires a valid token: missing →
   403 `turnstile_required`, invalid or unverifiable → 403 `turnstile_failed`.
   With no secret, the challenge is skipped — set both keys together.
+- Sign-in OTP sends use the same site/secret pair: both the customer and staff
+  login forms render the widget, and
+  `/api/auth/email-otp/send-verification-otp` checks the token when the secret
+  is present.
 - Provider and payment webhooks are never challenged with Turnstile or the
   checkout limiter; they verify signatures instead.
 

@@ -32,9 +32,12 @@ alerting is implemented (D-028/D-029). The staff console requires a
 `STAFF_EMAILS` allowlist entry and no `staff_revocations` row on every request;
 the `role` column is informational and is never the authorization check.
 Customer sign-in uses the same Better Auth instance, but customer sessions are
-only accepted by `/account` pages. Sign-in codes are single-use and expire after
-10 minutes; OTP sends for non-staff addresses are Turnstile-gated when the
-secret is configured.
+only accepted by `/account` pages. Sign-in codes are single-use, expire after
+10 minutes and are stored hashed. OTP sends for staff and customer addresses are
+Turnstile-gated when the secret is configured, and both login forms render the
+widget. Better Auth rate limits requests per client IP using `cf-connecting-ip`;
+its limiter is in-memory per Worker isolate (reset on cold start and not shared
+across isolates).
 
 ## Secrets and stored data
 

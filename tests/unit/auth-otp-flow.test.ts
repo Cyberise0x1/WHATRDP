@@ -12,7 +12,7 @@ const SCHEMA = `
 CREATE TABLE user (
   id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE,
   email_verified INTEGER NOT NULL DEFAULT 0, image TEXT,
-  role TEXT NOT NULL DEFAULT 'customer',
+  role TEXT NOT NULL DEFAULT 'staff',
   created_at TEXT NOT NULL, updated_at TEXT NOT NULL
 );
 CREATE TABLE session (
@@ -32,6 +32,12 @@ CREATE TABLE verification (
 );
 CREATE TABLE staff_revocations (email TEXT PRIMARY KEY, reason TEXT, revoked_at TEXT NOT NULL);
 `;
+
+interface SentMessage {
+  to?: string;
+  subject?: string;
+  text?: string;
+}
 
 function memoryDatabase(): SqlDatabase & { raw: DatabaseSync } {
   const sqlite = new DatabaseSync(":memory:");
@@ -60,39 +66,59 @@ function memoryDatabase(): SqlDatabase & { raw: DatabaseSync } {
 
 function instance(staffEmails: string) {
   const db = memoryDatabase();
-  // No EMAIL binding: the OTP send is a no-op, but the code is still stored
-  // (storeOTP defaults to plain), so the test reads it straight from the table.
+  const sent: SentMessage[] = [];
   const auth = betterAuth(
     createAuthOptions(db, {
       BETTER_AUTH_SECRET: "test-secret-0123456789-0123456789-abcdef",
       BETTER_AUTH_URL: "http://localhost:3000",
       STAFF_EMAILS: staffEmails,
+      EMAIL_FROM: "WHATRDP <noreply@example.test>",
+      EMAIL: {
+        async send(message) {
+          sent.push({ to: message.to, subject: message.subject, text: message.text });
+          return undefined;
+        },
+      },
     }),
   );
-  return { auth, db };
+  return { auth, db, sent };
 }
 
-function storedOtp(db: SqlDatabase & { raw: DatabaseSync }, email: string): string | null {
+function sentOtp(messages: SentMessage[]): string {
+  const message = messages.at(-1);
+  const match = message?.text ? /\b(\d{6})\b/.exec(message.text) : null;
+  assert.ok(match, "a six-digit code is emailed");
+  return match[1];
+}
+
+function storedVerificationValue(
+  db: SqlDatabase & { raw: DatabaseSync },
+  email: string,
+): string | null {
   const row = db.raw
     .prepare("SELECT value FROM verification WHERE identifier = ?")
     .get(`sign-in-otp-${email}`) as { value: string } | undefined;
-  return row ? row.value.split(":")[0] : null;
+  return row ? row.value : null;
 }
 
 test("sign-in with an emailed code creates a session in the snake_case tables", async () => {
-  const { auth, db } = instance("hello@whatrdp.com");
+  const { auth, db, sent } = instance("hello@whatrdp.com");
   const email = "hello@whatrdp.com";
 
-  const sent = await auth.api.sendVerificationOTP({ body: { email, type: "sign-in" } });
-  assert.deepEqual(sent, { success: true });
+  const result = await auth.api.sendVerificationOTP({ body: { email, type: "sign-in" } });
+  assert.deepEqual(result, { success: true });
 
-  const code = storedOtp(db, email);
-  assert.ok(code && /^\d{6}$/.test(code), "a six-digit code is stored");
+  const code = sentOtp(sent);
+  assert.match(code, /^\d{6}$/);
+
+  const stored = storedVerificationValue(db, email);
+  assert.ok(stored, "a verification row is stored");
+  assert.equal(stored.includes(code), false, "the plaintext code is not stored");
 
   // The regression: this used to throw "table session has no column named
   // expiresAt" because the session options replaced the column mapping.
-  const result = await auth.api.signInEmailOTP({ body: { email, otp: code } });
-  assert.ok(result.token, "a session token is issued");
+  const sessionResult = await auth.api.signInEmailOTP({ body: { email, otp: code } });
+  assert.ok(sessionResult.token, "a session token is issued");
 
   const sessions = db.raw.prepare("SELECT user_id, expires_at FROM session").all() as {
     user_id: string;
@@ -112,14 +138,88 @@ test("sign-in with an emailed code creates a session in the snake_case tables", 
 });
 
 test("a wrong code is rejected and does not create a session", async () => {
-  const { auth, db } = instance("hello@whatrdp.com");
+  const { auth, db, sent } = instance("hello@whatrdp.com");
   const email = "hello@whatrdp.com";
 
   await auth.api.sendVerificationOTP({ body: { email, type: "sign-in" } });
-  const code = storedOtp(db, email);
+  const code = sentOtp(sent);
   const wrong = code === "000000" ? "111111" : "000000";
 
   await assert.rejects(() => auth.api.signInEmailOTP({ body: { email, otp: wrong } }));
   const sessions = db.raw.prepare("SELECT id FROM session").all() as { id: string }[];
   assert.equal(sessions.length, 0);
+});
+
+test("OTP sends are rate-limited by the Cloudflare client IP", async () => {
+  const { auth } = instance("hello@whatrdp.com");
+  const statuses: number[] = [];
+
+  for (let index = 0; index < 4; index++) {
+    const response = await auth.handler(
+      new Request("http://localhost:3000/api/auth/email-otp/send-verification-otp", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          origin: "http://localhost:3000",
+          "cf-connecting-ip": "203.0.113.42",
+          "x-forwarded-for": `198.51.100.${index + 1}`,
+        },
+        body: JSON.stringify({ email: "buyer@example.test", type: "sign-in" }),
+      }),
+    );
+    statuses.push(response.status);
+    await response.text();
+  }
+
+  assert.deepEqual(statuses, [200, 200, 200, 429]);
+});
+
+test("unused emailOTP endpoints are disabled over HTTP", async () => {
+  const { auth } = instance("hello@whatrdp.com");
+
+  const response = await auth.handler(
+    new Request("http://localhost:3000/api/auth/email-otp/request-password-reset", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        origin: "http://localhost:3000",
+        "cf-connecting-ip": "203.0.113.43",
+      },
+      body: JSON.stringify({ email: "buyer@example.test" }),
+    }),
+  );
+
+  assert.equal(response.status, 404);
+});
+
+test("the sign-in OTP send endpoint remains reachable over HTTP", async () => {
+  const { auth } = instance("hello@whatrdp.com");
+
+  const response = await auth.handler(
+    new Request("http://localhost:3000/api/auth/email-otp/send-verification-otp", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        origin: "http://localhost:3000",
+        "cf-connecting-ip": "203.0.113.44",
+      },
+      body: JSON.stringify({ email: "buyer@example.test", type: "sign-in" }),
+    }),
+  );
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { success: true });
+});
+
+test("a customer keeps the customer role despite the migration default", async () => {
+  const { auth, db, sent } = instance("hello@whatrdp.com");
+  const email = "buyer@example.test";
+
+  await auth.api.sendVerificationOTP({ body: { email, type: "sign-in" } });
+  const code = sentOtp(sent);
+  await auth.api.signInEmailOTP({ body: { email, otp: code } });
+
+  const user = db.raw.prepare("SELECT role FROM user WHERE email = ?").get(email) as
+    { role: string } | undefined;
+  assert.equal(user?.role, "customer");
 });

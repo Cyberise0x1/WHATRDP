@@ -14,6 +14,9 @@ export const AUTH_SCHEMA_OPTIONS = {
     additionalFields: {
       // Server-owned and informational only: authorization is the STAFF_EMAILS
       // allowlist plus staff_revocations, checked on every staff session.
+      // Migration 0008 defaults the column to 'staff'; Better Auth always writes
+      // this default ('customer') or the hook's 'staff' on create, so the DB
+      // default is never relied on.
       role: { type: "string", required: false, defaultValue: "customer", input: false },
     },
   },

@@ -34,6 +34,7 @@ export function SiteFooter() {
           <Link href="/#catalogue">Servers</Link>
           <Link href="/#how-it-works">How it works</Link>
           <Link href="/#faq">FAQ</Link>
+          <Link href="/account/login">Account sign-in</Link>
         </div>
         <div>
           <span className="footer-label">LEGAL</span>
