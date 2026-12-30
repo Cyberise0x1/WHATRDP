@@ -177,8 +177,8 @@ exports `fetch`. The configuration also declares per-environment Workflows:
 `<worker-name>-renew` (`RenewWorkflow` / `RENEW_WORKFLOW`). Fulfilment is a
 per-environment switch, `FULFILMENT_ENABLED` in `scripts/lib/deployment.ts`;
 both are `true` since the reviewed enablement (D-032). Self-service renewal has
-its own reviewed `RENEWAL_ENABLED` switch (`staging: true`, `production: false`
-until staging is verified); when off the renewal UI is hidden and the renewal
+its own reviewed `RENEWAL_ENABLED` switch; both environments are enabled after
+staging verification (D-055). When off the renewal UI is hidden and the renewal
 API answers 503 without taking payment. A settled renewal payment dispatches the
 renewal Workflow, which claims intent before the single billable supplier
 `POST /servers/{id}/renew`; uncertain outcomes become `REVIEW_REQUIRED`, never an

@@ -12,11 +12,11 @@ export const FULFILMENT_ENABLED: Record<Environment, boolean> = {
   production: true,
 };
 
-// Self-service renewal is a separate reviewed switch: staging leads, and
-// production stays closed until staging verification and the gated release.
+// Self-service renewal is a separate reviewed switch. Staging led the rollout;
+// production was enabled in a later reviewed change after staging verification.
 export const RENEWAL_ENABLED: Record<Environment, boolean> = {
   staging: true,
-  production: false,
+  production: true,
 };
 
 export function provisioningEnabled(

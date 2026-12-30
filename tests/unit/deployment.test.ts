@@ -103,18 +103,18 @@ test("fulfilment is per environment and enabled after reviewed verification", ()
   );
 });
 
-test("self-service renewal stays off in production until reviewed", () => {
-  assert.deepEqual(RENEWAL_ENABLED, { staging: true, production: false });
+test("self-service renewal is enabled in both environments after staged verification", () => {
+  assert.deepEqual(RENEWAL_ENABLED, { staging: true, production: true });
   assert.equal(renewalEnabled("staging"), "true");
-  assert.equal(renewalEnabled("production"), "false");
+  assert.equal(renewalEnabled("production"), "true");
   assert.equal(deploymentConfig("staging", approved, {}).vars.RENEWAL_ENABLED, "true");
-  assert.equal(deploymentConfig("production", approved, {}).vars.RENEWAL_ENABLED, "false");
+  assert.equal(deploymentConfig("production", approved, {}).vars.RENEWAL_ENABLED, "true");
 
-  const productionEnabled = { staging: true, production: true };
+  const productionOff = { staging: true, production: false };
   assert.equal(
-    deploymentConfig("production", approved, {}, FULFILMENT_ENABLED, productionEnabled).vars
+    deploymentConfig("production", approved, {}, FULFILMENT_ENABLED, productionOff).vars
       .RENEWAL_ENABLED,
-    "true",
+    "false",
   );
 });
 
