@@ -752,3 +752,31 @@ Format: `- **D-00N · YYYY-MM-DD · <decider>** — <decision>. <why / consequen
   applies migrations); never repeat the supplier renew call on an uncertain
   outcome; keep the bearer-link and account-ownership paths separate; document
   the existing production unpaid renewal invoice before enabling production.
+
+- **D-055 · 2026-12-30 · user (requested), CommandCode (delivery)** — **Self-service
+  renewal released (staging then production).** A fresh manual D1 backup
+  (`Backup D1 to R2` run 52749748215, success both environments) was taken before
+  migration `0010_order_renewals.sql`. Time Travel bookmarks recorded before the
+  change: staging `000043ca-00000000-00005151-4dbf727466901d188c40f7e92d68a8df`,
+  production `000043c5-00000000-00005151-ee23a183e3dc1da8bc028b6bab55f995`.
+  Migration `0010` was applied manually to staging then production (ledger now
+  10 migrations; production orders unchanged: 18 rows, 2 active).
+  Feature commit `31960b6` deployed to staging via run 52751271513 (Worker
+  `d1d4fe42-e137-435a-ae93-7a9142f9b908`; `RENEWAL_ENABLED=true`, `RENEW_WORKFLOW`
+  bound). Staging smoke: inactive/missing order returns 404 `not_found`, and a
+  disposable ACTIVE order returns 403 `turnstile_required` (cleaned up; no
+  payment or supplier renew call).
+  Production schema/code released first with `RENEWAL_ENABLED=false` via gated
+  run 52752336505 (Worker `7594ae0a-8047-4eb2-882c-652db09c1fac`; probe returned
+  503 `renewals_unavailable`). The reviewed flag flip commit `9d4c19f` deployed
+  via gated run 52756718145 (Worker `c23ce320-1392-4a7d-bdc8-22161fc7708a`):
+  production `RENEWAL_ENABLED=true`, `RENEW_WORKFLOW` bound, `whatrdp.com`,
+  `/api/catalog` and `/terms` return 200, `/terms` carries the renewal clause,
+  and an unknown-token renewal probe returns 404 `not_found`. A read-only
+  `?sync=1` refresh of production order #4 populated `expires_at`
+  `2027-01-04T22:18:49.834Z` with status ACTIVE/power RUNNING.
+  **Follow-up:** supplier invoice #151943 (UNPAID, $7.64, due 2026-12-28) for
+  order #4's server `c0pf43g6…` remains unpaid; dry-run renewal quote works
+  (total 764 cents, balance 27214). Watch that a customer renewal and this
+  invoice do not both charge the reseller balance; resolve in the supplier panel
+  if the invoice stays due after the first renewal.
