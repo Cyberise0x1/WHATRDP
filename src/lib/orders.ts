@@ -16,6 +16,8 @@ import {
   SERVER_GONE_MESSAGE,
   syncErrorMessage,
 } from "./order-status";
+import { raiseAlert } from "./alerts";
+import type { OrderRenewal } from "./storage/types";
 
 export { SERVER_GONE_MESSAGE } from "./order-status";
 
@@ -60,11 +62,23 @@ export async function refreshOrderState(
     const mapped = mapServerStatus(server.status, order.status);
     const nextStatus = canTransition(order.status, mapped) ? mapped : order.status;
 
+    if (server.autoRenew === true) {
+      raiseAlert({
+        code: "supplier_auto_renew_enabled",
+        severity: "warning",
+        message:
+          "A linked supplier server reports autoRenew enabled while self-service renewal exists",
+        context: { orderId: order.id },
+        cooldownMs: 60 * 60 * 1000,
+      });
+    }
+
     const updated = await updateOrderStatus(order.id, order.status, {
       status: nextStatus,
       primary_ip: ip,
       power_state: server.power ?? null,
       power_checked_at: new Date().toISOString(),
+      expires_at: server.expiresAt ?? null,
       error: syncErrorMessage(server.status, nextStatus),
     });
 
@@ -107,7 +121,11 @@ export async function syncOrder(order: Order, force = false): Promise<Order> {
   return (await refreshOrderState(order, force)).order;
 }
 
-export function publicOrder(order: Order, power: string | null = order.power_state) {
+export function publicOrder(
+  order: Order,
+  power: string | null = order.power_state,
+  renewal: OrderRenewal | null = null,
+) {
   const ready = order.status === "ACTIVE" && order.password_enc;
   return {
     id: order.id,
@@ -122,6 +140,17 @@ export function publicOrder(order: Order, power: string | null = order.power_sta
     ip: order.primary_ip,
     power,
     error: order.error,
+    expiresAt: order.expires_at,
+    renewal: renewal
+      ? {
+          status: renewal.status,
+          cycle: renewal.cycle,
+          amountCents: renewal.amount_cents,
+          currency: renewal.charge_currency ?? renewal.currency,
+          newExpiresAt: renewal.supplier_new_expires_at,
+          error: renewal.error,
+        }
+      : null,
     createdAt: order.created_at,
     credentials: ready
       ? {

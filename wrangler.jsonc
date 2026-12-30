@@ -28,10 +28,16 @@
       "binding": "PROVISION_WORKFLOW",
       "class_name": "ProvisionWorkflow",
     },
+    {
+      "name": "rdpmonster-local-renew",
+      "binding": "RENEW_WORKFLOW",
+      "class_name": "RenewWorkflow",
+    },
   ],
   "vars": {
-    // Local/dev only; deployments derive this from scripts/lib/deployment.ts.
+    // Local/dev only; deployments derive these from scripts/lib/deployment.ts.
     "PROVISIONING_ENABLED": "false",
+    "RENEWAL_ENABLED": "false",
     "DEPLOYMENT_TARGET": "cloudflare-staging",
     "TURNSTILE_SITE_KEY": "",
     "CF_WEB_ANALYTICS_TOKEN": "",

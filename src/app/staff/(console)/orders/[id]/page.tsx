@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
-import { getOrderById, powerHistoryForOrder } from "@/lib/store";
+import { getOrderById, powerHistoryForOrder, renewalsForOrder } from "@/lib/store";
 import { formatWhen } from "@/lib/staff-format";
+import { formatMoney } from "@/lib/pricing";
 import { StaffPowerActions } from "@/components/StaffPowerActions";
 
 export const dynamic = "force-dynamic";
@@ -13,6 +14,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
   const order = await getOrderById(orderId);
   if (!order) notFound();
   const history = await powerHistoryForOrder(orderId);
+  const renewals = await renewalsForOrder(orderId);
 
   return (
     <>
@@ -35,6 +37,8 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
         <dd>{order.primary_ip ?? "—"}</dd>
         <dt>Power state</dt>
         <dd>{order.power_state ?? "—"}</dd>
+        <dt>Expires</dt>
+        <dd>{formatWhen(order.expires_at)}</dd>
         <dt>Username</dt>
         <dd>{order.username ?? "—"}</dd>
         <dt>Password</dt>
@@ -78,6 +82,56 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
           {history.length === 0 && (
             <tr>
               <td colSpan={4}>No power actions yet.</td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+
+      <h2 className="staff-subtitle">Renewals</h2>
+      <table className="staff-table">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Status</th>
+            <th scope="col">Term</th>
+            <th scope="col">Paid</th>
+            <th scope="col">Supplier cost</th>
+            <th scope="col">Previous expiry</th>
+            <th scope="col">New expiry</th>
+            <th scope="col">Payment ref</th>
+            <th scope="col">Error</th>
+            <th scope="col">Created</th>
+          </tr>
+        </thead>
+        <tbody>
+          {renewals.map((renewal) => (
+            <tr key={renewal.id}>
+              <td>{renewal.id}</td>
+              <td>{renewal.status.replaceAll("_", " ")}</td>
+              <td>{renewal.cycle}</td>
+              <td>
+                {formatMoney(
+                  renewal.charge_amount_minor ?? renewal.amount_cents,
+                  renewal.charge_currency ?? renewal.currency,
+                )}
+              </td>
+              <td>
+                {renewal.supplier_total_cents != null
+                  ? formatMoney(renewal.supplier_total_cents, "USD")
+                  : renewal.supplier_cost_cents != null
+                    ? `${formatMoney(renewal.supplier_cost_cents, "USD")} (quote)`
+                    : "—"}
+              </td>
+              <td>{formatWhen(renewal.supplier_previous_expires_at)}</td>
+              <td>{formatWhen(renewal.supplier_new_expires_at)}</td>
+              <td>{renewal.payment_reference ?? "—"}</td>
+              <td>{renewal.error ?? "—"}</td>
+              <td>{formatWhen(renewal.created_at)}</td>
+            </tr>
+          ))}
+          {renewals.length === 0 && (
+            <tr>
+              <td colSpan={10}>No renewals yet.</td>
             </tr>
           )}
         </tbody>

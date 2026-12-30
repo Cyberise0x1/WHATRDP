@@ -50,7 +50,7 @@ const catalog = {
   ],
 };
 
-function options() {
+function options(extraBindings: Record<string, unknown> = {}) {
   const buildRoot = "generated-artifacts/worker-fixture";
   const modules = [
     { type: "ESModule" as const, path: resolve(buildRoot, "worker-fixture.js") },
@@ -90,12 +90,69 @@ function options() {
       RDP_MONSTER_API_TOKEN: "fixture_not_a_real_token",
       PROVISIONING_ENABLED: "false",
       DEPLOYMENT_TARGET: "cloudflare-staging",
+      ...extraBindings,
     },
     outboundService: async (request: Request) => {
       const url = new URL(request.url);
       externalCalls.push(`${request.method} ${url.hostname}${url.pathname}`);
+      if (url.hostname === "zeno.fixture") {
+        const body = (await request.json()) as {
+          orderId?: string;
+          priceAmount?: string;
+          priceCurrency?: string;
+          successRedirectUrl?: string;
+        };
+        return Response.json({
+          id: "ch_renew_fixture",
+          orderId: body.orderId,
+          priceCurrency: body.priceCurrency,
+          priceAmount: body.priceAmount,
+          status: "OPEN",
+          expiresAt: "2026-12-30T12:00:00Z",
+          checkoutUrl: "https://pay.zeno.fixture/ch_renew_fixture",
+          createdAt: "2026-12-30T11:00:00Z",
+          successRedirectUrl: body.successRedirectUrl ?? null,
+        });
+      }
       if (url.hostname === "dashboard.rdp.monster") {
         if (url.pathname.endsWith("/catalog")) return Response.json({ data: catalog });
+        if (url.pathname.endsWith("/servers/srv_renew/renew")) {
+          const body = (await request.json()) as { dryRun?: boolean };
+          assert.equal(body.dryRun, true, "renewal checkout must quote with a dry run");
+          return Response.json({
+            data: {
+              cycle: "MONTHLY",
+              priceCents: 899,
+              discountCents: 135,
+              resellerDiscountCents: 135,
+              totalCents: 764,
+              expiresAt: "2027-03-01T00:00:00.000Z",
+              balanceCents: 100_000,
+            },
+          });
+        }
+        if (url.pathname.endsWith("/servers/srv_renew")) {
+          return Response.json({
+            data: {
+              id: "srv_renew",
+              label: "web-fixture",
+              status: "ACTIVE",
+              power: "RUNNING",
+              product: null,
+              plan: null,
+              resellerProduct: null,
+              region: null,
+              tier: null,
+              os: null,
+              resources: { cpuCores: 2, ramMb: 6144, diskGb: 40, ipv4Count: 1 },
+              ips: [{ id: "ip_1", address: "192.0.2.12", version: 4, primary: true }],
+              cycle: "MONTHLY",
+              priceCents: 899,
+              autoRenew: false,
+              expiresAt: "2027-03-01T00:00:00.000Z",
+            },
+          });
+        }
         if (url.pathname.endsWith("/servers/srv_fixture/actions")) {
           assert.equal(((await request.json()) as { action: string }).action, "credentials");
           return Response.json({
@@ -225,6 +282,7 @@ before(
 );
 
 beforeEach(async () => {
+  await sql("DELETE FROM order_renewals", [], "run");
   await sql("DELETE FROM orders", [], "run");
   await sql("DELETE FROM power_actions", [], "run");
   externalCalls = [];
@@ -798,6 +856,7 @@ test("the customer-account migration links orders to a verified user", async () 
     "all",
   );
   assert.ok(columns.results.some((column) => column.name === "user_id"));
+  assert.ok(columns.results.some((column) => column.name === "expires_at"));
 
   const order = await repo.create({
     planSku: "europe/1",
@@ -812,4 +871,217 @@ test("the customer-account migration links orders to a verified user", async () 
     [order.id],
   );
   assert.equal((await repo.byId(order.id))?.user_id, "user_fixture");
+});
+
+test("renewal checkout route creates a pending renewal and hosted checkout", async () => {
+  const renewalMf = new Miniflare(
+    options({
+      RENEWAL_ENABLED: "true",
+      ZENO_API_KEY: "sk_fixture",
+      ZENO_BASE_URL: "https://zeno.fixture",
+    }),
+  );
+  await renewalMf.ready;
+  const run = async (statement: string, values: unknown[] = [], method = "run") => {
+    const response = await renewalMf.dispatchFetch("https://fixture.test/__fixture/sql", {
+      method: "POST",
+      body: JSON.stringify({ sql: statement, values, method }),
+    });
+    assert.equal(response.status, 200);
+    return response.json() as Promise<{ results?: Record<string, unknown>[] }>;
+  };
+  try {
+    for (const file of readdirSync("migrations")
+      .filter((p) => p.endsWith(".sql"))
+      .sort()) {
+      const migration = await readFile(resolve("migrations", file), "utf8");
+      for (const statement of migration
+        .replace(/--[^\n]*/g, "")
+        .split(";")
+        .filter((s) => s.trim())) {
+        await run(statement);
+      }
+    }
+
+    const now = new Date().toISOString();
+    await run(
+      `INSERT INTO orders (token, plan_sku, os, cycle, amount_cents, status, service_id, created_at, updated_at, currency, charge_currency, charge_amount_minor)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        "renew-token",
+        "europe/1",
+        "windows-2022",
+        "MONTHLY",
+        1599,
+        "ACTIVE",
+        "srv_renew",
+        now,
+        now,
+        "USD",
+        "USD",
+        1599,
+      ],
+    );
+
+    const response = await renewalMf.dispatchFetch(
+      "https://fixture.test/api/orders/renew-token/renewals",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ cycle: "MONTHLY" }),
+      },
+    );
+    assert.equal(response.status, 201);
+    const payload = (await response.json()) as { data: { checkoutUrl: string } };
+    assert.equal(payload.data.checkoutUrl, "https://pay.zeno.fixture/ch_renew_fixture");
+
+    const rows = await run(
+      "SELECT status, amount_cents, payment_reference, cycle FROM order_renewals",
+      [],
+      "all",
+    );
+    assert.equal(rows.results?.length, 1);
+    assert.equal(rows.results?.[0].status, "PENDING_PAYMENT");
+    assert.equal(rows.results?.[0].amount_cents, 1599);
+    assert.equal(rows.results?.[0].payment_reference, "ch_renew_fixture");
+    assert.equal(rows.results?.[0].cycle, "MONTHLY");
+  } finally {
+    await renewalMf.dispose();
+  }
+});
+
+test("zeno webhook settles a renewal once and rejects a mismatched amount", async () => {
+  const order = await repo.create({
+    planSku: "europe/1",
+    os: "windows-2022",
+    cycle: "MONTHLY",
+    amountCents: 1599,
+  });
+  await repo.update(order.id, { status: "ACTIVE", service_id: "srv_renew" });
+  const renewal = await repo.createRenewal({
+    orderId: order.id,
+    cycle: "MONTHLY",
+    amountCents: 1599,
+    chargeCurrency: "USD",
+    chargeAmountMinor: 1599,
+    supplierCostCents: 764,
+    supplierPreviousExpiresAt: "2027-03-01T00:00:00.000Z",
+  });
+  assert.ok(renewal);
+  await repo.updateRenewal(renewal.id, { payment_reference: "ch_renew_fixture" });
+
+  const body = JSON.stringify({
+    type: "checkout.completed",
+    data: {
+      id: "ch_renew_fixture",
+      orderId: `renewal:${renewal.id}`,
+      priceCurrency: "USD",
+      priceAmount: "15.99",
+      paidAmount: "15.99",
+      status: "COMPLETED",
+      expiresAt: "x",
+      checkoutUrl: "x",
+      createdAt: "x",
+      successRedirectUrl: null,
+    },
+  });
+  const headers = signedZeno(body, "msg_renew_completed");
+  const first = await mf.dispatchFetch("https://fixture.test/api/webhooks/zenobank", {
+    method: "POST",
+    body,
+    headers,
+  });
+  assert.equal(first.status, 200);
+  assert.deepEqual(await first.json(), { received: true, result: "paid" });
+  assert.equal((await repo.renewalById(renewal.id))?.status, "PAID");
+
+  const replay = await mf.dispatchFetch("https://fixture.test/api/webhooks/zenobank", {
+    method: "POST",
+    body,
+    headers,
+  });
+  assert.equal(replay.status, 200);
+  assert.equal(((await replay.json()) as { duplicate?: boolean }).duplicate, true);
+  assert.equal((await repo.renewalById(renewal.id))?.status, "PAID");
+  assert.deepEqual(externalCalls, []);
+
+  const badOrder = await repo.create({
+    planSku: "europe/1",
+    os: "windows-2022",
+    cycle: "MONTHLY",
+    amountCents: 1599,
+  });
+  await repo.update(badOrder.id, { status: "ACTIVE", service_id: "srv_renew" });
+  const badRenewal = await repo.createRenewal({
+    orderId: badOrder.id,
+    cycle: "MONTHLY",
+    amountCents: 1599,
+    chargeCurrency: "USD",
+    chargeAmountMinor: 1599,
+  });
+  assert.ok(badRenewal);
+  await repo.updateRenewal(badRenewal.id, { payment_reference: "ch_renew_bad" });
+  const badBody = JSON.stringify({
+    type: "checkout.completed",
+    data: {
+      id: "ch_renew_bad",
+      orderId: `renewal:${badRenewal.id}`,
+      priceCurrency: "USD",
+      priceAmount: "20.00",
+      paidAmount: "20.00",
+      status: "COMPLETED",
+      expiresAt: "x",
+      checkoutUrl: "x",
+      createdAt: "x",
+      successRedirectUrl: null,
+    },
+  });
+  const badResponse = await mf.dispatchFetch("https://fixture.test/api/webhooks/zenobank", {
+    method: "POST",
+    body: badBody,
+    headers: signedZeno(badBody, "msg_renew_bad"),
+  });
+  assert.equal(badResponse.status, 200);
+  assert.equal(((await badResponse.json()) as { result?: string }).result, "mismatch");
+  assert.equal((await repo.renewalById(badRenewal.id))?.status, "PENDING_PAYMENT");
+});
+
+test("the account renewal route requires a customer session", async () => {
+  const response = await mf.dispatchFetch("https://fixture.test/api/account/orders/1/renewals", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ cycle: "MONTHLY" }),
+  });
+  assert.equal(response.status, 401);
+  assert.equal(((await response.json()) as { error: string }).error, "unauthorized");
+  assert.deepEqual(externalCalls, []);
+});
+
+test("order API exposes expiry and latest renewal state", async () => {
+  const order = await repo.create({
+    planSku: "europe/1",
+    os: "windows-2022",
+    cycle: "MONTHLY",
+    amountCents: 1599,
+  });
+  await repo.update(order.id, {
+    status: "ACTIVE",
+    expires_at: "2027-03-01T00:00:00.000Z",
+  });
+  const renewal = await repo.createRenewal({
+    orderId: order.id,
+    cycle: "MONTHLY",
+    amountCents: 1599,
+    chargeCurrency: "USD",
+    chargeAmountMinor: 1599,
+  });
+  assert.ok(renewal);
+
+  const response = await mf.dispatchFetch(`https://fixture.test/api/orders/${order.token}`);
+  assert.equal(response.status, 200);
+  const body = (await response.json()) as {
+    data: { expiresAt: string | null; renewal: { status: string } | null };
+  };
+  assert.equal(body.data.expiresAt, "2027-03-01T00:00:00.000Z");
+  assert.equal(body.data.renewal?.status, "PENDING_PAYMENT");
 });

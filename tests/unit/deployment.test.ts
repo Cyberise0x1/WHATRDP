@@ -5,9 +5,11 @@ import { parse as yaml } from "yaml";
 import { parse as jsonc, type ParseError } from "jsonc-parser";
 import {
   FULFILMENT_ENABLED,
+  RENEWAL_ENABLED,
   deploymentConfig,
   hasRequiredReviewers,
   provisioningEnabled,
+  renewalEnabled,
 } from "../../scripts/lib/deployment";
 
 const ids = {
@@ -56,6 +58,7 @@ test("deployment always overrides fixture entry points and unsafe feature flags"
   });
   assert.match(config.main, /custom-worker\.ts$/);
   assert.equal(config.vars.PROVISIONING_ENABLED, provisioningEnabled("staging"));
+  assert.equal(config.vars.RENEWAL_ENABLED, renewalEnabled("staging"));
   assert.equal(config.d1_databases[0].database_id, ids.staging);
   assert.equal(config.name, approved.STAGING_WORKER_NAME);
   assert.deepEqual(config.workflows, [
@@ -63,6 +66,11 @@ test("deployment always overrides fixture entry points and unsafe feature flags"
       name: "rdpmonster-staging-provision",
       binding: "PROVISION_WORKFLOW",
       class_name: "ProvisionWorkflow",
+    },
+    {
+      name: "rdpmonster-staging-renew",
+      binding: "RENEW_WORKFLOW",
+      class_name: "RenewWorkflow",
     },
   ]);
   assert.deepEqual(config.triggers, { crons: ["*/5 * * * *"] });
@@ -92,6 +100,21 @@ test("fulfilment is per environment and enabled after reviewed verification", ()
   assert.equal(
     deploymentConfig("production", approved, {}, stagingOnly).vars.PROVISIONING_ENABLED,
     "false",
+  );
+});
+
+test("self-service renewal stays off in production until reviewed", () => {
+  assert.deepEqual(RENEWAL_ENABLED, { staging: true, production: false });
+  assert.equal(renewalEnabled("staging"), "true");
+  assert.equal(renewalEnabled("production"), "false");
+  assert.equal(deploymentConfig("staging", approved, {}).vars.RENEWAL_ENABLED, "true");
+  assert.equal(deploymentConfig("production", approved, {}).vars.RENEWAL_ENABLED, "false");
+
+  const productionEnabled = { staging: true, production: true };
+  assert.equal(
+    deploymentConfig("production", approved, {}, FULFILMENT_ENABLED, productionEnabled).vars
+      .RENEWAL_ENABLED,
+    "true",
   );
 });
 
@@ -154,10 +177,14 @@ test("wrangler bindings match what the application expects", async () => {
   assert.equal(config.assets.binding, "ASSETS");
   assert.match(config.main, /custom-worker\.ts$/);
   assert.equal(config.vars.PROVISIONING_ENABLED, "false");
+  assert.equal(config.vars.RENEWAL_ENABLED, "false");
   assert.equal(config.vars.DEPLOYMENT_TARGET, "cloudflare-staging");
   assert.equal(config.workflows[0].binding, "PROVISION_WORKFLOW");
   assert.equal(config.workflows[0].class_name, "ProvisionWorkflow");
   assert.equal(config.workflows[0].name, "rdpmonster-local-provision");
+  assert.equal(config.workflows[1].binding, "RENEW_WORKFLOW");
+  assert.equal(config.workflows[1].class_name, "RenewWorkflow");
+  assert.equal(config.workflows[1].name, "rdpmonster-local-renew");
   assert.deepEqual(config.triggers, { crons: ["*/5 * * * *"] });
   assert.deepEqual(config.send_email, [{ name: "EMAIL" }]);
   assert.equal(config.vars.CF_WEB_ANALYTICS_TOKEN, "");

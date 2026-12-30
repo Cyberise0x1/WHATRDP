@@ -31,3 +31,29 @@ export async function startProvisionWorkflow(orderId: number): Promise<boolean> 
     return false;
   }
 }
+
+/**
+ * Ask the renewal Workflow to apply a settled renewal payment.
+ *
+ * Like provisioning, a dispatch failure never undoes settlement: the renewal
+ * remains PAID for reconciliation.
+ */
+export async function startRenewWorkflow(renewalId: number): Promise<boolean> {
+  if (process.env.RENEWAL_ENABLED !== "true") return false;
+
+  try {
+    const { env } = await getCloudflareContext({ async: true });
+    const binding = (env as { RENEW_WORKFLOW?: WorkflowBinding }).RENEW_WORKFLOW;
+    if (!binding) return false;
+
+    try {
+      await binding.create({ id: `renewal-${renewalId}`, params: { renewalId } });
+      return true;
+    } catch (error) {
+      if (/already exists|duplicate/i.test(String(error))) return true;
+      return false;
+    }
+  } catch {
+    return false;
+  }
+}

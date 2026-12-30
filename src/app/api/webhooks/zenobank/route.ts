@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { verifyZenoWebhook, toMinorUnits, type ZenoEvent } from "@/lib/zenobank";
-import { acceptVerifiedPayment } from "@/lib/payments";
+import { acceptVerifiedPayment, acceptVerifiedRenewalPayment } from "@/lib/payments";
 import { orderRepository } from "@/lib/store";
-import { startProvisionWorkflow } from "@/lib/workflow-dispatch";
+import { startProvisionWorkflow, startRenewWorkflow } from "@/lib/workflow-dispatch";
 import { raiseAlert } from "@/lib/alerts";
 
 export const runtime = "nodejs";
@@ -82,8 +82,55 @@ export async function POST(request: Request) {
 
     const order = await store.byPaymentReference(data.id);
     if (!order) {
-      // Money moved and we cannot attach it to an order: the highest-signal
-      // webhook failure there is.
+      const renewal = await store.renewalByPaymentReference(data.id);
+      if (renewal) {
+        const result = await acceptVerifiedRenewalPayment(store, {
+          reference: data.id,
+          renewalId: renewal.id,
+          orderId: data.orderId,
+          amount,
+          currency: data.priceCurrency,
+          paid: true,
+        });
+
+        if (result.kind === "mismatch") {
+          raiseAlert({
+            code: "payment_mismatch",
+            severity: "critical",
+            message: "A verified payment did not match its renewal's amount, currency or checkout",
+            context: {
+              renewalId: renewal.id,
+              chargedMinor: amount,
+              chargedCurrency: data.priceCurrency,
+              expectedMinor: renewal.charge_amount_minor ?? renewal.amount_cents,
+              expectedCurrency: renewal.charge_currency ?? renewal.currency,
+            },
+          });
+        }
+
+        if (result.kind === "paid" && result.renewal.status === "REVIEW_REQUIRED") {
+          raiseAlert({
+            code: "renewal_payment_conflict",
+            severity: "critical",
+            message: "A renewal payment arrived after expiry while another renewal is active",
+            context: { renewalId: renewal.id, orderId: renewal.order_id },
+          });
+        }
+
+        if (result.kind === "paid" && result.renewal.status === "PAID") {
+          try {
+            await startRenewWorkflow(result.renewal.id);
+          } catch {
+            // The payment is durable; reconciliation will retry dispatch.
+          }
+        }
+
+        await store.recordWebhookEvent(svixId, event.type);
+        return NextResponse.json({ received: true, result: result.kind });
+      }
+
+      // Money moved and we cannot attach it to an order or renewal: the
+      // highest-signal webhook failure there is.
       raiseAlert({
         code: "payment_unmatched",
         severity: "critical",

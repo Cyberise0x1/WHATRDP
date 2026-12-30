@@ -83,3 +83,59 @@ export async function claimOrdersForUser(userId: string, email: string) {
 export async function ordersForUser(userId: string, limit?: number) {
   return (await store()).ordersForUser(userId, limit);
 }
+
+export async function createRenewal(input: Parameters<OrderRepository["createRenewal"]>[0]) {
+  return (await store()).createRenewal(input);
+}
+export async function getRenewalById(id: number) {
+  return (await store()).renewalById(id);
+}
+export async function getRenewalByPaymentReference(reference: string) {
+  return (await store()).renewalByPaymentReference(reference);
+}
+export async function activeRenewalForOrder(orderId: number) {
+  return (await store()).activeRenewalForOrder(orderId);
+}
+export async function latestRenewalForOrder(orderId: number) {
+  return (await store()).latestRenewalForOrder(orderId);
+}
+export async function renewalsForOrder(orderId: number, limit?: number) {
+  return (await store()).renewalsForOrder(orderId, limit);
+}
+export async function updateRenewal(
+  id: number,
+  patch: Parameters<OrderRepository["updateRenewal"]>[1],
+) {
+  return (await store()).updateRenewal(id, patch);
+}
+export async function expireStaleRenewals(orderId: number, cutoffIso: string) {
+  return (await store()).expireStaleRenewals(orderId, cutoffIso);
+}
+export async function claimRenewalPayment(
+  id: number,
+  reference: string,
+  amount: number,
+  currency = "USD",
+) {
+  return (await store()).claimRenewalPayment(id, reference, amount, currency);
+}
+export async function claimRenewal(id: number) {
+  return (await store()).claimRenewal(id);
+}
+export async function finishRenewal(
+  id: number,
+  expectedStatus: Parameters<OrderRepository["finishRenewal"]>[1],
+  patch: Parameters<OrderRepository["finishRenewal"]>[2],
+) {
+  return (await store()).finishRenewal(id, expectedStatus, patch);
+}
+export async function staleRenewals(
+  cutoff: string,
+  limit?: number,
+  statuses?: Parameters<OrderRepository["staleRenewals"]>[2],
+) {
+  return (await store()).staleRenewals(cutoff, limit, statuses);
+}
+export async function stalePendingRenewals(cutoff: string, limit?: number) {
+  return (await store()).stalePendingRenewals(cutoff, limit);
+}

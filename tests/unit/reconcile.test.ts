@@ -17,7 +17,7 @@ let repo: OrderRepository;
 let env: ReconcileEnv;
 let dispatched: string[];
 
-function server(status: string): Server {
+function server(status: string, expiresAt: string | null = null): Server {
   return {
     id: "srv_1",
     label: "web-fixture",
@@ -34,7 +34,7 @@ function server(status: string): Server {
     cycle: "MONTHLY",
     priceCents: 899,
     autoRenew: false,
-    expiresAt: null,
+    expiresAt,
   };
 }
 
@@ -81,9 +81,36 @@ before(async () => {
 });
 
 beforeEach(async () => {
-  await (await getDatabase()).prepare("DELETE FROM orders").all();
+  const db = await getDatabase();
+  await db.prepare("DELETE FROM order_renewals").all();
+  await db.prepare("DELETE FROM orders").all();
   dispatched = [];
 });
+
+async function backdateRenewal(id: number, minutes = 60) {
+  const db = await getDatabase();
+  await db
+    .prepare("UPDATE order_renewals SET updated_at = ? WHERE id = ?")
+    .bind(new Date(Date.now() - minutes * 60_000).toISOString(), id)
+    .all();
+}
+
+async function makePaidRenewal(order: Order) {
+  const renewal = await repo.createRenewal({
+    orderId: order.id,
+    cycle: "MONTHLY",
+    amountCents: 1599,
+    chargeCurrency: "USD",
+    chargeAmountMinor: 1599,
+    supplierCostCents: 764,
+    supplierPreviousExpiresAt: "2027-01-14T00:00:00.000Z",
+  });
+  assert.ok(renewal);
+  await repo.updateRenewal(renewal.id, { payment_reference: "ch_reconcile" });
+  const paid = await repo.claimRenewalPayment(renewal.id, "ch_reconcile", 1599, "USD");
+  assert.ok(paid);
+  return paid;
+}
 
 after(async () => {
   await rm(directory, { recursive: true, force: true });
@@ -250,4 +277,92 @@ test("the email sweep is inert without Email Service configuration", async () =>
   const result = await reconcileOrders(env, { repo });
   assert.equal(result.emailed, 0);
   assert.equal((await repo.byId(order.id))?.credentials_email_attempts, 0);
+});
+
+test("a provisioning sync persists the supplier expiry", async () => {
+  const stale = await makeOrder("PROVISIONING", "srv_1");
+  await backdate(stale.id);
+  await reconcileOrders(env, {
+    repo,
+    getServer: async () => server("ACTIVE", "2027-02-01T00:00:00.000Z"),
+    getCredentials: async () => ({ user: "Administrator", password: "s3cret" }),
+    encrypt: encryptSecret,
+    deliverCredentials: () => "skipped",
+  });
+  assert.equal((await repo.byId(stale.id))?.expires_at, "2027-02-01T00:00:00.000Z");
+});
+
+test("stale PAID renewals are dispatched only when renewal is enabled", async () => {
+  const order = await makeOrder("ACTIVE", "srv_1");
+  const renewal = await makePaidRenewal(order);
+  await backdateRenewal(renewal.id);
+
+  const renewDispatched: string[] = [];
+  const renewEnv = {
+    ...env,
+    RENEWAL_ENABLED: "true",
+    RENEW_WORKFLOW: {
+      create: async ({ id }: { id?: string }) => {
+        renewDispatched.push(String(id));
+      },
+    },
+  };
+  const result = await reconcileOrders(renewEnv, { repo });
+  assert.equal(result.renewalsDispatched, 1);
+  assert.deepEqual(renewDispatched, [`renewal-${renewal.id}`]);
+
+  const disabled = await reconcileOrders(env, { repo });
+  assert.equal(disabled.renewalsDispatched, 0);
+});
+
+test("stale RENEWING rows are confirmed read-only when the expiry advanced", async () => {
+  const order = await makeOrder("ACTIVE", "srv_1");
+  const renewal = await makePaidRenewal(order);
+  assert.ok(await repo.claimRenewal(renewal.id));
+  await backdateRenewal(renewal.id);
+
+  const result = await reconcileOrders(env, {
+    repo,
+    getServer: async () => server("ACTIVE", "2027-02-14T00:00:00.000Z"),
+  });
+  assert.equal(result.renewalsConfirmed, 1);
+  assert.equal((await repo.renewalById(renewal.id))?.status, "RENEWED");
+  assert.equal((await repo.byId(order.id))?.expires_at, "2027-02-14T00:00:00.000Z");
+});
+
+test("a stale RENEWING row that did not advance is marked for review", async () => {
+  const order = await makeOrder("ACTIVE", "srv_1");
+  const renewal = await makePaidRenewal(order);
+  assert.ok(await repo.claimRenewal(renewal.id));
+  await backdateRenewal(renewal.id);
+
+  const result = await reconcileOrders(env, {
+    repo,
+    getServer: async () => server("ACTIVE", "2027-01-14T00:00:00.000Z"),
+  });
+  assert.equal(result.renewalsReviewed, 1);
+  const stored = await repo.renewalById(renewal.id);
+  assert.equal(stored?.status, "REVIEW_REQUIRED");
+  assert.match(stored?.error ?? "", /support review/i);
+});
+
+test("stale pending renewal checkouts are expired", async () => {
+  const order = await makeOrder("ACTIVE", "srv_1");
+  const renewal = await repo.createRenewal({
+    orderId: order.id,
+    cycle: "MONTHLY",
+    amountCents: 1599,
+    chargeCurrency: "USD",
+    chargeAmountMinor: 1599,
+  });
+  assert.ok(renewal);
+  const db = await getDatabase();
+  await db
+    .prepare("UPDATE order_renewals SET checkout_expires_at = ?, updated_at = ? WHERE id = ?")
+    .bind("2020-01-01T00:00:00.000Z", "2020-01-01T00:00:00.000Z", renewal.id)
+    .all();
+
+  const result = await reconcileOrders(env, { repo });
+  assert.equal(result.renewalsExpired, 1);
+  assert.equal((await repo.renewalById(renewal.id))?.status, "EXPIRED");
 });

@@ -68,6 +68,23 @@ Every send is claimed in D1 first, so normal retries cannot duplicate an email.
 Order-status reads are read-only and never provision. The order console also
 exposes an allowlisted power-action route (`POST /api/orders/[token]/actions`)
 that calls the supplier's server action endpoint only for `ACTIVE` orders.
+Self-service renewal uses `order_renewals` (migration `0010`) and a second
+Workflow class, `RenewWorkflow`, exported from `custom-worker.ts` with binding
+`RENEW_WORKFLOW`. `POST /api/orders/[token]/renewals` (bearer credential) and
+`POST /api/account/orders/[id]/renewals` (signed-in customer owning the order)
+quote the supplier with a non-billable `dryRun` renewal, check the live reseller
+balance and margin, then create a Zeno checkout with `orderId: renewal:<id>`.
+The only settlement path is the Zeno `checkout.completed` webhook, which claims
+the renewal once (`PENDING_PAYMENT/EXPIRED → PAID`) and dispatches the Workflow.
+The Workflow atomically claims `PAID → RENEWING` before the single billable
+`POST /servers/{id}/renew`, and any uncertain, rejected or unfunded outcome goes
+to `REVIEW_REQUIRED` with an operator alert instead of an automatic retry. A
+supplier `409 renewal_in_progress` is confirmed by read-only server polls only.
+The five-minute cron also dispatches stale `PAID` renewals, marks expired
+pending checkouts `EXPIRED`, and reconciles stale `RENEWING` rows read-only.
+Supplier expiry (`expiresAt`) is persisted on `orders.expires_at`; a linked
+server reporting `autoRenew: true` raises a warning because our storefront is
+the only renewal authority while self-service renewal is enabled.
 Power actions are claimed in D1 before the supplier call (one accepted action
 per order per 10 seconds) and recorded in `power_actions`; panel power reads are
 cached for 10 seconds through `orders.power_checked_at`. Unexpected or

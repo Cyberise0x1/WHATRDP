@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getOrderByToken } from "@/lib/store";
+import { getOrderByToken, latestRenewalForOrder } from "@/lib/store";
 import { powerStateIsFresh, publicOrder, refreshOrderState } from "@/lib/orders";
 
 export const runtime = "nodejs";
@@ -31,8 +31,10 @@ export async function GET(_request: Request, context: { params: Promise<{ token:
     // status is still returned; the stored error is surfaced to the client
   }
 
+  const renewal = await latestRenewalForOrder(current.id);
+
   return NextResponse.json(
-    { data: publicOrder(current, power) },
+    { data: publicOrder(current, power, renewal) },
     { headers: { "Cache-Control": "private, no-store" } },
   );
 }

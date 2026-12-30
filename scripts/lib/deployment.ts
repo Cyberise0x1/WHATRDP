@@ -12,9 +12,23 @@ export const FULFILMENT_ENABLED: Record<Environment, boolean> = {
   production: true,
 };
 
+// Self-service renewal is a separate reviewed switch: staging leads, and
+// production stays closed until staging verification and the gated release.
+export const RENEWAL_ENABLED: Record<Environment, boolean> = {
+  staging: true,
+  production: false,
+};
+
 export function provisioningEnabled(
   environment: Environment,
   flags: Record<Environment, boolean> = FULFILMENT_ENABLED,
+): "true" | "false" {
+  return flags[environment] ? "true" : "false";
+}
+
+export function renewalEnabled(
+  environment: Environment,
+  flags: Record<Environment, boolean> = RENEWAL_ENABLED,
 ): "true" | "false" {
   return flags[environment] ? "true" : "false";
 }
@@ -24,6 +38,7 @@ export function deploymentConfig(
   vars: Variables,
   base: Record<string, unknown>,
   fulfilment: Record<Environment, boolean> = FULFILMENT_ENABLED,
+  renewals: Record<Environment, boolean> = RENEWAL_ENABLED,
 ) {
   if (target !== "staging" && target !== "production")
     throw new Error("Unknown deployment environment");
@@ -111,16 +126,22 @@ export function deploymentConfig(
     ],
     // Bounded reconciliation of stuck PAID/PROVISIONING orders every five minutes.
     triggers: { crons: ["*/5 * * * *"] },
-    // Per-environment Workflow; the class is exported from custom-worker.ts.
+    // Per-environment Workflows; the classes are exported from custom-worker.ts.
     workflows: [
       {
         name: `${name}-provision`,
         binding: "PROVISION_WORKFLOW",
         class_name: "ProvisionWorkflow",
       },
+      {
+        name: `${name}-renew`,
+        binding: "RENEW_WORKFLOW",
+        class_name: "RenewWorkflow",
+      },
     ],
     vars: {
       PROVISIONING_ENABLED: provisioningEnabled(environment, fulfilment),
+      RENEWAL_ENABLED: renewalEnabled(environment, renewals),
       DEPLOYMENT_TARGET: `cloudflare-${environment}`,
       // Public site key; the secret is a Worker secret set out of band.
       TURNSTILE_SITE_KEY: vars.TURNSTILE_SITE_KEY?.trim() ?? "",

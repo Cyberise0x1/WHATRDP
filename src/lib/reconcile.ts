@@ -19,7 +19,9 @@ export interface WorkflowCreator {
 export interface ReconcileEnv {
   DB: SqlDatabase;
   PROVISION_WORKFLOW?: WorkflowCreator;
+  RENEW_WORKFLOW?: WorkflowCreator;
   PROVISIONING_ENABLED?: string;
+  RENEWAL_ENABLED?: string;
   APP_SECRET: string;
   RDP_MONSTER_API_TOKEN: string;
   RDP_MONSTER_BASE_URL?: string;
@@ -48,6 +50,10 @@ export interface ReconcileResult {
   synced: number;
   reviewed: number;
   emailed: number;
+  renewalsExpired: number;
+  renewalsDispatched: number;
+  renewalsConfirmed: number;
+  renewalsReviewed: number;
 }
 
 const STALE_AFTER_MS = 10 * 60 * 1000;
@@ -84,7 +90,17 @@ export async function reconcileOrders(
     deps.deliverCredentials ??
     ((order: Order) => deliverCredentialsEmail(env, repo, order, { now: deps.now }));
 
-  const result: ReconcileResult = { scanned: 0, dispatched: 0, synced: 0, reviewed: 0, emailed: 0 };
+  const result: ReconcileResult = {
+    scanned: 0,
+    dispatched: 0,
+    synced: 0,
+    reviewed: 0,
+    emailed: 0,
+    renewalsExpired: 0,
+    renewalsDispatched: 0,
+    renewalsConfirmed: 0,
+    renewalsReviewed: 0,
+  };
   const workflow = env.PROVISION_WORKFLOW;
   const provisioningEnabled = env.PROVISIONING_ENABLED === "true" && Boolean(workflow);
   // Only query work this run can act on. Skipped PAID rows never move their
@@ -146,6 +162,7 @@ export async function reconcileOrders(
       const updated = await repo.updateStatus(order.id, order.status, {
         status: nextStatus,
         primary_ip: ip,
+        expires_at: server.expiresAt ?? null,
         error: syncErrorMessage(server.status, nextStatus),
       });
       let current = updated ?? (await repo.byId(order.id)) ?? order;
@@ -191,6 +208,14 @@ export async function reconcileOrders(
     }
   }
 
+  await reconcileRenewals(env, repo, result, {
+    auth,
+    fetchServer,
+    cutoff,
+    now: nowDate,
+    limit,
+  });
+
   // Credentials can be stored by the request path, which cannot reach the
   // Email binding. Sweep those orders here with the same bounded retry rule.
   const emailCutoff = new Date(nowDate.getTime() - EMAIL_RETRY_AFTER_MS).toISOString();
@@ -200,4 +225,123 @@ export async function reconcileOrders(
   }
 
   return result;
+}
+
+const RENEWAL_REVIEW_ERROR =
+  "Payment received. The renewal needs support review; we will contact you.";
+
+async function reconcileRenewals(
+  env: ReconcileEnv,
+  repo: OrderRepository,
+  result: ReconcileResult,
+  options: {
+    auth: { token: string; baseUrl?: string };
+    fetchServer: (id: string, auth: { token: string; baseUrl?: string }) => Promise<Server>;
+    cutoff: string;
+    now: Date;
+    limit: number;
+  },
+): Promise<void> {
+  const { auth, fetchServer, cutoff, now, limit } = options;
+
+  const pendingRenewals = await repo.stalePendingRenewals(now.toISOString(), limit);
+  for (const renewal of pendingRenewals) {
+    const expired = await repo.finishRenewal(renewal.id, "PENDING_PAYMENT", {
+      status: "EXPIRED",
+      error: renewal.error ?? "Checkout expired before payment.",
+    });
+    if (expired) result.renewalsExpired += 1;
+  }
+
+  const workflow = env.RENEW_WORKFLOW;
+  if (env.RENEWAL_ENABLED === "true" && workflow) {
+    const paid = await repo.staleRenewals(cutoff, limit, ["PAID"]);
+    for (const renewal of paid) {
+      try {
+        await workflow.create({
+          id: `renewal-${renewal.id}`,
+          params: { renewalId: renewal.id },
+        });
+        result.renewalsDispatched += 1;
+      } catch (error) {
+        if (/already exists|duplicate/i.test(String(error))) {
+          result.renewalsDispatched += 1;
+        } else {
+          raiseAlert({
+            code: "renewal_dispatch_failed",
+            severity: "critical",
+            message: "The renewal Workflow could not be dispatched for a paid renewal",
+            context: { renewalId: renewal.id },
+          });
+        }
+      }
+    }
+  }
+
+  // Give an in-flight Workflow a wider window than the PAID dispatch cutoff.
+  const renewingCutoff = new Date(now.getTime() - 30 * 60 * 1000).toISOString();
+  const renewing = await repo.staleRenewals(renewingCutoff, limit, ["RENEWING"]);
+  for (const renewal of renewing) {
+    const order = await repo.byId(renewal.order_id);
+    if (!order?.service_id) {
+      const reviewed = await repo.finishRenewal(renewal.id, "RENEWING", {
+        status: "REVIEW_REQUIRED",
+        error: RENEWAL_REVIEW_ERROR,
+      });
+      if (reviewed) {
+        result.renewalsReviewed += 1;
+        raiseAlert({
+          code: "renewal_review_required",
+          severity: "critical",
+          message: "A paid renewal has no linked supplier service and needs review",
+          context: { renewalId: renewal.id, orderId: renewal.order_id },
+        });
+      }
+      continue;
+    }
+
+    try {
+      const server = await fetchServer(order.service_id, auth);
+      const previous = renewal.supplier_previous_expires_at ?? order.expires_at;
+      const confirmed =
+        server.expiresAt && previous ? Date.parse(server.expiresAt) > Date.parse(previous) : false;
+      if (confirmed) {
+        const updated = await repo.finishRenewal(renewal.id, "RENEWING", {
+          status: "RENEWED",
+          supplier_new_expires_at: server.expiresAt ?? null,
+          completed_at: now.toISOString(),
+          error: null,
+        });
+        if (updated) {
+          result.renewalsConfirmed += 1;
+          await repo.update(order.id, {
+            expires_at: server.expiresAt ?? order.expires_at,
+            error: null,
+          });
+        }
+      } else {
+        const reviewed = await repo.finishRenewal(renewal.id, "RENEWING", {
+          status: "REVIEW_REQUIRED",
+          error: RENEWAL_REVIEW_ERROR,
+        });
+        if (reviewed) {
+          result.renewalsReviewed += 1;
+          raiseAlert({
+            code: "renewal_review_required",
+            severity: "warning",
+            message: "A renewal could not be confirmed during reconciliation",
+            context: { renewalId: renewal.id, orderId: order.id },
+          });
+        }
+      }
+    } catch {
+      raiseAlert({
+        code: "reconcile_renewal_sync_failed",
+        severity: "warning",
+        message: "A renewal could not be re-synced",
+        context: { renewalId: renewal.id, orderId: order.id },
+        cooldownMs: 60 * 60 * 1000,
+      });
+    }
+  }
 }

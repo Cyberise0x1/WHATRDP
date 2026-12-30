@@ -36,3 +36,38 @@ export async function acceptVerifiedPayment(store: OrderRepository, payment: Ver
   );
   return claimed ? { kind: "paid" as const, order: claimed } : { kind: "duplicate" as const };
 }
+
+export interface VerifiedRenewalPayment {
+  reference: string;
+  renewalId: number;
+  orderId: string;
+  amount: number;
+  currency: string;
+  paid: boolean;
+}
+
+export async function acceptVerifiedRenewalPayment(
+  store: OrderRepository,
+  payment: VerifiedRenewalPayment,
+) {
+  const renewal = await store.renewalById(payment.renewalId);
+  if (!renewal) return { kind: "unknown" as const };
+  const chargedAmount = renewal.charge_amount_minor ?? renewal.amount_cents;
+  const chargedCurrency = renewal.charge_currency ?? renewal.currency;
+  if (
+    !payment.paid ||
+    payment.reference !== renewal.payment_reference ||
+    payment.orderId !== `renewal:${renewal.id}` ||
+    payment.amount !== chargedAmount ||
+    payment.currency !== chargedCurrency
+  ) {
+    return { kind: "mismatch" as const };
+  }
+  const claimed = await store.claimRenewalPayment(
+    renewal.id,
+    payment.reference,
+    payment.amount,
+    payment.currency,
+  );
+  return claimed ? { kind: "paid" as const, renewal: claimed } : { kind: "duplicate" as const };
+}

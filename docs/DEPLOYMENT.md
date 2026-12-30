@@ -143,11 +143,12 @@ alone leaves the table and columns in place, which is safe.
 
 `0008_staff_auth.sql` adds the Better Auth core tables, staff revocations and
 `power_actions.actor_id`. `0009_customer_accounts.sql` adds nullable
-`orders.user_id` and `idx_orders_user` (D-051). Both are additive; `0009` must be
-applied manually before a release that uses it. Rolling back the Worker leaves
-the nullable column and index in place, which is safe. The release check fails
-if either migration is pending, so apply them through the approved migration
-process first.
+`orders.user_id` and `idx_orders_user` (D-051). `0010_order_renewals.sql` adds
+nullable `orders.expires_at` and the `order_renewals` table plus its indexes
+(D-054). All are additive; `0009` and `0010` must be applied manually before a
+release that uses them. Rolling back the Worker leaves the nullable column and
+table/indexes in place, which is safe. The release check fails if any migration
+is pending, so apply them through the approved migration process first.
 
 The immutable baseline contains the historical gateway column. The additive
 second migration copies it to `payment_reference` and supplies USD currency.
@@ -171,14 +172,20 @@ encryption key. Never import over an existing database by guess.
 `custom-worker.ts` is the Worker entry in every environment. Deployment
 preparation always points `main` at it — never at the generated
 `.open-next/worker.js` or the test fixture — because the generated module only
-exports `fetch`. The configuration also declares a per-environment Workflow
-(`<worker-name>-provision`, class `ProvisionWorkflow`, binding
-`PROVISION_WORKFLOW`). Fulfilment is a per-environment switch,
-`FULFILMENT_ENABLED` in `scripts/lib/deployment.ts`; both are `true` since the
-reviewed enablement (D-032), so a settled order dispatches the Workflow in either
-environment.
+exports `fetch`. The configuration also declares per-environment Workflows:
+`<worker-name>-provision` (`ProvisionWorkflow` / `PROVISION_WORKFLOW`) and
+`<worker-name>-renew` (`RenewWorkflow` / `RENEW_WORKFLOW`). Fulfilment is a
+per-environment switch, `FULFILMENT_ENABLED` in `scripts/lib/deployment.ts`;
+both are `true` since the reviewed enablement (D-032). Self-service renewal has
+its own reviewed `RENEWAL_ENABLED` switch (`staging: true`, `production: false`
+until staging is verified); when off the renewal UI is hidden and the renewal
+API answers 503 without taking payment. A settled renewal payment dispatches the
+renewal Workflow, which claims intent before the single billable supplier
+`POST /servers/{id}/renew`; uncertain outcomes become `REVIEW_REQUIRED`, never an
+automatic retry. Reconciliation also dispatches stale `PAID` renewals, expires
+stale pending checkouts and reconciles stale `RENEWING` rows read-only.
 The generated deploy configuration always wins over an environment variable or
-the checked-in `wrangler.jsonc`; enabling it by configuration is impossible.
+the checked-in `wrangler.jsonc`; enabling either switch by configuration is impossible.
 
 Activation order (steps 1–5 done 2026-11-02):
 

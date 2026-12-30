@@ -13,9 +13,14 @@ order page no longer reveals credentials. Other supplier read failures remain
 retryable and never cancel an order.
 
 Order URLs are **bearer credentials**: anyone with a valid link can view that
-order and, once `ACTIVE`, its revealed server credentials and power controls
-(start, reboot, graceful shutdown and force-off). The owner accepted bearer
-links as the access model for the controlled pilot (D-022, extended by D-039).
+order and, once `ACTIVE`, its revealed server credentials, power controls
+(start, reboot, graceful shutdown and force-off) and the renewal action. The
+owner accepted bearer links as the access model for the controlled pilot
+(D-022, extended by D-039 and the renewal feature). The signed-in `/account`
+renewal route additionally checks that the session user owns the order; both
+renewal routes share the checkout per-IP rate limit and Turnstile gating when
+configured. Renewal creation never calls the billable supplier endpoint — the
+Zeno webhook settles it and the backend Workflow applies it once.
 Optional customer accounts (D-051) add a signed-in order list using emailed
 one-time codes, but the token remains the primary credential and ownership
 checks beyond email verification are still future hardening. Delete, reinstall,

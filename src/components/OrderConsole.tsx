@@ -2,9 +2,20 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { formatMoney } from "@/lib/pricing";
+import { formatWhen } from "@/lib/staff-format";
 import { LEGAL_LINKS } from "@/lib/legal";
 import type { PowerAction } from "@/lib/power-actions";
 import { Emblem } from "./Emblem";
+import { RenewalForm } from "./RenewalForm";
+
+interface RenewalView {
+  status: string;
+  cycle: string;
+  amountCents: number;
+  currency: string;
+  newExpiresAt: string | null;
+  error: string | null;
+}
 
 interface OrderView {
   id: number;
@@ -18,6 +29,8 @@ interface OrderView {
   ip: string | null;
   power: string | null;
   error: string | null;
+  expiresAt?: string | null;
+  renewal?: RenewalView | null;
   credentials: { user: string; password: string } | null;
 }
 
@@ -78,12 +91,21 @@ function actionLabel(action: PowerAction) {
   return POWER_ACTIONS.find((item) => item.action === action)?.label ?? action.toUpperCase();
 }
 
-export function OrderConsole({ token }: { token: string }) {
+export function OrderConsole({
+  token,
+  turnstileSiteKey,
+  renewalAvailable,
+}: {
+  token: string;
+  turnstileSiteKey?: string;
+  renewalAvailable: boolean;
+}) {
   const [order, setOrder] = useState<OrderView | null>(null);
   const [missing, setMissing] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
   const [pendingAction, setPendingAction] = useState<PowerAction | null>(null);
   const [confirming, setConfirming] = useState<PowerAction | null>(null);
+  const [awaitingRenewalWebhook, setAwaitingRenewalWebhook] = useState(false);
   const [actionMessage, setActionMessage] = useState<{
     kind: "status" | "error";
     text: string;
@@ -106,11 +128,30 @@ export function OrderConsole({ token }: { token: string }) {
   }, [load]);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (!params.get("renewal")) return;
+    setAwaitingRenewalWebhook(true);
+    const timer = window.setTimeout(() => setAwaitingRenewalWebhook(false), 120_000);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  const renewalStatus = order?.renewal?.status ?? null;
+  const renewalProcessing = renewalStatus === "PAID" || renewalStatus === "RENEWING";
+  const renewalAwaiting = awaitingRenewalWebhook && renewalStatus === "PENDING_PAYMENT";
+
+  useEffect(() => {
     if (!order) return;
-    if (!POLLABLE.has(order.status) && !isTransitioning(order.power)) return;
+    if (
+      !POLLABLE.has(order.status) &&
+      !isTransitioning(order.power) &&
+      !renewalProcessing &&
+      !renewalAwaiting
+    ) {
+      return;
+    }
     const timer = setInterval(() => void load(), 3000);
     return () => clearInterval(timer);
-  }, [order, load]);
+  }, [order, load, renewalProcessing, renewalAwaiting]);
 
   async function copy(value: string, field: string) {
     try {
@@ -243,9 +284,58 @@ export function OrderConsole({ token }: { token: string }) {
           <dt>Paid</dt>
           <dd>{formatMoney(order.amountMinor ?? order.amountCents, order.currency ?? "USD")}</dd>
         </div>
+        <div className="manifest-item">
+          <dt>Expires</dt>
+          <dd>{formatWhen(order.expiresAt)}</dd>
+        </div>
       </dl>
 
       {order.error ? <div className="session-alert">{order.error}</div> : null}
+
+      {order.status === "ACTIVE" && renewalAvailable ? (
+        <div className="power-panel">
+          <div className="power-head">
+            <h2>Renewal</h2>
+            <span className="power-state">
+              {order.expiresAt ? `EXPIRES ${formatWhen(order.expiresAt)}` : "NO EXPIRY ON RECORD"}
+            </span>
+          </div>
+
+          {renewalStatus === "RENEWED" ? (
+            <p className="power-message" role="status">
+              Renewed until {formatWhen(order.renewal?.newExpiresAt ?? order.expiresAt)}.
+            </p>
+          ) : null}
+
+          {renewalProcessing ? (
+            <p className="power-message" role="status">
+              Payment confirmed — applying your renewal…
+            </p>
+          ) : null}
+
+          {renewalAwaiting ? (
+            <p className="power-message" role="status">
+              Waiting for payment confirmation…
+            </p>
+          ) : null}
+
+          {renewalStatus === "REVIEW_REQUIRED" ? (
+            <p className="power-message error" role="alert">
+              {order.renewal?.error ??
+                "Payment received. The renewal needs support review; we will contact you."}
+            </p>
+          ) : (
+            <RenewalForm
+              submitUrl={`/api/orders/${encodeURIComponent(token)}/renewals`}
+              planSku={order.plan}
+              defaultCycle={order.cycle}
+              expiresAt={order.expiresAt}
+              turnstileSiteKey={turnstileSiteKey}
+              disabled={renewalProcessing}
+            />
+          )}
+        </div>
+      ) : null}
 
       {order.status === "ACTIVE" ? (
         <div className="power-panel">

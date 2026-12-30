@@ -31,6 +31,7 @@ declare global {
   interface CloudflareEnv {
     DB: SqlDatabase;
     PROVISION_WORKFLOW: ProvisionWorkflowBinding;
+    RENEW_WORKFLOW: ProvisionWorkflowBinding;
     CHECKOUT_RATE_LIMIT?: CheckoutRateLimiter;
     EMAIL?: EmailServiceBinding;
     APP_SECRET: string;
@@ -42,6 +43,8 @@ declare global {
     PUBLIC_BASE_URL?: string;
     // A runtime string, never a literal, so the 503 gate cannot be constant-folded.
     PROVISIONING_ENABLED?: string;
+    // Reviewed per-environment self-service renewal gate.
+    RENEWAL_ENABLED?: string;
     // Used by the backup freshness check to pick staging or production.
     DEPLOYMENT_TARGET?: string;
     // Optional generic alert webhook; absent means structured logs only.

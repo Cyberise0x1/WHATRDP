@@ -725,3 +725,30 @@ Format: `- **D-00N · YYYY-MM-DD · <decider>** — <decision>. <why / consequen
   limiter (Cloudflare binding or D1 storage, which needs adapter `incrementOne`
   and a table) is a follow-up, not part of this change. No migrations or secrets
   changed.
+
+- **D-054 · 2026-12-30 · user (requested), CommandCode (delivery)** —
+  **Customer self-service renewal (ACTIVE servers only).** Forward migration
+  `0010_order_renewals.sql` adds nullable `orders.expires_at` and the
+  `order_renewals` table with partial-unique active-per-order and unique
+  payment-reference indexes. Renewal is offered on the bearer-link order page
+  (`/order/[token]`) and on `/account` (session + `orders.user_id` ownership
+  check). Customers select any advertised term; the price is the live catalogue
+  retail price and the server is quoted with the supplier's non-billable
+  `POST /servers/{id}/renew {dryRun:true}` before any row or checkout exists.
+  Balance and margin checks fail closed. Zeno is the only gateway and the
+  `checkout.completed` webhook is the only settlement path; it claims
+  `PENDING_PAYMENT/EXPIRED → PAID` once and dispatches `RenewWorkflow`
+  (`RENEW_WORKFLOW`, per-environment binding). The Workflow claims
+  `PAID → RENEWING` before the single billable `POST /servers/{id}/renew`;
+  `409 renewal_in_progress` is confirmed read-only, and 402/404/409/5xx/timeouts
+  become `REVIEW_REQUIRED` with an operator alert — never an automatic retry.
+  Reviewed `RENEWAL_ENABLED` flag: staging true, production false until staging
+  verification and the gated release. Supplier `autoRenew` must stay off and a
+  linked server reporting it raises a warning. The five-minute reconciliation
+  dispatches stale `PAID` renewals, expires stale pending checkouts and
+  confirms/reviews stale `RENEWING` rows read-only. Cancellation remains
+  support-handled; expired/suspended servers are not self-renewable in v1.
+  **How to apply:** apply migration `0010` manually before releasing (CD never
+  applies migrations); never repeat the supplier renew call on an uncertain
+  outcome; keep the bearer-link and account-ownership paths separate; document
+  the existing production unpaid renewal invoice before enabling production.

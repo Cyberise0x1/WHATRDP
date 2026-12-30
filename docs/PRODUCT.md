@@ -20,7 +20,11 @@ Cyberise project.
   graceful shutdown and force-off) with inline confirmation for disruptive
   actions. These links are secrets. Optional customer accounts (D-051) add a
   signed-in order list using emailed one-time codes, but the order link remains
-  the credential.
+  the credential. Active servers can also be renewed by the customer for any
+  advertised term: payment uses the Zeno hosted checkout, and once the webhook
+  confirms settlement a durable Workflow renews the supplier service and stores
+  the new expiry. The account dashboard offers the same action with an ownership
+  check. There is no automatic renewal or stored payment method.
 - Provider HMAC verification and authoritative service-status synchronization.
 - Conditional payment/provisioning claims, bounded read retries and review
   handling for ambiguous billable requests.
@@ -47,9 +51,10 @@ Cyberise project.
 - Ownership checks beyond the accepted bearer-link model (D-022) and restricted
   support/admin tools beyond the operator console.
 - Durable outbox/background fulfilment, recovery and shared supplier rate limits.
-- Explicit renewal and cancellation policies. Refund and partial-payment
-  positions are drafted in the legal pages; renewal and cancellation are still
-  handled manually.
+- Explicit renewal and cancellation policies. Self-service renewal of active
+  servers is implemented; cancellation and renewal of expired or suspended
+  servers are still handled manually. Refund and partial-payment positions are
+  drafted in the legal pages.
 - Privacy, terms, refund and acceptable-use pages are published under
   `src/app/(legal)`; review status is tracked in `docs/LEGAL.md`. Invoices,
   transaction records, support and dispute handling remain unimplemented.

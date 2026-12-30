@@ -45,6 +45,7 @@ export default function RefundPage() {
           You paid for an order and we could not deliver the server because of a failure on our
           side.
         </li>
+        <li>You paid for a renewal and we could not apply it because of a failure on our side.</li>
         <li>You paid more than once for the same order, and the duplicate is confirmed.</li>
         <li>
           You report an unauthorized transaction and we can verify it with the payment and

@@ -389,3 +389,45 @@ export async function powerAction(
 export async function deleteServer(id: string): Promise<void> {
   await api(`/servers/${encodeURIComponent(id)}`, { method: "DELETE" });
 }
+
+export interface RenewServerResult {
+  cycle: string;
+  priceCents: number;
+  discountCents?: number;
+  resellerDiscountCents?: number;
+  totalCents: number;
+  expiresAt?: string | null;
+  balanceCents?: number;
+}
+
+export async function quoteServerRenewal(
+  id: string,
+  cycle: string,
+  auth?: SupplierAuth,
+): Promise<RenewServerResult> {
+  const response = await api<{ data: RenewServerResult }>(
+    `/servers/${encodeURIComponent(id)}/renew`,
+    { method: "POST", body: JSON.stringify({ cycle, dryRun: true }) },
+    { retries: 0, auth },
+  );
+  return response.data;
+}
+
+// Billable write with no idempotency key. Callers must claim intent first and
+// must never retry an uncertain outcome automatically.
+export async function renewServer(
+  id: string,
+  cycle: string,
+  auth?: SupplierAuth,
+): Promise<RenewServerResult> {
+  const response = await api<{ data: RenewServerResult }>(
+    `/servers/${encodeURIComponent(id)}/renew`,
+    {
+      method: "POST",
+      body: JSON.stringify({ cycle }),
+      signal: AbortSignal.timeout(45_000),
+    },
+    { retries: 0, auth },
+  );
+  return response.data;
+}

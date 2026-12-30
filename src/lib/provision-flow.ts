@@ -126,12 +126,14 @@ export async function runProvisionFlow(
       return {
         status: server.status,
         ip: server.ips?.find((entry) => entry.primary)?.address ?? server.ips?.[0]?.address ?? null,
+        expiresAt: server.expiresAt ?? null,
       };
     });
     current = await step.do(`record status ${attempt}`, SAFE_RETRY, () =>
       repo.update(claimed.id, {
         status: mapServerStatus(snapshot.status),
         primary_ip: snapshot.ip,
+        expires_at: snapshot.expiresAt,
       }),
     );
     if (snapshot.status === "ACTIVE" || TERMINAL.includes(snapshot.status)) break;

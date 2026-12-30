@@ -28,6 +28,7 @@ export async function getDatabase(): Promise<SqlDatabase> {
       !columns.some((column) => column.name === "credentials_emailed_at") ||
       !columns.some((column) => column.name === "power_state") ||
       !columns.some((column) => column.name === "power_checked_at") ||
+      !columns.some((column) => column.name === "expires_at") ||
       !columns.some((column) => column.name === "user_id"))
   ) {
     sqlite.close();

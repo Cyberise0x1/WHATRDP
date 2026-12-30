@@ -8,6 +8,10 @@ the OpenNext build, integration tests and normal release-bundle inspection.
 Unit tests cover safe API retry limits, isolated Node/SQLite behavior, historical
 reference export, immutable source bytes, migration compatibility, environment
 binding guards, required-reviewer policy and workflow YAML/pinned action checks.
+Renewal tests cover active-only eligibility, catalogue/quote/balance/margin
+checks, the at-most-once Workflow claim, duplicate webhook settlement and
+uncertain supplier outcomes becoming review-required without a second billable
+call.
 
 Production-policy tests inject dummy read-only API responses: required reviewers
 allow the check; missing credentials, wrong event/branch, denied API access,

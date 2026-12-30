@@ -49,7 +49,7 @@ export const HOME_FAQ_ITEMS: FaqItem[] = [
   {
     question: "Can I cancel or renew?",
     answer:
-      "Contact support with the order link before the renewal date. Self-service cancellation and renewal are not available yet. Cancellation does not create a prorated refund.",
+      "Renew an active server from its order page or your account dashboard; the price is shown on the secure checkout before you pay. There is no automatic renewal. Cancellation is handled by support before the renewal date and does not create a prorated refund.",
   },
   {
     question: "Are refunds available?",

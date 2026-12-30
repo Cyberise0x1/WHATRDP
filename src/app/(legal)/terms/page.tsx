@@ -84,10 +84,16 @@ export default function TermsPage() {
 
       <h2>8. Renewal and cancellation</h2>
       <p>
-        Self-service renewal and cancellation are not available yet. Contact support before the
-        renewal date. Cancellation stops future renewal; it does not create a prorated refund. The
-        infrastructure provider may suspend or remove a server for non-payment, expiry, abuse or a
-        legal requirement. We will pass through the resulting status on the order page.
+        An active server can be renewed from its order page or the optional account dashboard. The
+        price for the selected billing term is shown at checkout before payment. Once payment is
+        confirmed, we renew the server with our infrastructure provider for that term. There is no
+        automatic renewal and we do not store or charge a payment method. If payment is confirmed
+        but the renewal cannot be completed, we will review it and contact you; the Refund Policy
+        explains when a renewal payment may be refunded. Cancellation is not self-service yet:
+        contact support before the renewal date. Cancellation stops future renewal; it does not
+        create a prorated refund. A server that is not renewed may be stopped and later removed by
+        the infrastructure provider for non-payment, expiry, abuse or a legal requirement. We will
+        pass through the resulting status on the order page.
       </p>
 
       <h2>9. Availability and changes</h2>

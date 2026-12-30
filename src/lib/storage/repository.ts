@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import type { Order, OrderStatus, SqlDatabase } from "./types";
+import type { Order, OrderRenewal, OrderStatus, RenewalStatus, SqlDatabase } from "./types";
 
 type Patch = Partial<Omit<Order, "id" | "token" | "created_at">>;
 const PATCH_KEYS = new Set([
@@ -13,6 +13,7 @@ const PATCH_KEYS = new Set([
   "primary_ip",
   "power_state",
   "power_checked_at",
+  "expires_at",
   "username",
   "password_enc",
   "error",
@@ -366,14 +367,244 @@ export class OrderRepository {
     return (
       await this.db
         .prepare(
-          `SELECT id, token, plan_sku, os, cycle, status, amount_cents, created_at
+          `SELECT id, token, plan_sku, os, cycle, status, amount_cents, expires_at, created_at
          FROM orders WHERE user_id = ? ORDER BY created_at DESC, id DESC LIMIT ?`,
         )
         .bind(userId, limit)
         .all<AccountOrderSummary>()
     ).results;
   }
+
+  private renewalFieldEntries(patch: RenewalPatch): [string, string | number | null][] {
+    const entries = Object.entries(patch).filter(([, value]) => value !== undefined) as [
+      string,
+      string | number | null,
+    ][];
+    if (entries.some(([key]) => !RENEWAL_PATCH_KEYS.has(key))) {
+      throw new Error("Unsupported renewal field");
+    }
+    return entries;
+  }
+
+  // A conditional insert plus the partial unique index allows exactly one
+  // outstanding renewal per order. A concurrent second writer gets null.
+  async createRenewal(input: {
+    orderId: number;
+    cycle: string;
+    amountCents: number;
+    chargeCurrency?: string;
+    chargeAmountMinor?: number;
+    supplierCostCents?: number | null;
+    supplierPreviousExpiresAt?: string | null;
+  }): Promise<OrderRenewal | null> {
+    const now = new Date().toISOString();
+    try {
+      return await this.db
+        .prepare(
+          `INSERT INTO order_renewals (
+             order_id, cycle, amount_cents, currency, charge_currency, charge_amount_minor,
+             status, supplier_cost_cents, supplier_previous_expires_at, created_at, updated_at
+           ) VALUES (?, ?, ?, 'USD', ?, ?, 'PENDING_PAYMENT', ?, ?, ?, ?) RETURNING *`,
+        )
+        .bind(
+          input.orderId,
+          input.cycle,
+          input.amountCents,
+          input.chargeCurrency ?? "USD",
+          input.chargeAmountMinor ?? input.amountCents,
+          input.supplierCostCents ?? null,
+          input.supplierPreviousExpiresAt ?? null,
+          now,
+          now,
+        )
+        .first<OrderRenewal>();
+    } catch (error) {
+      if (/UNIQUE constraint failed/i.test(String(error))) return null;
+      throw error;
+    }
+  }
+
+  renewalById(id: number) {
+    return this.db
+      .prepare("SELECT * FROM order_renewals WHERE id = ?")
+      .bind(id)
+      .first<OrderRenewal>();
+  }
+
+  renewalByPaymentReference(reference: string) {
+    return this.db
+      .prepare("SELECT * FROM order_renewals WHERE payment_reference = ?")
+      .bind(reference)
+      .first<OrderRenewal>();
+  }
+
+  activeRenewalForOrder(orderId: number) {
+    return this.db
+      .prepare(
+        `SELECT * FROM order_renewals
+         WHERE order_id = ? AND status IN ('PENDING_PAYMENT', 'PAID', 'RENEWING')
+         ORDER BY id DESC LIMIT 1`,
+      )
+      .bind(orderId)
+      .first<OrderRenewal>();
+  }
+
+  latestRenewalForOrder(orderId: number) {
+    return this.db
+      .prepare("SELECT * FROM order_renewals WHERE order_id = ? ORDER BY id DESC LIMIT 1")
+      .bind(orderId)
+      .first<OrderRenewal>();
+  }
+
+  async renewalsForOrder(orderId: number, limit = 25) {
+    return (
+      await this.db
+        .prepare("SELECT * FROM order_renewals WHERE order_id = ? ORDER BY id DESC LIMIT ?")
+        .bind(orderId, limit)
+        .all<OrderRenewal>()
+    ).results;
+  }
+
+  async updateRenewal(id: number, patch: RenewalPatch): Promise<OrderRenewal> {
+    const entries = this.renewalFieldEntries(patch);
+    if (!entries.length) {
+      const row = await this.renewalById(id);
+      if (!row) throw new Error("Renewal not found");
+      return row;
+    }
+    const row = await this.db
+      .prepare(
+        `UPDATE order_renewals SET ${entries.map(([key]) => `${key} = ?`).join(", ")}, updated_at = ? WHERE id = ? RETURNING *`,
+      )
+      .bind(...entries.map(([, value]) => value), new Date().toISOString(), id)
+      .first<OrderRenewal>();
+    if (!row) throw new Error("Renewal not found");
+    return row;
+  }
+
+  async expireStaleRenewals(orderId: number, cutoffIso: string) {
+    return (
+      await this.db
+        .prepare(
+          `UPDATE order_renewals
+           SET status = 'EXPIRED', error = COALESCE(error, 'Checkout expired before payment.'), updated_at = ?
+           WHERE order_id = ? AND status = 'PENDING_PAYMENT'
+             AND COALESCE(checkout_expires_at, updated_at) < ? RETURNING id`,
+        )
+        .bind(new Date().toISOString(), orderId, cutoffIso)
+        .all<{ id: number }>()
+    ).results;
+  }
+
+  async claimRenewalPayment(id: number, reference: string, amount: number, currency = "USD") {
+    const now = new Date().toISOString();
+    try {
+      return await this.db
+        .prepare(
+          `UPDATE order_renewals SET status = 'PAID', paid_at = ?, error = NULL, updated_at = ?
+           WHERE id = ? AND payment_reference = ?
+             AND COALESCE(charge_amount_minor, amount_cents) = ?
+             AND COALESCE(charge_currency, currency) = ?
+             AND status IN ('PENDING_PAYMENT', 'EXPIRED') RETURNING *`,
+        )
+        .bind(now, now, id, reference, amount, currency)
+        .first<OrderRenewal>();
+    } catch (error) {
+      // A late payment for an EXPIRED checkout can collide with the partial
+      // unique index when a newer renewal is active. Money moved: record it for
+      // operator review instead of failing the webhook and losing the event.
+      if (!/UNIQUE constraint failed/i.test(String(error))) throw error;
+      return await this.db
+        .prepare(
+          `UPDATE order_renewals
+           SET status = 'REVIEW_REQUIRED', paid_at = ?, updated_at = ?,
+               error = 'Payment received after checkout expiry while another renewal is active; support review required.'
+           WHERE id = ? AND payment_reference = ?
+             AND COALESCE(charge_amount_minor, amount_cents) = ?
+             AND COALESCE(charge_currency, currency) = ?
+             AND status IN ('PENDING_PAYMENT', 'EXPIRED') RETURNING *`,
+        )
+        .bind(now, now, id, reference, amount, currency)
+        .first<OrderRenewal>();
+    }
+  }
+
+  claimRenewal(id: number) {
+    const now = new Date().toISOString();
+    return this.db
+      .prepare(
+        `UPDATE order_renewals SET status = 'RENEWING', claimed_at = ?, updated_at = ?
+         WHERE id = ? AND status = 'PAID' AND claimed_at IS NULL RETURNING *`,
+      )
+      .bind(now, now, id)
+      .first<OrderRenewal>();
+  }
+
+  finishRenewal(id: number, expectedStatus: RenewalStatus, patch: RenewalPatch) {
+    const entries = this.renewalFieldEntries(patch);
+    if (!entries.length) {
+      return this.renewalById(id).then((row) => (row?.status === expectedStatus ? row : null));
+    }
+    return this.db
+      .prepare(
+        `UPDATE order_renewals SET ${entries.map(([key]) => `${key} = ?`).join(", ")}, updated_at = ?
+         WHERE id = ? AND status = ? RETURNING *`,
+      )
+      .bind(...entries.map(([, value]) => value), new Date().toISOString(), id, expectedStatus)
+      .first<OrderRenewal>();
+  }
+
+  async staleRenewals(
+    cutoff: string,
+    limit = 25,
+    statuses: readonly RenewalStatus[] = ["PAID", "RENEWING"],
+  ) {
+    if (!statuses.length) return [];
+    const placeholders = statuses.map(() => "?").join(", ");
+    return (
+      await this.db
+        .prepare(
+          `SELECT * FROM order_renewals WHERE status IN (${placeholders}) AND updated_at < ? ORDER BY updated_at ASC LIMIT ?`,
+        )
+        .bind(...statuses, cutoff, limit)
+        .all<OrderRenewal>()
+    ).results;
+  }
+
+  async stalePendingRenewals(cutoff: string, limit = 25) {
+    return (
+      await this.db
+        .prepare(
+          `SELECT * FROM order_renewals
+           WHERE status = 'PENDING_PAYMENT' AND COALESCE(checkout_expires_at, updated_at) < ?
+           ORDER BY updated_at ASC LIMIT ?`,
+        )
+        .bind(cutoff, limit)
+        .all<OrderRenewal>()
+    ).results;
+  }
 }
+
+type RenewalPatch = Partial<Omit<OrderRenewal, "id" | "order_id" | "created_at">>;
+const RENEWAL_PATCH_KEYS = new Set([
+  "cycle",
+  "amount_cents",
+  "currency",
+  "charge_currency",
+  "charge_amount_minor",
+  "status",
+  "supplier_cost_cents",
+  "supplier_total_cents",
+  "supplier_previous_expires_at",
+  "supplier_new_expires_at",
+  "payment_reference",
+  "checkout_url",
+  "checkout_expires_at",
+  "error",
+  "paid_at",
+  "claimed_at",
+  "completed_at",
+]);
 
 export interface AccountOrderSummary {
   id: number;
@@ -383,6 +614,7 @@ export interface AccountOrderSummary {
   cycle: string;
   status: OrderStatus;
   amount_cents: number;
+  expires_at: string | null;
   created_at: string;
 }
 

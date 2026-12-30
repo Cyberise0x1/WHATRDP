@@ -9,6 +9,7 @@ import { checkBackupFreshness } from "./src/lib/backup-freshness";
 import { setAlertBackgroundScheduler } from "./src/lib/alerts";
 
 export { ProvisionWorkflow } from "./src/workflows/provision";
+export { RenewWorkflow } from "./src/workflows/renew";
 
 // Re-exported for future DO queue / sharded tag cache use, matching the
 // adapter's own worker template.

@@ -1336,7 +1336,7 @@ select:focus-visible {
 
 .order-manifest {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   margin: 0;
   border: 1px solid var(--line);
   background: var(--surface);
@@ -1406,6 +1406,18 @@ select:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-top: 16px;
+}
+
+.renewal-terms,
+.renewal-orders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.renewal-form .cf-turnstile {
   margin-top: 16px;
 }
 
@@ -2073,6 +2085,12 @@ select:focus-visible {
 
   .manifest-item:nth-child(-n + 2) {
     border-bottom: 1px solid var(--line);
+  }
+
+  .manifest-item:nth-child(5) {
+    grid-column: 1 / -1;
+    border-right: 0;
+    border-top: 1px solid var(--line);
   }
 
   .credential-row {
